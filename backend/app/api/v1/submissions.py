@@ -3,6 +3,7 @@ from fractions import Fraction
 import json
 from pathlib import Path
 from fastapi import APIRouter, Depends, HTTPException
+import numpy as np
 from sqlalchemy.orm import Session
 from backend.app.core.grader import QuestionRule, StudentAnswer, grade_paper
 from backend.app.core.matcher import match_options_for_student
@@ -117,8 +118,16 @@ def submit_student_exam_paper(
             all_sessions_scores=live_scores,
         )
 
+        # Compute shift live mean for difficulty drift if enough sample size exists
+        session_scores = live_scores.get(payload.session_id, [])
+        live_mean = float(np.mean(session_scores)) if len(session_scores) >= 30 else None
+
         rank_engine = MonotonicRankEngine(clean_paper)
-        rank_pred = rank_engine.predict_rank(norm_result.normalized_marks)
+        rank_pred = rank_engine.predict_rank(
+            norm_result.normalized_marks,
+            live_mean=live_mean,
+            sample_size=len(session_scores),
+        )
 
         rec_summary = match_options_for_student(
             gate_score=norm_result.gate_score,
@@ -354,9 +363,15 @@ def submit_student_exam_paper(
         all_sessions_scores=live_scores,
     )
 
-    # Predict rank via PCHIP spline
+    # Predict rank via PCHIP spline with live shift drift calibration
+    session_scores = live_scores.get(payload.session_id, [])
+    live_mean = float(np.mean(session_scores)) if len(session_scores) >= 30 else None
     rank_engine = MonotonicRankEngine(clean_paper)
-    rank_pred = rank_engine.predict_rank(norm_result.normalized_marks)
+    rank_pred = rank_engine.predict_rank(
+        norm_result.normalized_marks,
+        live_mean=live_mean,
+        sample_size=len(session_scores),
+    )
 
     # Match colleges & PSUs
     rec_summary = match_options_for_student(

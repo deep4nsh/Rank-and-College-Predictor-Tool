@@ -71,14 +71,27 @@ def classify_lead_priority(gate_score: int, air: int) -> str:
         return "NURTURE_REPEATER"
 
 
+CATEGORY_ALIASES: Dict[str, List[str]] = {
+    "OBC": ["OBC_NCL", "OBC"],
+    "OBC_NCL": ["OBC_NCL", "OBC"],
+    "EWS": ["EWS", "GEN_EWS"],
+    "GEN_EWS": ["GEN_EWS", "EWS"],
+    "SC": ["SC"],
+    "ST": ["ST"],
+    "GEN": ["GEN", "UR", "GENERAL"],
+}
+
+
 def get_cat_score_from_dict(d: Dict, cat: str) -> Optional[int]:
     """
-    Extracts category cutoff score with proper PwD horizontal reservation handling.
+    Extracts category cutoff score with proper PwD horizontal reservation handling
+    and category alias resolution (e.g. OBC <-> OBC_NCL, EWS <-> GEN_EWS).
     PwD cutoff falls back to SC/ST or 0.65 * GEN (never to raw GEN).
     """
     if not d:
         return None
-    if cat in ["PWD", "GEN_PWD", "OBC_PWD", "SC_PWD", "ST_PWD"]:
+    cat_upper = cat.upper().strip()
+    if cat_upper in ["PWD", "GEN_PWD", "OBC_PWD", "SC_PWD", "ST_PWD"]:
         if "PWD" in d:
             return d["PWD"]
         if "SC" in d:
@@ -88,7 +101,14 @@ def get_cat_score_from_dict(d: Dict, cat: str) -> Optional[int]:
         if "GEN" in d:
             return int(round(d["GEN"] * 0.65))
         return None
-    return d.get(cat, d.get("GEN"))
+
+    # Check category aliases (e.g. OBC <-> OBC_NCL)
+    aliases = CATEGORY_ALIASES.get(cat_upper, [cat_upper])
+    for alias in aliases:
+        if alias in d and d[alias] is not None:
+            return d[alias]
+
+    return d.get("GEN")
 
 
 def compute_weighted_cutoff(item: Dict, category: str) -> int:
@@ -182,15 +202,15 @@ def match_options_for_student(
 
         if delta >= 30:
             tier = "SAFE"
-            prob = min(98, 85 + int(delta * 0.2))
+            prob = min(98, 85 + int((delta - 30) * 0.25))
             note = f"Score (+{delta}) comfortably above multi-year predicted cutoff ({weighted_cutoff}). High admission probability."
         elif -20 <= delta < 30:
             tier = "TARGET"
-            prob = max(50, min(84, 65 + int(delta * 0.4)))
+            prob = max(45, min(84, 68 + int(delta * 0.5)))
             note = f"Score aligns closely ({'+' if delta >= 0 else ''}{delta}) with 3-year weighted cutoff ({weighted_cutoff})."
         elif -55 <= delta < -20:
             tier = "AMBITIOUS"
-            prob = max(15, min(45, 30 + int(delta * 0.3)))
+            prob = max(15, min(44, 44 + int((delta + 20) * 0.8)))
             note = f"Opportunity in Round 4/5 or spot offer windows ({delta} points from {weighted_cutoff})."
         else:
             continue
@@ -248,15 +268,15 @@ def match_options_for_student(
 
         if delta >= 30:
             tier = "SAFE"
-            prob = min(98, 88 + int(delta * 0.2))
+            prob = min(98, 88 + int((delta - 30) * 0.25))
             note = f"Strong safe option (+{delta} points above 3-year weighted cutoff: {weighted_cutoff})."
         elif -15 <= delta < 30:
             tier = "TARGET"
-            prob = max(50, min(85, 70 + int(delta * 0.4)))
+            prob = max(48, min(87, 70 + int(delta * 0.55)))
             note = f"Strong target for regular rounds 1-3 ({'+' if delta >= 0 else ''}{delta} points from {weighted_cutoff})."
         elif -50 <= delta < -15:
             tier = "AMBITIOUS"
-            prob = max(20, min(45, 35 + int(delta * 0.3)))
+            prob = max(15, min(47, 47 + int((delta + 15) * 0.9)))
             note = f"Viable in National Spot Round (NSR) or Special Round 2 ({delta} points from {weighted_cutoff})."
         else:
             continue

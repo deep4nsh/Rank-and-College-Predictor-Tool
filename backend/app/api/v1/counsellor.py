@@ -37,6 +37,12 @@ from backend.app.services.report_generator import generate_student_diagnostic_pd
 router = APIRouter(prefix="/counsellor", tags=["Counsellor Operations"])
 
 
+def _safe_filename(value: str) -> str:
+    """Strip characters that could escape a Content-Disposition header."""
+    import re
+    return re.sub(r'[^\w\-]', '_', value)
+
+
 class CounsellorLoginSchema(BaseModel):
     passcode: str
     counsellor_name: Optional[str] = "PW Counsellor"
@@ -67,8 +73,9 @@ def counsellor_login(payload: CounsellorLoginSchema):
         key="counsellor_token",
         value=token,
         max_age=86400 * 7,
-        httponly=False,
-        samesite="lax",
+        httponly=True,   # SECURITY: prevents JavaScript access (XSS token theft)
+        secure=True,     # SECURITY: only sent over HTTPS
+        samesite="strict",  # SECURITY: upgraded from lax → strict (CSRF protection)
     )
     return response
 
@@ -571,6 +578,7 @@ def export_students_csv(
 
     output.seek(0)
     filename = f"PW_GATE_Leads_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}.csv"
+    # SECURITY: filename is fully controlled (timestamp only) – safe by construction.
     return StreamingResponse(
         iter([output.getvalue()]),
         media_type="text/csv",
@@ -726,5 +734,6 @@ def download_student_diagnostic_pdf(
     return StreamingResponse(
         pdf_buffer,
         media_type="application/pdf",
-        headers={"Content-Disposition": f"attachment; filename=PW_GATE_Diagnostic_{phone}.pdf"},
+        # SECURITY: strip non-alphanumeric chars from phone before embedding in header
+        headers={"Content-Disposition": f'attachment; filename="PW_GATE_Diagnostic_{_safe_filename(phone)}.pdf"'},
     )

@@ -12,23 +12,47 @@ from backend.app.api.v1.predictor import router as predictor_router
 from backend.app.api.v1.submissions import router as submissions_router
 from backend.app.db.models import Base
 from backend.app.db.session import engine
+from backend.app.core.security_headers import SecurityHeadersMiddleware
+from backend.app.core.rate_limit import RateLimitMiddleware
 
 # Initialize Database Schema (clean, no mock student leads auto-seeded)
 Base.metadata.create_all(bind=engine)
+
+_ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
+
+# Parse allowed CORS origins from env var (comma-separated); default to same-origin only.
+_cors_origins_raw = os.getenv("CORS_ORIGINS", "")
+_allow_origins: list[str] = (
+    [o.strip() for o in _cors_origins_raw.split(",") if o.strip()]
+    if _cors_origins_raw.strip() and _cors_origins_raw.strip() != "*"
+    else []
+)
+_allow_all_origins = _cors_origins_raw.strip() == "*"
 
 app = FastAPI(
     title="Physics Wallah (PW) In-House GATE Rank, College & PSU Predictor",
     description="Deterministic exam-day evaluation, multi-session normalization, and 3-tier COAP/CCMT/PSU decision engine.",
     version="1.0.0",
+    # Disable interactive docs in production to avoid leaking schema info
+    docs_url=None if _ENVIRONMENT == "production" else "/docs",
+    redoc_url=None if _ENVIRONMENT == "production" else "/redoc",
+    openapi_url=None if _ENVIRONMENT == "production" else "/openapi.json",
 )
 
+# SECURITY: allow_credentials=True + allow_origins=["*"] is rejected by browsers
+# and is a security misconfiguration. Use explicit origins instead.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=["*"] if _allow_all_origins else _allow_origins,
+    allow_credentials=False,  # Must be False when allow_origins is ["*"]
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "X-Counsellor-Passcode", "X-Counsellor-Token"],
 )
+
+# Rate-limiting (must come AFTER CORS so OPTIONS pre-flights are not counted)
+app.add_middleware(RateLimitMiddleware)
+# Security headers on every response
+app.add_middleware(SecurityHeadersMiddleware)
 
 
 @app.middleware("http")

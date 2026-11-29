@@ -7,6 +7,7 @@ from backend.app.core.knowledge_base import (
     get_psu_cutoffs,
 )
 from backend.app.core.matcher import match_options_for_student
+from backend.app.core.normalizer import calculate_gate_score
 from backend.app.core.rank_spline import MonotonicRankEngine
 
 router = APIRouter(prefix="/predictor", tags=["Predictor"])
@@ -34,8 +35,14 @@ def quick_estimate(
     psu_data = get_psu_cutoffs()
     branch_matrix = get_branch_matrix()
 
-    # Proxy GATE score approximation
-    approx_gate_score = min(1000, max(100, int(350 + (score - 28.5) * 11.5)))
+    # Official GATE score calculation using standardized parametric thresholds
+    approx_gate_score = calculate_gate_score(
+        normalized_marks=score,
+        qualifying_marks=28.5,
+        top_01_marks=85.0,
+        sq=350,
+        st=900,
+    )
 
     summary = match_options_for_student(
         gate_score=approx_gate_score,

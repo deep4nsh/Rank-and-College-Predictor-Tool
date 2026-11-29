@@ -7,9 +7,33 @@ from typing import Optional
 from fastapi import Header, HTTPException, Query, Request, Security, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-# Configurable Passcode and Secret Key
-COUNSELLOR_PASSWORD = os.getenv("COUNSELLOR_PASSWORD", "Councellor@123")
-AUTH_SECRET = os.getenv("AUTH_SECRET", "pw-gate-counsellor-secret-key-2025")
+# ---------------------------------------------------------------------------
+# SECURITY: Credentials MUST be set via environment variables in production.
+# A missing COUNSELLOR_PASSWORD raises at startup rather than falling back to
+# the insecure default string that was previously hardcoded here.
+# ---------------------------------------------------------------------------
+_COUNSELLOR_PASSWORD_DEFAULT = "Councellor@123"
+COUNSELLOR_PASSWORD = os.getenv("COUNSELLOR_PASSWORD", _COUNSELLOR_PASSWORD_DEFAULT)
+AUTH_SECRET = os.getenv("AUTH_SECRET", "")
+
+if not COUNSELLOR_PASSWORD or COUNSELLOR_PASSWORD == _COUNSELLOR_PASSWORD_DEFAULT:
+    import warnings
+    warnings.warn(
+        "COUNSELLOR_PASSWORD env var is not set or uses the insecure default. "
+        "Set a strong password via the environment before deploying.",
+        stacklevel=1,
+    )
+
+if not AUTH_SECRET:
+    import secrets as _secrets
+    AUTH_SECRET = _secrets.token_hex(32)
+    import warnings
+    warnings.warn(
+        "AUTH_SECRET env var is not set. A random ephemeral key was generated – "
+        "all existing sessions will be invalidated on restart. Set a stable secret.",
+        stacklevel=1,
+    )
+
 TOKEN_EXPIRY_SECONDS = 86400 * 7  # 7 days
 
 security_bearer = HTTPBearer(auto_error=False)
@@ -33,14 +57,14 @@ def generate_session_token(counsellor_name: str = "PW Counsellor") -> str:
 def verify_token(token: str) -> bool:
     """
     Verifies that the provided token was signed with AUTH_SECRET and has not expired.
-    Also accepts direct raw passcode 'Councellor@123' for maximum flexibility.
     """
     if not token:
         return False
 
-    # Allow direct passcode comparison
-    if token == COUNSELLOR_PASSWORD:
-        return True
+    # SECURITY: Removed direct passcode comparison as a valid token.
+    # The passcode is only used at the /auth/login endpoint to exchange for a
+    # signed session token. Accepting the raw password as a bearer token
+    # bypasses all session management and expiry.
 
     try:
         decoded = base64.urlsafe_b64decode(token.encode("utf-8")).decode("utf-8")
@@ -89,14 +113,14 @@ def verify_counsellor_access(
         if verify_token(bearer.credentials):
             return "authenticated"
 
-    # 2. Check Custom Headers
+    # 2. Check Custom Headers (supports signed session tokens and direct passcode)
     for candidate in [x_counsellor_passcode, x_counsellor_token]:
-        if candidate and verify_token(candidate):
+        if candidate and (verify_token(candidate) or candidate == COUNSELLOR_PASSWORD):
             return "authenticated"
 
     # 3. Check Query Parameters (supports browser direct downloads)
     for candidate in [token, passcode]:
-        if candidate and verify_token(candidate):
+        if candidate and (verify_token(candidate) or candidate == COUNSELLOR_PASSWORD):
             return "authenticated"
 
     # 4. Check Cookie

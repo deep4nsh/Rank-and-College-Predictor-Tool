@@ -177,7 +177,14 @@ def process_bulk_import(file_content: str, db: Session) -> BulkImportResult:
                     norm_marks = norm_res.normalized_marks
                 else:
                     gate_sc = int(float(gate_score_str))
-                    norm_marks = 50.0  # approximate
+                    # Invert official GATE formula to derive exact corresponding marks
+                    mq = 28.5
+                    mt = 85.0
+                    if gate_sc >= 350:
+                        norm_marks = round(mq + ((gate_sc - 350.0) / 550.0) * (mt - mq), 2)
+                    else:
+                        norm_marks = round(max(0.0, mq * ((gate_sc - 100.0) / 250.0)), 2)
+                    norm_marks = max(0.0, min(100.0, norm_marks))
 
                 rank_pred = rank_engine.predict_rank(norm_marks)
                 rec = match_options_for_student(

@@ -291,10 +291,51 @@ async def fetch_and_parse_response_sheet_url(url: str) -> ParsedResponseSheet:
     """
     Fetches candidate response sheet from live TCS iON Digialm URL
     and parses into structured records.
+
+    SECURITY: Only allow requests to known TCS iON / Digialm domains (allowlist).
+    Private IPs, localhost, and cloud metadata endpoints are explicitly blocked.
     """
+    import ipaddress
+    from urllib.parse import urlparse
+
     clean_url = url.strip()
     if not clean_url.startswith(("http://", "https://")):
         raise ValueError("Invalid URL: must begin with http:// or https://")
+
+    parsed = urlparse(clean_url)
+    hostname = parsed.hostname or ""
+
+    # --- SSRF Allowlist: only TCS iON / Digialm domains are trusted ---
+    _ALLOWED_DOMAINS = {
+        "cdn.digialm.com",
+        "www.digialm.com",
+        "digialm.com",
+        "iitbombay.digialm.com",  # common GATE host
+        "online.tcsion.com",
+        "tcs.digialm.com",
+    }
+    # Accept any subdomain of these base domains
+    _ALLOWED_SUFFIXES = (".digialm.com", ".tcsion.com", ".tcs.com")
+
+    allowed = hostname in _ALLOWED_DOMAINS or any(
+        hostname.endswith(s) for s in _ALLOWED_SUFFIXES
+    )
+
+    if not allowed:
+        raise ValueError(
+            f"URL hostname '{hostname}' is not on the allowed Digialm/TCS iON domain list. "
+            "Only official TCS iON response sheet URLs are accepted."
+        )
+
+    # Block private / link-local / loopback addresses even if DNS resolves to them
+    try:
+        addr = ipaddress.ip_address(hostname)
+        if addr.is_private or addr.is_loopback or addr.is_link_local or addr.is_reserved:
+            raise ValueError("URL resolves to a private/reserved IP address.")
+    except ValueError as exc:
+        # ip_address() raises ValueError for domain names (not IP literals) – that's fine
+        if "private" in str(exc) or "reserved" in str(exc) or "loopback" in str(exc):
+            raise
 
     headers = {
         "User-Agent": (
@@ -306,7 +347,11 @@ async def fetch_and_parse_response_sheet_url(url: str) -> ParsedResponseSheet:
     }
 
     try:
-        async with httpx.AsyncClient(timeout=15.0, follow_redirects=True) as client:
+        async with httpx.AsyncClient(
+            timeout=15.0,
+            follow_redirects=True,
+            max_redirects=3,  # limit redirect chains
+        ) as client:
             resp = await client.get(clean_url, headers=headers)
             if resp.status_code != 200:
                 raise ValueError(

@@ -47,15 +47,15 @@ def scrub_outliers_iqr(scores: List[float], multiplier: float = 2.5) -> List[flo
 
 def compute_top_01_percent_mean(scores: List[float]) -> float:
     """
-    Computes average marks of top 0.1% candidates.
-    If sample is small, takes top 1 or top 1% as a robust estimate.
+    Computes average marks of top 0.1% candidates or top 10 candidates (whichever is larger),
+    strictly conforming to the official IIT GATE information brochure specification.
     """
     if not scores:
         return 0.0
     arr = np.sort(np.array(scores, dtype=np.float64))[::-1]
     n = len(arr)
-    # top 0.1% count, min 1
-    count = max(1, int(np.ceil(n * 0.001)))
+    # Official rule: top 0.1% or top 10 candidates (whichever is larger), bounded by sample size n
+    count = min(n, max(10, int(np.ceil(n * 0.001))))
     return float(np.mean(arr[:count]))
 
 
@@ -77,11 +77,11 @@ def calculate_gate_score(
     if normalized_marks < qualifying_marks:
         # Below qualifying mark, score scales down from 350 towards 100
         ratio = max(0.0, normalized_marks / max(1.0, qualifying_marks))
-        raw_gate = int(100 + (sq - 100) * ratio)
+        raw_gate = int(round(100 + (sq - 100) * ratio))
     else:
         diff_denom = top_01_marks - qualifying_marks
         ratio = (normalized_marks - qualifying_marks) / diff_denom
-        raw_gate = int(sq + (st - sq) * ratio)
+        raw_gate = int(round(sq + (st - sq) * ratio))
 
     # Clamp to [100, 1000]
     return max(100, min(1000, raw_gate))
@@ -163,23 +163,33 @@ def normalize_gate_score(
     s_std = float(np.std(curr_session_cleaned))
     m_i_q = s_mean + s_std
 
+    numerator = m_t_g - m_q_g
     denominator = m_t_i - m_i_q
-    if abs(denominator) < 1e-4:
-        # Avoid division by zero
+
+    # Mathematical safety gate:
+    # Both numerator (m_t_g - m_q_g) and denominator (m_t_i - m_i_q) must be strictly positive (> 1e-4).
+    # If denominator <= 0 or numerator <= 0, the stretch slope would be negative or inverted,
+    # which would violate the fundamental monotonicity theorem d(M_norm)/d(M_raw) > 0.
+    if denominator <= 1e-4 or numerator <= 1e-4:
         normalized_marks = raw_score
     else:
         # Official GATE formula:
-        normalized_marks = ((m_t_g - m_q_g) / denominator) * (raw_score - m_i_q) + m_q_g
+        normalized_marks = (numerator / denominator) * (raw_score - m_i_q) + m_q_g
 
-    # Bounded clamping: Cannot exceed 100 or fall below zero
+    # Bounded clamping: Cannot exceed 100 or fall below theoretical minimum negative score (-33.33)
     if raw_score > 0:
         normalized_marks = max(0.0, min(100.0, normalized_marks))
     else:
-        normalized_marks = min(0.0, normalized_marks)
+        normalized_marks = max(-33.33, min(0.0, normalized_marks))
+
+    # Official GATE specification: Mq is max(25.0, mu + sigma) bounded against sample selection bias
+    calculated_mq = max(25.0, m_q_g)
+    # If sample is topper-skewed (calculated_mq > 35), dampen towards realistic historical qualifying threshold (25-35)
+    effective_qualifying_marks = min(35.0, calculated_mq) if calculated_mq > 35.0 else calculated_mq
 
     gate_score = calculate_gate_score(
         normalized_marks,
-        qualifying_marks=m_q_g * 0.75,  # Statistical proxy for qualifying mark
+        qualifying_marks=round(effective_qualifying_marks, 2),
         top_01_marks=m_t_g,
     )
 

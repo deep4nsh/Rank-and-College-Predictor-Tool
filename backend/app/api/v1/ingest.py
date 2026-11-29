@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy.orm import Session
 
 from backend.app.api.v1.submissions import submit_student_exam_paper
+from backend.app.core.auth import verify_counsellor_access
 from backend.app.core.sample_questions import sync_sample_paper_to_db
 from backend.app.db.models import AnswerKeyItemModel, AnswerKeyModel, QuestionModel
 from backend.app.db.session import get_db
@@ -185,12 +186,19 @@ async def submit_response_sheet_endpoint(
 
 @router.post("/bulk-csv", response_model=BulkCsvImportResponse)
 def bulk_csv_import_endpoint(
-    payload: BulkCsvImportRequest, db: Session = Depends(get_db)
+    payload: BulkCsvImportRequest,
+    db: Session = Depends(get_db),
+    _auth: str = Depends(verify_counsellor_access),  # SECURITY: auth required for bulk write
 ):
     """
     Offline Counselling Drive Bulk Ingestion:
     Processes CSV or TSV of student records, grades or scores them, and categorizes leads.
+    Requires counsellor authentication to prevent unauthenticated mass data injection.
     """
+    # SECURITY: enforce payload size limit (5 MB = ~50 k student rows)
+    _MAX_CSV_BYTES = 5 * 1024 * 1024
+    if len(payload.csv_content.encode("utf-8")) > _MAX_CSV_BYTES:
+        raise HTTPException(status_code=413, detail="CSV payload exceeds 5 MB limit.")
     try:
         res = process_bulk_import(payload.csv_content, db)
         return BulkCsvImportResponse(

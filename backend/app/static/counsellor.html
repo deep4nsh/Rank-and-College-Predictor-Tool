@@ -580,9 +580,25 @@
 
   <!-- JavaScript Application Logic -->
   <script>
+    // -----------------------------------------------------------------------
+    // SECURITY: HTML escape helper – use h() on ALL server-sourced strings
+    // before inserting into innerHTML to prevent stored/reflected XSS.
+    // -----------------------------------------------------------------------
+    function h(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#x27;');
+    }
+
     // Authentication State Management
-    let authToken = sessionStorage.getItem('counsellor_token') || localStorage.getItem('counsellor_token') || '';
-    let loggedInCounsellor = sessionStorage.getItem('counsellor_name') || localStorage.getItem('counsellor_name') || 'PW Admissions Mentor';
+    // SECURITY: sessionStorage only – localStorage persists indefinitely and is
+    // accessible by any same-origin JS; sessionStorage is cleared on tab close.
+    let authToken = sessionStorage.getItem('counsellor_token') || '';
+    let loggedInCounsellor = sessionStorage.getItem('counsellor_name') || 'PW Admissions Mentor';
 
     function getAuthHeaders() {
       const headers = { 'Content-Type': 'application/json' };
@@ -652,8 +668,7 @@
 
         sessionStorage.setItem('counsellor_token', authToken);
         sessionStorage.setItem('counsellor_name', loggedInCounsellor);
-        localStorage.setItem('counsellor_token', authToken);
-        localStorage.setItem('counsellor_name', loggedInCounsellor);
+        // SECURITY: token stored only in sessionStorage (clears on tab close, not persistent XSS risk)
 
         hideAuthModal();
         showToast(`Welcome, ${loggedInCounsellor}! Station unlocked.`, "green");
@@ -671,8 +686,6 @@
     function handleCounsellorLogout() {
       sessionStorage.removeItem('counsellor_token');
       sessionStorage.removeItem('counsellor_name');
-      localStorage.removeItem('counsellor_token');
-      localStorage.removeItem('counsellor_name');
       authToken = '';
       showAuthModal("Session ended. Enter passcode to access.");
     }
@@ -844,9 +857,10 @@
             dispClass = 'bg-slate-100 text-slate-500 border-slate-200';
           }
 
-          const safeName = (s.student_name || 'Candidate').replace(/'/g, "\\'");
-          const safeEmail = (s.student_email || '').replace(/'/g, "\\'");
-          const safeAir = airBand.replace(/'/g, "\\'");
+          // SECURITY: use h() to HTML-escape all server-sourced strings before innerHTML injection
+          const safeName = h(s.student_name || 'Candidate');
+          const safeEmail = h(s.student_email || '');
+          const safeAir = h(airBand);
           const rawScoreVal = s.raw_score !== undefined ? Number(s.raw_score) : (s.raw_score_total !== undefined ? Number(s.raw_score_total) : 0);
           const negMarksVal = s.marks_lost_to_negatives !== undefined ? Number(s.marks_lost_to_negatives) : 0;
           const gateScoreVal = s.gate_score ? Number(s.gate_score) : 0;
@@ -863,7 +877,7 @@
           return `
             <tr class="hover:bg-blue-50/30 transition border-b border-slate-100 group">
               <td class="py-2.5 px-3.5 whitespace-nowrap">
-                <span class="font-bold text-slate-900 group-hover:text-pw-blue transition">${s.student_name}</span>
+                <span class="font-bold text-slate-900 group-hover:text-pw-blue transition">${h(s.student_name)}</span>
               </td>
               <td class="py-2.5 px-3 whitespace-nowrap">
                 <button type="button" onclick="openContactModal('${s.student_phone}', '${safeName}', '${s.paper_code}', ${rawScoreVal}, '${safeAir}', '${studentCategory}', '${leadPriority}', '${s.call_disposition || 'PENDING'}', ${gateScoreVal}, ${negMarksVal}, '${safeEmail}')" class="font-mono text-slate-600 hover:text-pw-blue font-semibold hover:underline flex items-center space-x-1" title="Open Contact Details">
@@ -1040,12 +1054,12 @@
               ${coapList.map(c => `
                 <div class="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between hover:border-purple-300 transition">
                   <div class="flex items-center justify-between">
-                    <span class="font-black text-slate-800">${c.institution_name}</span>
+                    <span class="font-black text-slate-800">${h(c.institution_name)}</span>
                     <span class="px-2 py-0.5 rounded text-[9px] font-bold ${c.match_tier === 'AMBITIOUS' ? 'bg-purple-100 text-purple-800' : (c.match_tier === 'TARGET' ? 'bg-blue-100 text-blue-800' : 'bg-emerald-100 text-emerald-800')}">
                       ${c.match_tier} (${c.probability_pct}%)
                     </span>
                   </div>
-                  <div class="text-[11px] text-slate-600 font-semibold mt-1">${c.program_name}</div>
+                  <div class="text-[11px] text-slate-600 font-semibold mt-1">${h(c.program_name)}</div>
                   <div class="flex items-center justify-between text-[10px] text-slate-400 mt-2 pt-1.5 border-t border-slate-100">
                     <span>Cutoff Score: <strong class="text-slate-700">${c.closing_2026 || c.historical_closing_score}</strong> <span class="text-[9px] text-slate-400 font-mono">(2026)</span></span>
                     <span class="font-semibold text-pw-accent">${c.offer_type}</span>
@@ -1069,12 +1083,12 @@
               ${ccmtList.map(c => `
                 <div class="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between hover:border-blue-300 transition">
                   <div class="flex items-center justify-between">
-                    <span class="font-black text-slate-800">${c.institution_name}</span>
+                    <span class="font-black text-slate-800">${h(c.institution_name)}</span>
                     <span class="px-2 py-0.5 rounded text-[9px] font-bold ${c.match_tier === 'AMBITIOUS' ? 'bg-purple-100 text-purple-800' : (c.match_tier === 'TARGET' ? 'bg-blue-100 text-blue-800' : 'bg-emerald-100 text-emerald-800')}">
                       ${c.match_tier} (${c.probability_pct}%)
                     </span>
                   </div>
-                  <div class="text-[11px] text-slate-600 font-semibold mt-1">${c.program_name}</div>
+                  <div class="text-[11px] text-slate-600 font-semibold mt-1">${h(c.program_name)}</div>
                   <div class="flex items-center justify-between text-[10px] text-slate-400 mt-2 pt-1.5 border-t border-slate-100">
                     <span>Cutoff Score: <strong class="text-slate-700">${c.closing_2026 || c.historical_closing_score}</strong> <span class="text-[9px] text-slate-400 font-mono">(2026)</span></span>
                     <span class="font-semibold text-pw-accent">${c.offer_type}</span>
@@ -1098,7 +1112,7 @@
               ${psuList.map(p => `
                 <div class="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between hover:border-emerald-300 transition">
                   <div class="flex items-center justify-between">
-                    <span class="font-black text-slate-900">${p.psu_name}</span>
+                    <span class="font-black text-slate-900">${h(p.psu_name)}</span>
                     <span class="px-2 py-0.5 rounded text-[9px] font-extrabold ${p.is_eligible ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
                       ${p.is_eligible ? 'ELIGIBLE' : 'DISQUALIFIED'}
                     </span>
@@ -1198,10 +1212,10 @@
                 ${coapList.map(c => `
                   <div class="p-2.5 bg-white rounded-lg border border-slate-200 shadow-xs flex flex-col justify-between">
                     <div class="flex items-center justify-between">
-                      <span class="font-bold text-slate-800 text-xs">${c.institution_name}</span>
+                      <span class="font-bold text-slate-800 text-xs">${h(c.institution_name)}</span>
                       <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-purple-100 text-purple-800">${c.match_tier}</span>
                     </div>
-                    <div class="text-[11px] text-slate-600 font-medium mt-0.5">${c.program_name}</div>
+                    <div class="text-[11px] text-slate-600 font-medium mt-0.5">${h(c.program_name)}</div>
                     <div class="flex items-center justify-between text-[10px] text-slate-400 mt-1 pt-1 border-t border-slate-100">
                       <span>Cutoff '26: <strong class="text-slate-700">${c.closing_2026 || c.historical_closing_score}</strong> ${c.closing_2025 ? `<span class="text-[9px] text-slate-400 font-mono">('25: ${c.closing_2025})</span>` : ''}</span>
                       <span class="font-bold text-pw-accent">${c.probability_pct}% Prob.</span>
@@ -1225,10 +1239,10 @@
                 ${ccmtList.map(c => `
                   <div class="p-2.5 bg-white rounded-lg border border-slate-200 shadow-xs flex flex-col justify-between">
                     <div class="flex items-center justify-between">
-                      <span class="font-bold text-slate-800 text-xs">${c.institution_name}</span>
+                      <span class="font-bold text-slate-800 text-xs">${h(c.institution_name)}</span>
                       <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-blue-100 text-blue-800">${c.match_tier}</span>
                     </div>
-                    <div class="text-[11px] text-slate-600 font-medium mt-0.5">${c.program_name}</div>
+                    <div class="text-[11px] text-slate-600 font-medium mt-0.5">${h(c.program_name)}</div>
                     <div class="flex items-center justify-between text-[10px] text-slate-400 mt-1 pt-1 border-t border-slate-100">
                       <span>Cutoff '26: <strong class="text-slate-700">${c.closing_2026 || c.historical_closing_score}</strong> ${c.closing_2025 ? `<span class="text-[9px] text-slate-400 font-mono">('25: ${c.closing_2025})</span>` : ''}</span>
                       <span class="font-bold text-pw-accent">${c.probability_pct}% Prob.</span>
@@ -1252,7 +1266,7 @@
                 ${psuList.map(p => `
                   <div class="p-2.5 bg-white rounded-lg border border-slate-200 shadow-xs flex flex-col justify-between">
                     <div class="flex items-center justify-between">
-                      <span class="font-black text-slate-900 text-xs">${p.psu_name}</span>
+                      <span class="font-black text-slate-900 text-xs">${h(p.psu_name)}</span>
                       <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold ${p.is_eligible ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
                         ${p.is_eligible ? 'ELIGIBLE' : 'DISQUALIFIED'}
                       </span>
@@ -1397,11 +1411,11 @@
         histDiv.innerHTML = logs.map(l => `
           <div class="bg-slate-50 p-2 rounded border border-slate-200">
             <div class="flex items-center justify-between font-bold text-slate-700">
-              <span>${l.counsellor_name} (${l.call_disposition.replace(/_/g, ' ')})</span>
+              <span>${h(l.counsellor_name)} (${h(l.call_disposition.replace(/_/g, ' '))})</span>
               <span class="text-[10px] text-slate-400 font-normal">${new Date(l.logged_at).toLocaleString()}</span>
             </div>
-            ${l.notes ? `<p class="text-slate-600 mt-1">${l.notes}</p>` : ''}
-            ${l.follow_up_date ? `<div class="text-[10px] text-amber-700 font-bold mt-1">Reminder: Follow up on ${l.follow_up_date}</div>` : ''}
+            ${l.notes ? `<p class="text-slate-600 mt-1">${h(l.notes)}</p>` : ''}
+            ${l.follow_up_date ? `<div class="text-[10px] text-amber-700 font-bold mt-1">Reminder: Follow up on ${h(l.follow_up_date)}</div>` : ''}
           </div>
         `).join('');
       } catch (err) {

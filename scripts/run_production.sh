@@ -24,5 +24,5 @@ exec uvicorn backend.app.main:app \
   --port "${PORT}" \
   --workers "${WORKERS}" \
   --proxy-headers \
-  --forwarded-allow-ips='*' \
+  --forwarded-allow-ips="${TRUSTED_PROXY_IPS:-127.0.0.1}" \
   --access-log

@@ -245,10 +245,15 @@ def grade_question(rule: QuestionRule, answer: Optional[StudentAnswer]) -> Quest
             )
 
         # Range verification: nat_min <= clean_val <= nat_max with small numerical tolerance
+        # Guards against single-boundary specifications and inverted min/max order
         tolerance = Decimal("0.00001")
         is_in_range = False
-        if rule.nat_min is not None and rule.nat_max is not None:
-            is_in_range = (rule.nat_min - tolerance) <= clean_val <= (rule.nat_max + tolerance)
+        nat_min = rule.nat_min if rule.nat_min is not None else rule.nat_max
+        nat_max = rule.nat_max if rule.nat_max is not None else rule.nat_min
+        if nat_min is not None and nat_max is not None:
+            lower = min(nat_min, nat_max) - tolerance
+            upper = max(nat_min, nat_max) + tolerance
+            is_in_range = lower <= clean_val <= upper
 
         if is_in_range:
             return QuestionGradingResult(
@@ -316,7 +321,7 @@ def grade_paper(
             core_frac += res.marks_awarded_fraction
 
         if res.is_negative:
-            lost_frac += Fraction(Decimal(str(res.marks_lost)))
+            lost_frac += -res.marks_awarded_fraction
 
         if res.is_mta:
             mta_count += 1
