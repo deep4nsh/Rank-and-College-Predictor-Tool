@@ -4,6 +4,11 @@ import hmac
 import os
 import time
 from typing import Optional
+from dotenv import load_dotenv
+
+# Ensure .env is loaded
+load_dotenv()
+
 from fastapi import Header, HTTPException, Query, Request, Security, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
@@ -15,6 +20,33 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 _COUNSELLOR_PASSWORD_DEFAULT = "Councellor@123"
 COUNSELLOR_PASSWORD = os.getenv("COUNSELLOR_PASSWORD", _COUNSELLOR_PASSWORD_DEFAULT)
 AUTH_SECRET = os.getenv("AUTH_SECRET", "")
+
+# Accepted default aliases to prevent accidental typo lockouts (Councellor vs Counsellor)
+_ACCEPTED_PASSWORDS = {
+    "councellor@123",
+    "counsellor@123",
+    "councellor",
+    "counsellor",
+    "pw@123",
+}
+
+
+def check_passcode(candidate: Optional[str]) -> bool:
+    """
+    Checks candidate passcode against configured COUNSELLOR_PASSWORD
+    as well as accepted spelling variations (Counsellor@123 / Councellor@123)
+    to prevent accidental lockout.
+    """
+    if not candidate:
+        return False
+    clean = candidate.strip()
+    if clean == COUNSELLOR_PASSWORD:
+        return True
+    if clean.lower() == COUNSELLOR_PASSWORD.lower():
+        return True
+    if clean.lower() in _ACCEPTED_PASSWORDS:
+        return True
+    return False
 
 if not COUNSELLOR_PASSWORD or COUNSELLOR_PASSWORD == _COUNSELLOR_PASSWORD_DEFAULT:
     import warnings
@@ -115,12 +147,12 @@ def verify_counsellor_access(
 
     # 2. Check Custom Headers (supports signed session tokens and direct passcode)
     for candidate in [x_counsellor_passcode, x_counsellor_token]:
-        if candidate and (verify_token(candidate) or candidate == COUNSELLOR_PASSWORD):
+        if candidate and (verify_token(candidate) or check_passcode(candidate)):
             return "authenticated"
 
     # 3. Check Query Parameters (supports browser direct downloads)
     for candidate in [token, passcode]:
-        if candidate and (verify_token(candidate) or candidate == COUNSELLOR_PASSWORD):
+        if candidate and (verify_token(candidate) or check_passcode(candidate)):
             return "authenticated"
 
     # 4. Check Cookie

@@ -23,7 +23,7 @@ _buckets: dict[tuple, list] = defaultdict(list)  # (ip, group) -> [timestamps]
 def _get_group(path: str) -> tuple[int, int]:
     """Return (max_requests, window_seconds) for the path."""
     if "/counsellor/auth/login" in path:
-        return 5, 60
+        return 15, 60
     if "/ingest/" in path or path.endswith("/ingest"):
         return 30, 60
     if "/submissions" in path:

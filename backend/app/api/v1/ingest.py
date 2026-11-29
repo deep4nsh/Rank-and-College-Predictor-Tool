@@ -201,6 +201,9 @@ def bulk_csv_import_endpoint(
         raise HTTPException(status_code=413, detail="CSV payload exceeds 5 MB limit.")
     try:
         res = process_bulk_import(payload.csv_content, db)
+        if res.successful_count > 0:
+            from backend.app.core.realtime import notify_analytics_update
+            notify_analytics_update()
         return BulkCsvImportResponse(
             total_rows=res.total_rows,
             successful_count=res.successful_count,

@@ -9,6 +9,7 @@ from backend.app.core.grader import QuestionRule, StudentAnswer, grade_paper
 from backend.app.core.matcher import match_options_for_student
 from backend.app.core.normalizer import normalize_gate_score
 from backend.app.core.rank_spline import MonotonicRankEngine
+from backend.app.core.realtime import notify_analytics_update
 from backend.app.core.knowledge_base import (
     get_branch_matrix,
     get_ccmt_cutoffs,
@@ -162,6 +163,7 @@ def submit_student_exam_paper(
         )
         db.add(eval_model)
         db.commit()
+        notify_analytics_update()
 
         return {
             "status": "success",
@@ -408,6 +410,7 @@ def submit_student_exam_paper(
     )
     db.add(eval_model)
     db.commit()
+    notify_analytics_update()
 
     return {
         "status": "success",

@@ -8,6 +8,11 @@ client = TestClient(app)
 
 def setup_module():
     Base.metadata.create_all(bind=engine)
+    from backend.app.db.session import SessionLocal
+    from backend.app.db.models import CounsellorCallLogModel
+    with SessionLocal() as db:
+        db.query(CounsellorCallLogModel).filter_by(student_phone="9876500001").delete()
+        db.commit()
 
 
 def test_counsellor_call_logging_and_history():
@@ -105,6 +110,29 @@ def test_lead_summary_analytics():
     assert data["total_submissions"] >= 1
     assert "INTERESTED_IN_BATCH" in data["disposition_counts"]
     assert data["avg_marks_lost_to_negatives"] >= 0.0
+    # Verify backward/forward compatibility fields for real-time counsellor KPI cards
+    assert "priority_counts" in data
+    assert "SUPER_TOPPER" in data["priority_counts"]
+    assert "PSU_AND_TOP_IIT" in data["priority_counts"]
+    assert "high_negative_marks_candidates" in data
+
+
+def test_lead_summary_realtime_stream_endpoint():
+    """
+    Verifies that /analytics/stream provides valid Server-Sent Events (SSE)
+    and delivers instant real-time KPI counts.
+    """
+    with client.stream("GET", "/api/v1/counsellor/analytics/stream") as stream:
+        assert stream.status_code == 200
+        assert "text/event-stream" in stream.headers["content-type"]
+        # Read the first event
+        for line in stream.iter_lines():
+            if line and line.startswith("data: "):
+                import json
+                payload = json.loads(line[6:])
+                assert "total_submissions" in payload
+                assert "priority_counts" in payload
+                break
 
 
 def test_export_leads_csv():

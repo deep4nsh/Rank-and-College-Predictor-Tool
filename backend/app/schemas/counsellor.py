@@ -35,5 +35,7 @@ class LeadSummaryAnalyticsSchema(BaseModel):
     nit_prospect_count: int
     nurture_repeater_count: int
     disposition_counts: Dict[str, int]
+    priority_counts: Dict[str, int] = {}
     high_negative_marks_count: int
+    high_negative_marks_candidates: int = 0
     avg_marks_lost_to_negatives: float

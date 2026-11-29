@@ -48,6 +48,8 @@ def create_answer_key(
         paper = PaperModel(paper_code=paper_code, year=2025)
         db.add(paper)
         db.commit()
+    from backend.app.core.realtime import notify_analytics_update
+    notify_analytics_update()
 
     # Auto-provision QuestionModel records to enforce foreign key integrity
     existing_q_ids = {
@@ -99,6 +101,8 @@ def create_answer_key(
         db.add(key_item)
 
     db.commit()
+    from backend.app.core.realtime import notify_analytics_update
+    notify_analytics_update()
     db.refresh(new_key)
 
     return {
@@ -330,6 +334,8 @@ def re_evaluate_submissions(
         re_evaluated_count += 1
 
     db.commit()
+    from backend.app.core.realtime import notify_analytics_update
+    notify_analytics_update()
 
     avg_delta = float(sum(deltas) / len(deltas)) if deltas else 0.0
 

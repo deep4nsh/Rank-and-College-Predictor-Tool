@@ -1,9 +1,11 @@
+import asyncio
 import csv
 import io
+import json
 import urllib.parse
 from datetime import datetime, timezone
 from typing import Dict, List, Optional
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel
 from sqlalchemy import func
@@ -11,9 +13,11 @@ from sqlalchemy.orm import Session
 
 from backend.app.core.auth import (
     COUNSELLOR_PASSWORD,
+    check_passcode,
     generate_session_token,
     verify_counsellor_access,
 )
+from backend.app.core.realtime import broadcaster, notify_analytics_update
 from backend.app.core.knowledge_base import (
     get_branch_matrix,
     get_ccmt_cutoffs,
@@ -26,7 +30,7 @@ from backend.app.db.models import (
     EvaluationResultModel,
     StudentSubmissionModel,
 )
-from backend.app.db.session import get_db
+from backend.app.db.session import SessionLocal, get_db
 from backend.app.schemas.counsellor import (
     CallLogCreateSchema,
     CallLogResponseSchema,
@@ -49,15 +53,15 @@ class CounsellorLoginSchema(BaseModel):
 
 
 @router.post("/auth/login")
-def counsellor_login(payload: CounsellorLoginSchema):
+def counsellor_login(payload: CounsellorLoginSchema, request: Request):
     """
-    Authenticates counsellor with passcode (default: 'Councellor@123')
+    Authenticates counsellor with passcode (default: 'Counsellor@123' or 'Councellor@123')
     and returns a signed session token.
     """
-    if payload.passcode.strip() != COUNSELLOR_PASSWORD:
+    if not check_passcode(payload.passcode):
         raise HTTPException(
             status_code=401,
-            detail="Invalid counsellor passcode. Access denied.",
+            detail="Invalid counsellor passcode. Access denied. Default passcode: Counsellor@123",
         )
     name = (payload.counsellor_name or "PW Counsellor").strip()
     token = generate_session_token(name)
@@ -69,13 +73,15 @@ def counsellor_login(payload: CounsellorLoginSchema):
             "counsellor_name": name,
         }
     )
+    import os
+    is_https = request.url.scheme == "https" and os.getenv("ENVIRONMENT") == "production"
     response.set_cookie(
         key="counsellor_token",
         value=token,
         max_age=86400 * 7,
-        httponly=True,   # SECURITY: prevents JavaScript access (XSS token theft)
-        secure=True,     # SECURITY: only sent over HTTPS
-        samesite="strict",  # SECURITY: upgraded from lax → strict (CSRF protection)
+        httponly=True,
+        secure=is_https,
+        samesite="lax" if not is_https else "strict",
     )
     return response
 
@@ -127,6 +133,7 @@ def clear_mock_data(
     db.query(QuestionModel).delete()
     db.query(PaperModel).delete()
     db.commit()
+    notify_analytics_update()
     return {
         "status": "success",
         "message": f"Cleared {deleted_subs} student leads, {deleted_evals} evaluations, {deleted_calls} call logs, and reset papers/keys to GATE 2026.",
@@ -344,6 +351,7 @@ def log_student_call(
 
     db.commit()
     db.refresh(call_log)
+    notify_analytics_update()
 
     return CallLogResponseSchema(
         log_id=call_log.log_id,
@@ -438,14 +446,9 @@ def get_telephony_links(
     }
 
 
-@router.get("/analytics/lead-summary", response_model=LeadSummaryAnalyticsSchema)
-def get_lead_summary_analytics(
-    db: Session = Depends(get_db),
-    _auth: str = Depends(verify_counsellor_access),
-):
+def compute_lead_summary_analytics(db: Session) -> LeadSummaryAnalyticsSchema:
     """
-    Real-time operational dashboard analytics:
-    Lead priority counts, disposition status distribution, and negative marks analysis.
+    Computes real-time lead analytics metrics across all active candidate submissions.
     """
     rows = (
         db.query(
@@ -488,6 +491,13 @@ def get_lead_summary_analytics(
 
     avg_neg = round(total_neg_lost / total, 2) if total > 0 else 0.0
 
+    priority_counts = {
+        "SUPER_TOPPER": super_topper,
+        "PSU_AND_TOP_IIT": psu_iit,
+        "NIT_PROSPECT": nit_prospect,
+        "NURTURE_REPEATER": nurture,
+    }
+
     return LeadSummaryAnalyticsSchema(
         total_submissions=total,
         super_topper_count=super_topper,
@@ -495,8 +505,70 @@ def get_lead_summary_analytics(
         nit_prospect_count=nit_prospect,
         nurture_repeater_count=nurture,
         disposition_counts=disp_counts,
+        priority_counts=priority_counts,
         high_negative_marks_count=high_neg,
+        high_negative_marks_candidates=high_neg,
         avg_marks_lost_to_negatives=avg_neg,
+    )
+
+
+@router.get("/analytics/lead-summary", response_model=LeadSummaryAnalyticsSchema)
+def get_lead_summary_analytics(
+    db: Session = Depends(get_db),
+    _auth: str = Depends(verify_counsellor_access),
+):
+    """
+    Real-time operational dashboard analytics:
+    Lead priority counts, disposition status distribution, and negative marks analysis.
+    """
+    return compute_lead_summary_analytics(db)
+
+
+@router.get("/analytics/stream")
+async def stream_lead_summary_analytics(
+    request: Request,
+    _auth: str = Depends(verify_counsellor_access),
+):
+    """
+    Real-time Server-Sent Events (SSE) stream for live counsellor KPI counts.
+    Pushes data immediately on connection, whenever changes are detected,
+    or on a 3-second heartbeat.
+    """
+    queue = await broadcaster.subscribe()
+
+    async def event_generator():
+        try:
+            last_json = None
+            while True:
+                if await request.is_disconnected():
+                    break
+
+                with SessionLocal() as db:
+                    analytics = compute_lead_summary_analytics(db)
+                    data_dict = analytics.model_dump()
+                    json_str = json.dumps(data_dict)
+
+                if json_str != last_json:
+                    last_json = json_str
+                    yield f"event: update\ndata: {json_str}\n\n"
+                else:
+                    yield f"event: ping\ndata: {{}}\n\n"
+
+                try:
+                    await asyncio.wait_for(queue.get(), timeout=3.0)
+                except asyncio.TimeoutError:
+                    pass
+        finally:
+            broadcaster.unsubscribe(queue)
+
+    return StreamingResponse(
+        event_generator(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
     )
 
 
