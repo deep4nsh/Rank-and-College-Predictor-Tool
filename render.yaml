@@ -15,12 +15,14 @@ services:
     envVars:
       - key: PORTAL_MODE
         value: student
+      - key: AUTH_SECRET
+        value: pw-gate-counsellor-secret-key-2025-stable-prod
       - key: DATABASE_URL
         fromDatabase:
           name: pw-gate-db
           property: connectionString
 
-  # 2. Counsellor Operations Station Web Service (Password: Councellor@123)
+  # 2. Counsellor Operations Station Web Service (Password: Counsellor@123 or Councellor@123)
   - type: web
     name: pw-gate-counsellor
     env: python
@@ -31,7 +33,9 @@ services:
       - key: PORTAL_MODE
         value: counsellor
       - key: COUNSELLOR_PASSWORD
-        value: Councellor@123
+        value: Counsellor@123
+      - key: AUTH_SECRET
+        value: pw-gate-counsellor-secret-key-2025-stable-prod
       - key: DATABASE_URL
         fromDatabase:
           name: pw-gate-db

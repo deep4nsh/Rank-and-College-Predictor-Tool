@@ -24,15 +24,15 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         response.headers["Strict-Transport-Security"] = (
             "max-age=31536000; includeSubDomains"
         )
-        # Content-Security-Policy – strict but allows Tailwind CDN & FontAwesome CDN
-        # used by both HTML portals.
+        # Content-Security-Policy – allows inline scripts/styles for single-page portals,
+        # Tailwind CDN & FontAwesome CDN.
         csp = (
             "default-src 'self'; "
-            "script-src 'self' https://cdn.tailwindcss.com; "
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com; "
             "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; "
             "font-src 'self' https://cdnjs.cloudflare.com data:; "
-            "img-src 'self' data:; "
-            "connect-src 'self'; "
+            "img-src 'self' data: https:; "
+            "connect-src 'self' https: wss:; "
             "frame-ancestors 'none'; "
             "object-src 'none'; "
             "base-uri 'self';"

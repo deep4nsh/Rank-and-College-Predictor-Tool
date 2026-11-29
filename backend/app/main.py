@@ -96,6 +96,13 @@ NO_CACHE_HEADERS = {
 }
 
 
+@app.api_route("/favicon.ico", methods=["GET", "HEAD"], include_in_schema=False)
+@app.api_route("/favicon.png", methods=["GET", "HEAD"], include_in_schema=False)
+@app.api_route("/favicon.svg", methods=["GET", "HEAD"], include_in_schema=False)
+def serve_favicon():
+    return Response(content=b"", status_code=204)
+
+
 @app.api_route("/", methods=["GET", "HEAD"])
 def serve_root():
     """
