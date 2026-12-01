@@ -298,123 +298,6 @@
           </button>
         </div>
       </div>
-
-      <!-- Submission Confirmation & Counsellor Lead Receipt Section (Shown after candidate submits - Zero scores exposed) -->
-      <div id="results-section" class="hidden mt-8 bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
-        <!-- Top Branded Header -->
-        <div class="bg-gradient-to-r from-pw-blue via-blue-900 to-indigo-950 text-white p-6 sm:p-8">
-          <div class="flex flex-wrap items-center justify-between gap-4">
-            <div class="flex items-center space-x-4">
-              <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 text-emerald-400 flex items-center justify-center text-3xl shadow-lg">
-                <i class="fa-solid fa-check"></i>
-              </div>
-              <div>
-                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-black tracking-wider uppercase border border-emerald-400/30">
-                  Response Submitted Successfully
-                </span>
-                <h2 id="conf-student-name" class="text-2xl sm:text-3xl font-black mt-1.5 tracking-tight text-white">Candidate Name</h2>
-                <p id="conf-paper-meta" class="text-xs text-blue-200 mt-0.5">GATE CS (Shift 1) • Registered Mobile: +91 9876543210</p>
-              </div>
-            </div>
-            <div class="hidden sm:block text-right">
-              <div class="text-[11px] uppercase tracking-wider text-blue-300 font-semibold">Counselling Lead Status</div>
-              <div class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-400 text-slate-900 font-black text-xs mt-1 shadow-sm">
-                <span class="w-2 h-2 rounded-full bg-slate-900 animate-ping"></span>
-                <span>Queued for PW Mentor Call</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Receipt & Reassurance Body -->
-        <div class="p-6 sm:p-8 space-y-6">
-          <!-- Official Notice Banner -->
-          <div class="p-5 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50/70 border border-blue-200/80 flex items-start space-x-4 shadow-xs">
-            <div class="w-10 h-10 rounded-xl bg-pw-blue text-white flex items-center justify-center flex-shrink-0 text-lg shadow-sm mt-0.5">
-              <i class="fa-solid fa-headset"></i>
-            </div>
-            <div class="space-y-1">
-              <h3 class="font-black text-slate-900 text-base">Physics Wallah (PW) Counselling Team Will Connect Shortly</h3>
-              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                Thank you for submitting your GATE response sheet. Your submission has been securely recorded. Our dedicated <strong>Physics Wallah GATE Admissions & Academic Mentorship Panel</strong> is processing your paper against official consensus answer keys and multi-session normalization models.
-              </p>
-              <p class="text-xs text-pw-accent font-semibold pt-1">
-                A senior PW GATE counselor will reach out directly to your registered number to discuss your complete performance analysis, predicted AIR band, and personalized IIT / NIT / PSU admissions roadmap.
-              </p>
-            </div>
-          </div>
-
-          <!-- Submission Verification Strip -->
-          <div class="bg-slate-50 rounded-xl p-5 border border-slate-200">
-            <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3 flex items-center space-x-1.5">
-              <i class="fa-solid fa-clipboard-check text-pw-accent"></i>
-              <span>Official Submission Summary</span>
-            </h4>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
-              <div>
-                <span class="text-slate-400 block text-[11px]">Candidate Name</span>
-                <span id="summary-name" class="font-bold text-slate-800 text-sm">--</span>
-              </div>
-              <div>
-                <span class="text-slate-400 block text-[11px]">Contact Number</span>
-                <span id="summary-phone" class="font-bold font-mono text-slate-800 text-sm">--</span>
-              </div>
-              <div>
-                <span class="text-slate-400 block text-[11px]">Exam Discipline</span>
-                <span id="summary-paper" class="font-bold text-pw-blue text-sm">--</span>
-              </div>
-              <div>
-                <span class="text-slate-400 block text-[11px]">Category & Session</span>
-                <span id="summary-category" class="font-bold text-slate-800 text-sm">--</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3-Step Admissions Roadmap -->
-          <div>
-            <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">What Happens Next?</h4>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-              <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 relative">
-                <div class="flex items-center space-x-2 text-emerald-800 font-bold text-xs mb-1.5">
-                  <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px]">1</span>
-                  <span>Responses Recorded</span>
-                </div>
-                <p class="text-[11px] text-slate-600 leading-snug">All responses securely ingested into the centralized PW candidate database.</p>
-                <span class="mt-2 inline-block text-[10px] font-bold text-emerald-700 uppercase">Completed ✓</span>
-              </div>
-
-              <div class="p-4 rounded-xl border border-blue-200 bg-blue-50/40 relative">
-                <div class="flex items-center space-x-2 text-pw-blue font-bold text-xs mb-1.5">
-                  <span class="w-5 h-5 rounded-full bg-pw-blue text-white flex items-center justify-center text-[10px]">2</span>
-                  <span>Normalization & Triage</span>
-                </div>
-                <p class="text-[11px] text-slate-600 leading-snug">Multi-session spline normalization, AIR forecasting, and COAP/CCMT cutoff analysis.</p>
-                <span class="mt-2 inline-block text-[10px] font-bold text-blue-700 uppercase">In Progress ⚙️</span>
-              </div>
-
-              <div class="p-4 rounded-xl border border-indigo-200 bg-indigo-50/40 relative">
-                <div class="flex items-center space-x-2 text-indigo-900 font-bold text-xs mb-1.5">
-                  <span class="w-5 h-5 rounded-full bg-indigo-700 text-white flex items-center justify-center text-[10px]">3</span>
-                  <span>1-on-1 Mentor Tele-Connect</span>
-                </div>
-                <p class="text-[11px] text-slate-600 leading-snug">Senior PW counselor calls you with tailored college preferences, PSU GD/PI guidance, and batch options.</p>
-                <span class="mt-2 inline-block text-[10px] font-bold text-indigo-700 uppercase">Upcoming 📞</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Assistance Footer -->
-          <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-3">
-            <div class="flex items-center space-x-2">
-              <i class="fa-solid fa-shield-halved text-emerald-600"></i>
-              <span>Physics Wallah Official GATE Admissions & Mentorship Cell</span>
-            </div>
-            <div>
-              <span>Need immediate assistance? Email: <strong class="text-slate-700">gate.admissions@pw.live</strong></span>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- TAB 2: DIGIALM SCRAPER -->
@@ -567,6 +450,201 @@
             <i class="fa-solid fa-wand-magic-sparkles"></i>
             <span>Parse &amp; Grade Pasted HTML</span>
           </button>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHARED SUBMISSION CONFIRMATION & TRANSPARENT DETAILED PREDICTIONS SECTION -->
+    <section id="results-section" class="hidden mt-8 bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+      <!-- Top Branded Header -->
+      <div class="bg-gradient-to-r from-pw-blue via-blue-900 to-indigo-950 text-white p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center space-x-4">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 text-emerald-400 flex items-center justify-center text-3xl shadow-lg">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-black tracking-wider uppercase border border-emerald-400/30">
+                  Response Submitted Successfully
+                </span>
+                <span id="pred-priority-pill" class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-bold border border-amber-400/30">
+                  Evaluated
+                </span>
+              </div>
+              <h2 id="conf-student-name" class="text-2xl sm:text-3xl font-black mt-1.5 tracking-tight text-white">Candidate Name</h2>
+              <p id="conf-paper-meta" class="text-xs text-blue-200 mt-0.5">GATE CS (Shift 1) • Registered Mobile: +91 9876543210</p>
+            </div>
+          </div>
+          <div class="text-left sm:text-right">
+            <div class="text-[11px] uppercase tracking-wider text-blue-300 font-semibold">Counselling Lead Status</div>
+            <div class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-400 text-slate-900 font-black text-xs mt-1 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-slate-900 animate-ping"></span>
+              <span>Queued for PW Mentor Call</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Predictions & Transparency Body -->
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- Core Score & Rank KPI Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4">
+            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Raw GATE Marks</span>
+            <div class="flex items-baseline space-x-1.5 mt-1">
+              <span id="pred-raw-score" class="text-2xl sm:text-3xl font-black text-pw-blue font-mono">--</span>
+              <span class="text-xs font-bold text-slate-400">/ 100</span>
+            </div>
+            <p id="pred-raw-split" class="text-[11px] text-slate-600 mt-1.5 font-medium">--</p>
+          </div>
+
+          <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4">
+            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Normalized Marks</span>
+            <div class="flex items-baseline space-x-1.5 mt-1">
+              <span id="pred-norm-score" class="text-2xl sm:text-3xl font-black text-indigo-700 font-mono">--</span>
+              <span class="text-xs font-bold text-slate-400">/ 100</span>
+            </div>
+            <p id="pred-norm-note" class="text-[11px] text-slate-600 mt-1.5 font-medium">--</p>
+          </div>
+
+          <div class="bg-purple-50/70 border border-purple-200 rounded-2xl p-4">
+            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Predicted GATE Score</span>
+            <div class="flex items-baseline space-x-1.5 mt-1">
+              <span id="pred-gate-score" class="text-2xl sm:text-3xl font-black text-purple-700 font-mono">--</span>
+              <span class="text-xs font-bold text-slate-400">/ 1000</span>
+            </div>
+            <p id="pred-tier-summary" class="text-[11px] text-slate-600 mt-1.5 font-medium">--</p>
+          </div>
+
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4">
+            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Predicted AIR Band</span>
+            <div class="flex items-baseline space-x-1.5 mt-1">
+              <span id="pred-air-main" class="text-2xl sm:text-3xl font-black text-emerald-700 font-mono">--</span>
+            </div>
+            <p id="pred-air-range" class="text-[11px] text-slate-600 mt-1.5 font-medium">--</p>
+          </div>
+        </div>
+
+        <!-- Question Accuracy Strip (Shown for OMR & Digialm) -->
+        <div id="pred-accuracy-strip" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="font-bold text-slate-700"><i class="fa-solid fa-bullseye text-pw-accent mr-1"></i> Response Accuracy Breakdown:</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold">Correct: <span id="acc-correct">0</span></span>
+              <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-bold">Incorrect: <span id="acc-incorrect">0</span></span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 font-bold">Unattempted: <span id="acc-unattempted">0</span></span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-bold">Marks Lost to Negatives: -<span id="acc-neg-lost">0</span></span>
+            </div>
+            <span id="acc-pct" class="font-black text-pw-blue font-mono">Accuracy: --%</span>
+          </div>
+        </div>
+
+        <!-- Methodology & Calculation Transparency Panel -->
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider flex items-center space-x-1.5">
+              <i class="fa-solid fa-magnifying-glass-chart text-pw-accent"></i>
+              <span>Calculation Transparency &amp; Prediction Methodology</span>
+            </h3>
+            <span id="trans-confidence-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">
+              Model Confidence: --
+            </span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="bg-white rounded-lg p-3 border border-slate-200/80">
+              <span class="text-[10px] text-slate-400 uppercase font-bold block">Answer Key / Source</span>
+              <span id="trans-key-source" class="font-bold text-slate-800 mt-0.5 block">--</span>
+            </div>
+            <div class="bg-white rounded-lg p-3 border border-slate-200/80">
+              <span class="text-[10px] text-slate-400 uppercase font-bold block">Normalization &amp; Live Shift</span>
+              <span id="trans-norm-details" class="font-semibold text-slate-700 mt-0.5 block">--</span>
+            </div>
+            <div class="bg-white rounded-lg p-3 border border-slate-200/80">
+              <span class="text-[10px] text-slate-400 uppercase font-bold block">AIR Spline &amp; Drift</span>
+              <span id="trans-rank-details" class="font-semibold text-slate-700 mt-0.5 block">--</span>
+            </div>
+            <div class="bg-white rounded-lg p-3 border border-slate-200/80">
+              <span class="text-[10px] text-slate-400 uppercase font-bold block">Cutoff Weighting &amp; Profile</span>
+              <span id="trans-cutoff-details" class="font-semibold text-slate-700 mt-0.5 block">--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed College, PSU & Audit Predictions Tabs -->
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <div class="bg-slate-100/80 border-b border-slate-200 p-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+              <button type="button" onclick="switchPredictionTab('coap')" id="pred-tab-btn-coap" class="px-3 py-1.5 rounded-lg bg-pw-blue text-white transition">
+                IITs &amp; IISc (COAP) <span id="cnt-coap" class="ml-1 px-1.5 py-0.2 rounded bg-white/20 text-[10px]">0</span>
+              </button>
+              <button type="button" onclick="switchPredictionTab('ccmt')" id="pred-tab-btn-ccmt" class="px-3 py-1.5 rounded-lg bg-white text-slate-700 hover:bg-slate-200 transition border border-slate-200">
+                NITs &amp; IIITs (CCMT) <span id="cnt-ccmt" class="ml-1 px-1.5 py-0.2 rounded bg-slate-100 text-[10px]">0</span>
+              </button>
+              <button type="button" onclick="switchPredictionTab('psu')" id="pred-tab-btn-psu" class="px-3 py-1.5 rounded-lg bg-white text-slate-700 hover:bg-slate-200 transition border border-slate-200">
+                PSU Eligibility <span id="cnt-psu" class="ml-1 px-1.5 py-0.2 rounded bg-slate-100 text-[10px]">0</span>
+              </button>
+              <button type="button" onclick="switchPredictionTab('inter')" id="pred-tab-btn-inter" class="px-3 py-1.5 rounded-lg bg-white text-slate-700 hover:bg-slate-200 transition border border-slate-200">
+                Interdisciplinary <span id="cnt-inter" class="ml-1 px-1.5 py-0.2 rounded bg-slate-100 text-[10px]">0</span>
+              </button>
+              <button type="button" onclick="switchPredictionTab('audit')" id="pred-tab-btn-audit" class="hidden px-3 py-1.5 rounded-lg bg-white text-slate-700 hover:bg-slate-200 transition border border-slate-200">
+                Question Audit <span id="cnt-audit" class="ml-1 px-1.5 py-0.2 rounded bg-slate-100 text-[10px]">0</span>
+              </button>
+            </div>
+            <div class="flex items-center space-x-2 text-[11px] font-bold">
+              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Safe: <span id="tier-cnt-safe">0</span></span>
+              <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800">Target: <span id="tier-cnt-target">0</span></span>
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800">Ambitious: <span id="tier-cnt-ambitious">0</span></span>
+            </div>
+          </div>
+
+          <div class="p-4 bg-white">
+            <div id="pred-pane-coap" class="overflow-x-auto max-h-[420px] custom-scrollbar"></div>
+            <div id="pred-pane-ccmt" class="hidden overflow-x-auto max-h-[420px] custom-scrollbar"></div>
+            <div id="pred-pane-psu" class="hidden overflow-x-auto max-h-[420px] custom-scrollbar"></div>
+            <div id="pred-pane-inter" class="hidden overflow-x-auto max-h-[420px] custom-scrollbar"></div>
+            <div id="pred-pane-audit" class="hidden space-y-3">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="font-bold text-slate-600">Filter Questions:</span>
+                <button type="button" onclick="filterAuditRows('ALL')" class="audit-filter-btn px-2.5 py-1 rounded-lg bg-pw-blue text-white font-semibold" data-filter="ALL">All</button>
+                <button type="button" onclick="filterAuditRows('CORRECT')" class="audit-filter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold" data-filter="CORRECT">Correct</button>
+                <button type="button" onclick="filterAuditRows('INCORRECT')" class="audit-filter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold" data-filter="INCORRECT">Incorrect / Negative</button>
+                <button type="button" onclick="filterAuditRows('SKIPPED')" class="audit-filter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold" data-filter="SKIPPED">Unattempted</button>
+              </div>
+              <div id="pred-audit-table" class="overflow-x-auto max-h-[380px] custom-scrollbar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submission Verification & PW Counselling Strip -->
+        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+            <div>
+              <span class="text-slate-400 block text-[11px]">Candidate Name</span>
+              <span id="summary-name" class="font-bold text-slate-800 text-sm">--</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block text-[11px]">Contact Number</span>
+              <span id="summary-phone" class="font-bold font-mono text-slate-800 text-sm">--</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block text-[11px]">Exam Discipline</span>
+              <span id="summary-paper" class="font-bold text-pw-blue text-sm">--</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block text-[11px]">Category &amp; Session</span>
+              <span id="summary-category" class="font-bold text-slate-800 text-sm">--</span>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+            <div class="flex items-center space-x-2">
+              <i class="fa-solid fa-headset text-pw-blue"></i>
+              <span>Recorded in PW Admissions Desk — a senior mentor will connect shortly for 1-on-1 COAP / CCMT / PSU counselling.</span>
+            </div>
+            <span class="text-slate-500">Queries: <strong class="text-slate-700">gate.admissions@pw.live</strong></span>
+          </div>
         </div>
       </div>
     </section>
@@ -1006,7 +1084,184 @@
       }
     }
 
-    // Render Official Submission Confirmation Receipt (Zero scores exposed to candidate)
+    function escHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#x27;');
+    }
+
+    let lastAuditRows = [];
+    let currentPredTab = 'coap';
+
+    function switchPredictionTab(tabKey) {
+      currentPredTab = tabKey;
+      const keys = ['coap', 'ccmt', 'psu', 'inter', 'audit'];
+      keys.forEach(k => {
+        const pane = document.getElementById(`pred-pane-${k}`);
+        const btn = document.getElementById(`pred-tab-btn-${k}`);
+        if (pane) pane.classList.toggle('hidden', k !== tabKey);
+        if (btn) {
+          if (k === tabKey) {
+            btn.className = "px-3 py-1.5 rounded-lg bg-pw-blue text-white transition";
+          } else {
+            const wasHidden = btn.classList.contains('hidden') ? 'hidden ' : '';
+            btn.className = `${wasHidden}px-3 py-1.5 rounded-lg bg-white text-slate-700 hover:bg-slate-200 transition border border-slate-200`;
+          }
+        }
+      });
+    }
+
+    function renderTierBadge(tier) {
+      const t = (tier || 'AMBITIOUS').toUpperCase();
+      if (t === 'SAFE') return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">SAFE</span>`;
+      if (t === 'TARGET') return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">TARGET</span>`;
+      return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">AMBITIOUS</span>`;
+    }
+
+    function renderCollegeTable(items, emptyMessage) {
+      if (!items || items.length === 0) {
+        return `<div class="text-center py-8 text-xs text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-300">${escHtml(emptyMessage)}</div>`;
+      }
+      return `
+        <table class="w-full text-left text-xs border-collapse">
+          <thead class="bg-slate-50 text-[10px] uppercase text-slate-500 font-bold border-b border-slate-200 sticky top-0">
+            <tr>
+              <th class="py-2.5 px-3">Institute</th>
+              <th class="py-2.5 px-3">Program / Branch</th>
+              <th class="py-2.5 px-2.5 text-center">Offer Mode</th>
+              <th class="py-2.5 px-2.5 text-center">Match Tier</th>
+              <th class="py-2.5 px-2.5 text-center">Chance</th>
+              <th class="py-2.5 px-3 text-center">Cutoffs (26 / 25 / 24)</th>
+              <th class="py-2.5 px-3">Counsellor / Cutoff Insight</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${items.map(o => {
+              const offerBadge = o.offer_type === 'DIRECT_OFFER'
+                ? `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Direct Offer</span>`
+                : `<span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold">Interview / Test</span>`;
+              const c26 = o.closing_2026 ?? '--';
+              const c25 = o.closing_2025 ?? '--';
+              const c24 = o.closing_2024 ?? '--';
+              return `
+                <tr class="hover:bg-slate-50/70">
+                  <td class="py-2.5 px-3 font-bold text-slate-800">${escHtml(o.institution_name)}</td>
+                  <td class="py-2.5 px-3 text-slate-700 font-medium">${escHtml(o.program_name)}</td>
+                  <td class="py-2.5 px-2.5 text-center">${offerBadge}</td>
+                  <td class="py-2.5 px-2.5 text-center">${renderTierBadge(o.match_tier)}</td>
+                  <td class="py-2.5 px-2.5 text-center font-mono font-bold text-pw-blue">${escHtml(o.probability_pct)}%</td>
+                  <td class="py-2.5 px-3 text-center font-mono text-[11px] text-slate-600">
+                    <span class="font-bold text-slate-900">${escHtml(o.historical_closing_score)}</span>
+                    <span class="text-slate-400 block text-[10px]">${escHtml(c26)} / ${escHtml(c25)} / ${escHtml(c24)}</span>
+                  </td>
+                  <td class="py-2.5 px-3 text-[11px] text-slate-600 max-w-xs">${escHtml(o.counsellor_note || '--')}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderPsuTable(items) {
+      if (!items || items.length === 0) {
+        return `<div class="text-center py-8 text-xs text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-300">No PSU recruitment records matched for this discipline.</div>`;
+      }
+      return `
+        <table class="w-full text-left text-xs border-collapse">
+          <thead class="bg-slate-50 text-[10px] uppercase text-slate-500 font-bold border-b border-slate-200 sticky top-0">
+            <tr>
+              <th class="py-2.5 px-3">PSU Organization</th>
+              <th class="py-2.5 px-3">Post</th>
+              <th class="py-2.5 px-2.5 text-center">Min GATE Score</th>
+              <th class="py-2.5 px-2.5 text-center">Min B.Tech / Age</th>
+              <th class="py-2.5 px-2.5 text-center">Eligibility</th>
+              <th class="py-2.5 px-2.5 text-center">Tier &amp; Chance</th>
+              <th class="py-2.5 px-3">Eligibility Note</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${items.map(p => {
+              const eligBadge = p.is_eligible
+                ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] font-bold">ELIGIBLE</span>`
+                : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200 text-[10px] font-bold">NOT ELIGIBLE</span>`;
+              return `
+                <tr class="hover:bg-slate-50/70">
+                  <td class="py-2.5 px-3 font-bold text-slate-800">${escHtml(p.psu_name)}</td>
+                  <td class="py-2.5 px-3 text-slate-700">${escHtml(p.post_name)}</td>
+                  <td class="py-2.5 px-2.5 text-center font-mono font-bold text-slate-800">${escHtml(p.min_gate_score)}</td>
+                  <td class="py-2.5 px-2.5 text-center font-mono text-[11px] text-slate-600">${escHtml(p.min_btech_percentage)}% / ${escHtml(p.max_age_general)}y</td>
+                  <td class="py-2.5 px-2.5 text-center">${eligBadge}</td>
+                  <td class="py-2.5 px-2.5 text-center">${p.is_eligible ? `${renderTierBadge(p.match_tier)} <span class="ml-1 font-mono font-bold text-pw-blue">${escHtml(p.probability_pct)}%</span>` : '<span class="text-slate-400">--</span>'}</td>
+                  <td class="py-2.5 px-3 text-[11px] text-slate-600 max-w-xs">${escHtml(p.eligibility_note)}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function filterAuditRows(mode = 'ALL') {
+      document.querySelectorAll('.audit-filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === mode;
+        btn.className = active
+          ? "audit-filter-btn px-2.5 py-1 rounded-lg bg-pw-blue text-white font-semibold"
+          : "audit-filter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200";
+      });
+
+      const container = document.getElementById('pred-audit-table');
+      if (!container) return;
+
+      let rows = lastAuditRows || [];
+      if (mode === 'CORRECT') rows = rows.filter(r => r.is_correct);
+      else if (mode === 'INCORRECT') rows = rows.filter(r => r.is_attempted && !r.is_correct);
+      else if (mode === 'SKIPPED') rows = rows.filter(r => !r.is_attempted);
+
+      if (rows.length === 0) {
+        container.innerHTML = `<div class="text-center py-6 text-xs text-slate-500">No questions match this filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <table class="w-full text-left text-xs border-collapse">
+          <thead class="bg-slate-50 text-[10px] uppercase text-slate-500 font-bold border-b border-slate-200 sticky top-0">
+            <tr>
+              <th class="py-2 px-3">Q.No</th>
+              <th class="py-2 px-3">Section / Topic</th>
+              <th class="py-2 px-2.5 text-center">Type</th>
+              <th class="py-2 px-3 text-center">Your Answer</th>
+              <th class="py-2 px-3 text-center">Official Key</th>
+              <th class="py-2 px-3 text-right">Marks</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${rows.map(r => {
+              const marks = Number(r.marks_awarded || 0);
+              const marksCls = marks > 0 ? 'text-emerald-700 font-bold' : (marks < 0 ? 'text-rose-700 font-bold' : 'text-slate-400');
+              const marksStr = marks > 0 ? `+${marks.toFixed(2)}` : marks.toFixed(2);
+              const rowBg = r.is_correct ? 'bg-emerald-50/20' : (r.is_negative ? 'bg-rose-50/25' : '');
+              return `
+                <tr class="${rowBg} hover:bg-slate-50">
+                  <td class="py-2 px-3 font-mono font-bold text-slate-800">Q.${escHtml(r.question_number)}</td>
+                  <td class="py-2 px-3 text-slate-600">${escHtml(r.section)} • ${escHtml(r.subject_tag || '')}</td>
+                  <td class="py-2 px-2.5 text-center font-mono text-[11px] font-bold">${escHtml(r.question_type)}</td>
+                  <td class="py-2 px-3 text-center font-mono font-semibold text-slate-800">${escHtml(r.student_answer || '--')}</td>
+                  <td class="py-2 px-3 text-center font-mono font-bold text-pw-blue">${escHtml(r.official_key || '--')}</td>
+                  <td class="py-2 px-3 text-right font-mono ${marksCls}">${marksStr}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // Render Official Submission Confirmation & Full Transparent Predictions
     function renderResultsCard(data) {
       const card = document.getElementById('results-section');
       if (!card) return;
@@ -1017,25 +1272,116 @@
       const category = data.category || data.student_category || document.getElementById('meta-category')?.value || 'GEN';
       const session = data.session_id || data.parsed_meta?.detected_session_id || document.getElementById('meta-session')?.value || '1';
       const phone = data.student_phone || document.getElementById('meta-phone')?.value || '';
-
       const branchName = BRANCH_NAMES[paperCode] || paperCode;
 
-      // Populate Candidate Confirmation Receipt
-      const confName = document.getElementById('conf-student-name');
-      const confMeta = document.getElementById('conf-paper-meta');
-      const sumName = document.getElementById('summary-name');
-      const sumPhone = document.getElementById('summary-phone');
-      const sumPaper = document.getElementById('summary-paper');
-      const sumCat = document.getElementById('summary-category');
+      // Header & Summary Strip
+      document.getElementById('conf-student-name').innerText = studentName;
+      document.getElementById('conf-paper-meta').innerText = `GATE ${paperCode} (Shift ${session}) • Registered Mobile: +91 ${phone}`;
+      document.getElementById('summary-name').innerText = studentName;
+      document.getElementById('summary-phone').innerText = `+91 ${phone}`;
+      document.getElementById('summary-paper').innerText = `GATE ${paperCode} (${branchName})`;
+      document.getElementById('summary-category').innerText = `${category} • Session ${session}`;
 
-      if (confName) confName.innerText = studentName;
-      if (confMeta) confMeta.innerText = `GATE ${paperCode} (Shift ${session}) • Registered Mobile: +91 ${phone}`;
-      if (sumName) sumName.innerText = studentName;
-      if (sumPhone) sumPhone.innerText = `+91 ${phone}`;
-      if (sumPaper) sumPaper.innerText = `GATE ${paperCode} (${branchName})`;
-      if (sumCat) sumCat.innerText = `${category} • Session ${session}`;
+      const leadMap = {
+        'SUPER_TOPPER': 'Top 100 Contender',
+        'PSU_AND_TOP_IIT': 'PSU & Top IIT Band',
+        'NIT_PROSPECT': 'NIT / New IIT Band',
+        'NURTURE_REPEATER': 'Foundation / Next Attempt Guidance'
+      };
+      document.getElementById('pred-priority-pill').innerText = leadMap[data.lead_classification] || (data.lead_classification || 'Evaluated');
 
-      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // Core KPI Cards
+      const rawTotal = Number(data.raw_score_total ?? data.raw_score ?? 0);
+      const normTotal = Number(data.normalized_marks ?? rawTotal);
+      const gateScore = data.gate_score ?? '--';
+      const predAir = data.predicted_air ? `AIR ${Number(data.predicted_air).toLocaleString()}` : '--';
+      const airRange = data.air_range ? `Expected Range: AIR ${data.air_range}` : 'Range computed via PCHIP spline';
+
+      document.getElementById('pred-raw-score').innerText = rawTotal.toFixed(2);
+      document.getElementById('pred-norm-score').innerText = normTotal.toFixed(2);
+      document.getElementById('pred-gate-score').innerText = gateScore;
+      document.getElementById('pred-air-main').innerText = predAir;
+      document.getElementById('pred-air-range').innerText = airRange;
+
+      const breakdown = data.question_breakdown || [];
+      if (breakdown.length > 0) {
+        const apt = Number(data.raw_score_aptitude || 0).toFixed(2);
+        const core = Number(data.raw_score_core || 0).toFixed(2);
+        const negLost = Number(data.marks_lost_to_negatives || 0).toFixed(2);
+        document.getElementById('pred-raw-split').innerText = `Aptitude: ${apt} + Core: ${core} (Neg: -${negLost})`;
+
+        const accStrip = document.getElementById('pred-accuracy-strip');
+        accStrip.classList.remove('hidden');
+        const corr = data.correct_count ?? breakdown.filter(q => q.is_correct).length;
+        const incorr = data.incorrect_count ?? breakdown.filter(q => q.is_attempted && !q.is_correct).length;
+        const unatt = data.unattempted_count ?? breakdown.filter(q => !q.is_attempted).length;
+        const attemptedTotal = corr + incorr;
+        const accPct = attemptedTotal > 0 ? Math.round((corr / attemptedTotal) * 100) : 0;
+        document.getElementById('acc-correct').innerText = corr;
+        document.getElementById('acc-incorrect').innerText = incorr;
+        document.getElementById('acc-unattempted').innerText = unatt;
+        document.getElementById('acc-neg-lost').innerText = negLost;
+        document.getElementById('acc-pct').innerText = `Accuracy: ${accPct}%`;
+      } else {
+        document.getElementById('pred-raw-split').innerText = 'Entered directly (bypassed OMR)';
+        document.getElementById('pred-accuracy-strip').classList.add('hidden');
+      }
+
+      // Transparency Panel
+      const trans = data.prediction_transparency || {};
+      const isMulti = trans.is_multi_session;
+      const sampleSz = trans.sample_size_used ?? 1;
+      document.getElementById('pred-norm-note').innerText = isMulti
+        ? `Multi-session normalized (${sampleSz} live samples)`
+        : `Single-session paper (direct marks = normalized)`;
+      document.getElementById('trans-confidence-badge').innerText = `Model Confidence: ${trans.confidence_level || 'ESTIMATED'}`;
+      document.getElementById('trans-key-source').innerText = trans.key_source || `${data.key_type || 'OFFICIAL'} (v${data.key_version || 1})`;
+      document.getElementById('trans-norm-details').innerText = isMulti
+        ? `IIT Multi-Session Formula • ${sampleSz} shift records (μ=${trans.session_mean ?? '--'}, σ=${trans.session_std ?? '--'})`
+        : `Single Session (${paperCode}) • Direct Raw Marks (${sampleSz} live records)`;
+      document.getElementById('trans-rank-details').innerText = `Monotonic PCHIP Log-AIR Spline (${trans.target_year || 2026}) • Drift: ${trans.drift_factor ?? 1.0}`;
+      document.getElementById('trans-cutoff-details').innerText = `${trans.cutoff_methodology || '50% 2026 + 30% 2025 + 20% 2024'} • Cat: ${category}`;
+
+      // Tier summary counts
+      const coap = data.coap_options || [];
+      const ccmt = data.ccmt_options || [];
+      const psu = data.psu_options || [];
+      const inter = data.interdisciplinary_options || [];
+
+      const safeCnt = (data.safe || []).length;
+      const targetCnt = (data.target || []).length;
+      const ambCnt = (data.ambitious || []).length;
+      const eligiblePsuCnt = psu.filter(p => p.is_eligible).length;
+
+      document.getElementById('pred-tier-summary').innerText = `${safeCnt} Safe • ${targetCnt} Target • ${eligiblePsuCnt} Eligible PSUs`;
+      document.getElementById('cnt-coap').innerText = coap.length;
+      document.getElementById('cnt-ccmt').innerText = ccmt.length;
+      document.getElementById('cnt-psu').innerText = `${eligiblePsuCnt}/${psu.length}`;
+      document.getElementById('cnt-inter').innerText = inter.length;
+      document.getElementById('tier-cnt-safe').innerText = safeCnt;
+      document.getElementById('tier-cnt-target').innerText = targetCnt;
+      document.getElementById('tier-cnt-ambitious').innerText = ambCnt;
+
+      // Render Prediction Tables
+      document.getElementById('pred-pane-coap').innerHTML = renderCollegeTable(coap, 'No IIT / IISc (COAP) matches found in this score range.');
+      document.getElementById('pred-pane-ccmt').innerHTML = renderCollegeTable(ccmt, 'No NIT / IIIT (CCMT) matches found in this score range.');
+      document.getElementById('pred-pane-psu').innerHTML = renderPsuTable(psu);
+      document.getElementById('pred-pane-inter').innerHTML = renderCollegeTable(inter, 'No interdisciplinary cross-branch options matched.');
+
+      // Question-by-Question Audit Tab (OMR & Digialm)
+      const auditBtn = document.getElementById('pred-tab-btn-audit');
+      if (breakdown.length > 0) {
+        lastAuditRows = breakdown;
+        document.getElementById('cnt-audit').innerText = breakdown.length;
+        if (auditBtn) auditBtn.classList.remove('hidden');
+        filterAuditRows('ALL');
+      } else {
+        lastAuditRows = [];
+        if (auditBtn) auditBtn.classList.add('hidden');
+      }
+
+      switchPredictionTab('coap');
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     // Bidirectional Sync between Exam Form and Digialm Tab candidate fields
@@ -1322,8 +1668,7 @@
         }
         const data = await resp.json();
         renderResultsCard(data);
-        switchTab('exam-tab');
-        showToast("Digialm sheet auto-graded & synced in real time!", "green");
+        showToast("Digialm response sheet submitted & graded! View your detailed predictions below.", "green");
       } catch (err) {
         showToast("Digialm Error: " + err.message, "red");
       } finally {
@@ -1357,8 +1702,7 @@
         }
         const data = await resp.json();
         renderResultsCard(data);
-        switchTab('exam-tab');
-        showToast("Digialm HTML auto-graded & synced in real time!", "green");
+        showToast("Digialm HTML submitted & graded! View your detailed predictions below.", "green");
       } catch (err) {
         showToast("HTML Parse Error: " + err.message, "red");
       } finally {

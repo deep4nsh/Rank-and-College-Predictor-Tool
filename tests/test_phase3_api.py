@@ -21,6 +21,17 @@ def test_serve_index_html():
     assert "digialm-lock-overlay" in res.text
     assert "updateStudentDetailsGate" in res.text
     assert "requireStudentDetails" in res.text
+    # Detailed student predictions & transparency UI (shared across OMR, Direct Score & Digialm)
+    assert "pred-raw-score" in res.text
+    assert "pred-gate-score" in res.text
+    assert "pred-air-main" in res.text
+    assert "trans-norm-details" in res.text
+    assert "pred-pane-coap" in res.text
+    assert "pred-pane-psu" in res.text
+    assert "pred-audit-table" in res.text
+    # Ensure Digialm submission does NOT redirect away to exam-tab
+    digialm_js = res.text.split("async function processDigialmUrl()")[1]
+    assert "switchTab('exam-tab')" not in digialm_js
 
 
 def test_api_health_endpoint():
@@ -245,6 +256,8 @@ def test_direct_score_student_submission():
     assert data["gate_score"] > 0
     assert "coap_options" in data
     assert "psu_options" in data
+    assert "prediction_transparency" in data
+    assert "cutoff_methodology" in data["prediction_transparency"]
 
 
 def test_digialm_real_gate2026_auto_sync_and_url_error_handling():
