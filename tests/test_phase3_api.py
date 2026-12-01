@@ -239,3 +239,72 @@ def test_direct_score_student_submission():
     assert data["gate_score"] > 0
     assert "coap_options" in data
     assert "psu_options" in data
+
+
+def test_digialm_real_gate2026_auto_sync_and_url_error_handling():
+    """
+    Verifies that submitting a real GATE 2026 DA Digialm HTML auto-syncs the official
+    IIT Guwahati DA answer key (even if not yet in DB), grades accurately using real
+    question text + shuffled options, and that invalid Digialm URLs return clean 400 JSON.
+    """
+    from backend.app.core.sample_questions import get_sample_paper
+
+    da_paper = get_sample_paper("DA", 1)
+    q1 = da_paper["questions"][0]  # Verbosity : Brevity :: Insolence : ___ -> B (Respect)
+    q1_correct_text = q1["options"][q1["correct_options"][0]]
+
+    da_html = f"""
+    <html><body>
+      <table>
+        <tr><td>Participant Name</td><td>Ananya Iyer</td></tr>
+        <tr><td>Participant ID</td><td>DA26S1440021</td></tr>
+        <tr><td>Test Date</td><td>15/02/2026</td></tr>
+        <tr><td>Test Time</td><td>09:30 AM - 12:30 PM</td></tr>
+        <tr><td>Subject</td><td>DA Data Science and Artificial Intelligence</td></tr>
+      </table>
+      <div class="question-pnl">
+        <table class="questionRowTbl">
+          <tr><td>Q.1 {q1["question_text"]}</td></tr>
+          <tr><td>1. {q1["options"]["A"]}</td></tr>
+          <tr><td>2. {q1["options"]["C"]}</td></tr>
+          <tr><td>3. {q1["options"]["D"]}</td></tr>
+          <tr><td>4. {q1_correct_text}</td></tr>
+        </table>
+        <table class="menu-tbl">
+          <tr><td>Question Type :</td><td>MCQ</td></tr>
+          <tr><td>Question ID :</td><td>7788001</td></tr>
+          <tr><td>Status :</td><td>Answered</td></tr>
+          <tr><td>Chosen Option :</td><td>4</td></tr>
+        </table>
+      </div>
+    </body></html>
+    """
+
+    res = client.post(
+        "/api/v1/ingest/response-sheet/submit",
+        json={
+            "html_content": da_html,
+            "student_phone": "9811223344",
+            "student_category": "GEN",
+        },
+    )
+    assert res.status_code == 200
+    data = res.json()
+    assert data["paper_code"] == "DA"
+    assert data["session_id"] == 1
+    assert data["student_name"] == "Ananya Iyer"
+    # Q1 is 1 mark and option 4 was shuffled to hold the correct answer text
+    assert data["raw_score_total"] == 1.0
+    assert data["parsed_meta"]["attempted_count"] == 1
+
+    # Disallowed URL must return clean HTTP 400 JSON (never 500)
+    bad_url_res = client.post(
+        "/api/v1/ingest/response-sheet/submit",
+        json={
+            "url": "https://evil.example.com/fake.html",
+            "student_phone": "9811223344",
+            "student_category": "GEN",
+        },
+    )
+    assert bad_url_res.status_code == 400
+    assert "not on the allowed" in bad_url_res.json()["detail"]

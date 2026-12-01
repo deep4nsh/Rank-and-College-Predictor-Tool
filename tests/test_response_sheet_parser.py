@@ -114,3 +114,78 @@ def test_tcs_response_sheet_questions_parsing():
     assert q4.question_id == "823251504"
     assert q4.status == "SKIPPED"
     assert q4.chosen_options is None
+
+
+def test_real_question_row_tbl_nat_and_session2_and_deshuffle():
+    """
+    Verifies real TCS iON GATE response sheet structure where:
+    - Test Time is 2:30 PM - 5:30 PM -> Session 2
+    - NAT Given Answer is inside questionRowTbl instead of menu-tbl
+    - Question text and shuffled option texts match canonical GATE 2026 CS_S2 questions
+    """
+    from backend.app.core.sample_questions import get_sample_paper
+    from backend.app.services.response_sheet_parser import match_parsed_questions_to_canonical
+
+    cs2 = get_sample_paper("CS", 2)
+    q1_real = cs2["questions"][0]  # Expedite, Hasten, Hurry... correct: A (Accelerate)
+    correct_opt_text = q1_real["options"][q1_real["correct_options"][0]]
+
+    # Find a NAT question in CS_S2
+    nat_real = next(q for q in cs2["questions"] if q["question_type"] == "NAT")
+    nat_val = str(nat_real["nat_min"])
+
+    real_style_html = f"""
+    <html><body>
+      <table class="main-info-tbl">
+        <tr><td>Participant ID</td><td>CS26S29001122</td></tr>
+        <tr><td>Participant Name</td><td>Priya Verma</td></tr>
+        <tr><td>Test Date</td><td>08/02/2026</td></tr>
+        <tr><td>Test Time</td><td>2:30 PM - 5:30 PM</td></tr>
+        <tr><td>Subject</td><td>CS2 Computer Science and Information Technology</td></tr>
+      </table>
+
+      <div class="section-lbl">Section : General Aptitude</div>
+      <div class="question-pnl">
+        <table class="questionRowTbl">
+          <tr><td>Q.1 {q1_real["question_text"]}</td></tr>
+          <tr><td class="wrngAns">1. {q1_real["options"]["D"]}</td></tr>
+          <tr><td class="wrngAns">2. {q1_real["options"]["B"]}</td></tr>
+          <tr><td class="rightAns">3. {correct_opt_text}</td></tr>
+          <tr><td class="wrngAns">4. {q1_real["options"]["C"]}</td></tr>
+        </table>
+        <table class="menu-tbl">
+          <tr><td>Question Type :</td><td>MCQ</td></tr>
+          <tr><td>Question ID :</td><td>991100001</td></tr>
+          <tr><td>Status :</td><td>Answered</td></tr>
+          <tr><td>Chosen Option :</td><td>3</td></tr>
+        </table>
+      </div>
+
+      <div class="section-lbl">Section : Computer Science and Information Technology</div>
+      <div class="question-pnl">
+        <table class="questionRowTbl">
+          <tr><td>Q.{nat_real["question_number"] - 10} {nat_real["question_text"]}</td></tr>
+          <tr><td class="bold">Given Answer :</td><td class="bold">{nat_val}</td></tr>
+        </table>
+        <table class="menu-tbl">
+          <tr><td>Question Type :</td><td>NAT</td></tr>
+          <tr><td>Question ID :</td><td>991100002</td></tr>
+          <tr><td>Status :</td><td>Answered</td></tr>
+        </table>
+      </div>
+    </body></html>
+    """
+
+    parsed = parse_tcs_response_sheet(real_style_html)
+    assert parsed.paper_code == "CS"
+    assert parsed.session_id == 2
+    assert parsed.attempted_count == 2
+    assert parsed.questions[1].question_type == "NAT"
+    assert parsed.questions[1].given_answer == nat_val
+
+    mapped = match_parsed_questions_to_canonical(parsed, cs2["questions"])
+    assert q1_real["question_id"] in mapped
+    # Option 3 in shuffled sheet ("Accelerate") must de-shuffle back to canonical "A"
+    assert mapped[q1_real["question_id"]]["marked_options"] == q1_real["correct_options"]
+    assert nat_real["question_id"] in mapped
+    assert mapped[nat_real["question_id"]]["nat_value"] == nat_val

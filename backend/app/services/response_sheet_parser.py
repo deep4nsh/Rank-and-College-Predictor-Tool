@@ -5,9 +5,13 @@ question types (MCQ/MSQ/NAT), chosen options, and entered numerical values
 from candidate response sheets.
 """
 
+import ipaddress
 import re
+import socket
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+from difflib import SequenceMatcher
+from typing import Any, Dict, List, Optional
+from urllib.parse import urlparse
 from bs4 import BeautifulSoup
 import httpx
 
@@ -22,6 +26,10 @@ class ParsedQuestion:
     given_answer: Optional[str] = None  # for NAT, e.g., "24.5"
     raw_status: Optional[str] = None  # e.g., "Answered", "Not Answered", "Marked For Review"
     option_ids: Dict[str, str] = field(default_factory=dict)  # {"A": "8232511201", ...}
+    section_name: Optional[str] = None
+    question_number_in_section: Optional[int] = None
+    question_text: str = ""
+    option_texts: Dict[str, str] = field(default_factory=dict)
 
 
 @dataclass
@@ -36,6 +44,7 @@ class ParsedResponseSheet:
     attempted_count: int
     skipped_count: int
     questions: List[ParsedQuestion]
+    session_id: int = 1
 
 
 # Paper code map from TCS iON subject strings
@@ -69,15 +78,121 @@ def extract_paper_code_from_subject(subject: str) -> str:
     """
     Extracts canonical 2-letter GATE paper code from subject description.
     """
-    sub_upper = subject.upper()
+    sub_upper = (subject or "").upper()
     for key, code in SUBJECT_TO_PAPER_MAP.items():
         if key in sub_upper:
             return code
-    # Default fallback
-    words = re.findall(r"\b[A-Z]{2}\b", sub_upper)
-    if words and words[0] in ["CS", "ME", "CE", "EE", "EC", "DA", "IN", "CH"]:
-        return words[0]
+    # Match CS, CS1, CS2, CE1, CE2, DA, ME, etc.
+    match = re.search(r"\b(CS|DA|ME|CE|EE|EC|IN|CH)[12]?\b", sub_upper)
+    if match:
+        return match.group(1)
     return "CS"
+
+
+def infer_session_id(test_time: str = "", subject_title: str = "", roll_number: str = "") -> int:
+    """
+    Infers GATE shift/session (1 = Forenoon, 2 = Afternoon) from test time, subject, or roll number.
+    """
+    time_u = (test_time or "").upper()
+    subj_u = (subject_title or "").upper()
+    roll_u = (roll_number or "").upper()
+
+    # Check afternoon start times with word boundaries (avoid matching 12:30 PM as 2:30!)
+    if (
+        re.search(r"\b(?:2|02|14)\s*:\s*\d{2}\b", time_u)
+        or re.search(r"\b(?:14|15)\s*:\s*\d{2}\b", time_u)
+        or "AFTERNOON" in time_u
+        or "SESSION 2" in time_u
+        or "SHIFT 2" in time_u
+    ):
+        return 2
+
+    # Check subject tags like CS2 / CE2 / S2
+    if re.search(r"\b(?:CS|CE)2\b", subj_u) or "SESSION 2" in subj_u or "SHIFT 2" in subj_u:
+        return 2
+
+    # Check explicit S2 roll number pattern
+    if re.search(r"(?:CS|CE)\d{2}S2\b", roll_u):
+        return 2
+
+    return 1
+
+
+def _normalize_text(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
+
+
+def _extract_panel_details(panel) -> Dict[str, Any]:
+    """
+    Extracts Given Answer (for NAT when placed in questionRowTbl), question number,
+    question text, and option texts (A/B/C/D) from an enclosing .question-pnl block.
+    """
+    info: Dict[str, Any] = {
+        "given_answer_fallback": None,
+        "question_number_in_section": None,
+        "question_text": "",
+        "option_texts": {},
+    }
+    if panel is None:
+        return info
+
+    q_tbl = panel.find("table", class_=lambda c: c and "questionRowTbl" in c)
+    search_root = q_tbl if q_tbl else panel
+
+    # Extract Given Answer from questionRowTbl if present
+    for row in search_root.find_all("tr"):
+        row_text = row.get_text(" ", strip=True)
+        m_ans = re.search(r"Given\s*Answer\s*[:\-]\s*([^\s].*)$", row_text, re.IGNORECASE)
+        if m_ans:
+            val = m_ans.group(1).strip()
+            if val and val not in ["--", "None", "null"]:
+                info["given_answer_fallback"] = val
+
+        # Extract option texts e.g. "1. option text", "A. option text", or td.rightAns / td.wrngAns
+        cells = row.find_all(["td", "th"])
+        for cell in cells:
+            cell_cls = " ".join(cell.get("class") or [])
+            txt = cell.get_text(" ", strip=True)
+            m_opt = re.match(r"^(?:Option\s*)?([1-4A-D])[\.\)\:]\s*(.+)$", txt, re.IGNORECASE)
+            if m_opt:
+                raw_lbl = m_opt.group(1).upper()
+                letter = OPTION_INDEX_TO_LETTER.get(raw_lbl, raw_lbl)
+                opt_val = m_opt.group(2).strip()
+                if letter in ("A", "B", "C", "D") and opt_val:
+                    info["option_texts"][letter] = opt_val
+            elif ("rightAns" in cell_cls or "wrngAns" in cell_cls) and txt:
+                m_opt2 = re.match(r"^([1-4A-D])\s*[\.\)]\s*(.+)$", txt)
+                if m_opt2:
+                    letter = OPTION_INDEX_TO_LETTER.get(m_opt2.group(1).upper(), m_opt2.group(1).upper())
+                    if letter in ("A", "B", "C", "D"):
+                        info["option_texts"][letter] = m_opt2.group(2).strip()
+
+    # Extract question number & question stem text
+    full_q_text = search_root.get_text(" ", strip=True)
+    m_qnum = re.search(r"\bQ\.?\s*(\d+)\b", full_q_text)
+    if m_qnum:
+        try:
+            info["question_number_in_section"] = int(m_qnum.group(1))
+        except ValueError:
+            pass
+
+    # Clean out metadata noise from stem for text matching
+    stem_lines = []
+    for row in search_root.find_all("tr"):
+        if row.find("table", class_=lambda c: c and "menu-tbl" in c):
+            continue
+        t = row.get_text(" ", strip=True)
+        if not t:
+            continue
+        if re.match(r"^(?:Question\s*Type|Question\s*ID|Option\s*\d\s*ID|Status|Chosen\s*Option|Given\s*Answer)\b", t, re.I):
+            continue
+        if re.match(r"^(?:Option\s*)?[1-4A-D][\.\)\:]\s*", t, re.I):
+            continue
+        t_clean = re.sub(r"^Q\.?\s*\d+\s*", "", t).strip()
+        if len(t_clean) > 8:
+            stem_lines.append(t_clean)
+    info["question_text"] = " ".join(stem_lines[:4]).strip()
+    return info
 
 
 def parse_tcs_response_sheet(html_content: str) -> ParsedResponseSheet:
@@ -98,21 +213,25 @@ def parse_tcs_response_sheet(html_content: str) -> ParsedResponseSheet:
     header_tables = soup.find_all("table")
     for tbl in header_tables:
         text = tbl.get_text()
-        if "Candidate Name" in text or "Roll No" in text or "Participant Name" in text:
+        if any(k in text for k in ("Candidate Name", "Roll No", "Participant Name", "Participant ID", "Candidate ID", "Subject")):
+            if tbl.find_parent("table", class_=lambda c: c and "menu-tbl" in c):
+                continue
+            if "menu-tbl" in (tbl.get("class") or []):
+                continue
             for row in tbl.find_all("tr"):
                 cells = [c.get_text(strip=True) for c in row.find_all(["td", "th"])]
                 if len(cells) >= 2:
                     label = cells[0].lower()
                     val = cells[1]
-                    if "candidate name" in label or "participant name" in label:
+                    if ("candidate name" in label or "participant name" in label) and val:
                         candidate_name = val
-                    elif "roll no" in label or "participant id" in label or "candidate id" in label:
+                    elif ("roll no" in label or "participant id" in label or "candidate id" in label or "registration" in label) and val:
                         roll_number = val
-                    elif "test date" in label or "exam date" in label:
+                    elif ("test date" in label or "exam date" in label) and val:
                         test_date = val
-                    elif "test time" in label:
+                    elif ("test time" in label or "exam time" in label) and val:
                         test_time = val
-                    elif "subject" in label:
+                    elif "subject" in label and val:
                         subject_title = val
 
     # Fallback header regex if table parsing missed anything
@@ -126,12 +245,18 @@ def parse_tcs_response_sheet(html_content: str) -> ParsedResponseSheet:
         if match:
             roll_number = match.group(1).strip()
 
+    if not test_time:
+        match = re.search(r"(?:Test|Exam)\s*Time\s*[:\-]?\s*([0-9:]+\s*(?:AM|PM)?\s*-\s*[0-9:]+\s*(?:AM|PM)?)", html_content, re.IGNORECASE)
+        if match:
+            test_time = match.group(1).strip()
+
     if not subject_title:
-        match = re.search(r"Subject\s*[:\-]?\s*([A-Za-z\s&,]+)", html_content)
+        match = re.search(r"Subject\s*[:\-]?\s*([A-Za-z0-9\s&,]+)", html_content)
         if match:
             subject_title = match.group(1).split("\n")[0].strip()
 
     paper_code = extract_paper_code_from_subject(subject_title)
+    session_id = infer_session_id(test_time, subject_title, roll_number)
 
     # 2. Extract Questions
     questions: List[ParsedQuestion] = []
@@ -152,11 +277,24 @@ def parse_tcs_response_sheet(html_content: str) -> ParsedResponseSheet:
                 val = cells[1].strip()
                 props[key] = val
 
+        # Inspect parent .question-pnl if available (contains question text, option texts & NAT Given Answer)
+        panel = tbl.find_parent(class_=lambda c: c and "question-pnl" in c)
+        panel_info = _extract_panel_details(panel)
+
+        # Find nearest preceding section label if present
+        section_name = None
+        if panel:
+            sec_el = panel.find_previous(class_=lambda c: c and ("section-lbl" in c or "grp-lbl" in c))
+            if sec_el:
+                section_name = sec_el.get_text(" ", strip=True)
+
         q_id = props.get("Question ID", f"{paper_code}-Q{q_idx}")
         raw_type = props.get("Question Type", "MCQ").upper()
         raw_status = props.get("Status", "Not Answered")
         chosen_opt_raw = props.get("Chosen Option", "--").strip()
         given_ans_raw = props.get("Given Answer", "--").strip()
+        if given_ans_raw in ("--", "", "None", "null") and panel_info["given_answer_fallback"]:
+            given_ans_raw = panel_info["given_answer_fallback"]
 
         # Determine Question Type
         q_type = "MCQ"
@@ -164,7 +302,7 @@ def parse_tcs_response_sheet(html_content: str) -> ParsedResponseSheet:
             q_type = "MSQ"
         elif "NAT" in raw_type or "NUMERICAL" in raw_type:
             q_type = "NAT"
-        elif given_ans_raw != "--":
+        elif given_ans_raw not in ("--", "", "None", "null"):
             q_type = "NAT"
 
         # Determine Attempted vs Skipped Status
@@ -172,7 +310,7 @@ def parse_tcs_response_sheet(html_content: str) -> ParsedResponseSheet:
         chosen_options: Optional[List[str]] = None
         given_answer: Optional[str] = None
 
-        # Check if answered
+        # Check if answered (in TCS iON, "Answered" or "Answered and Marked For Review" counts; pure "Marked For Review" without answering has "--")
         is_answered = (
             "Answered" in raw_status
             and "Not Answered" not in raw_status
@@ -219,6 +357,10 @@ def parse_tcs_response_sheet(html_content: str) -> ParsedResponseSheet:
                 given_answer=given_answer,
                 raw_status=raw_status,
                 option_ids=opt_ids,
+                section_name=section_name,
+                question_number_in_section=panel_info["question_number_in_section"],
+                question_text=panel_info["question_text"],
+                option_texts=panel_info["option_texts"],
             )
         )
         q_idx += 1
@@ -284,7 +426,112 @@ def parse_tcs_response_sheet(html_content: str) -> ParsedResponseSheet:
         attempted_count=attempted,
         skipped_count=skipped,
         questions=questions,
+        session_id=session_id,
     )
+
+
+def match_parsed_questions_to_canonical(
+    parsed: ParsedResponseSheet,
+    canonical_questions: List[Dict[str, Any]],
+) -> Dict[str, Dict[str, Any]]:
+    """
+    Maps parsed Digialm questions (which may have randomized question order and shuffled options)
+    to canonical GATE 2026 questions in gate2026_papers.json.
+    Returns a dict keyed by canonical question_id -> {"status": ..., "marked_options": ..., "nat_value": ...}.
+    """
+    mapped: Dict[str, Dict[str, Any]] = {}
+    used_canonical_qids = set()
+
+    # Precompute normalized canonical stems
+    canon_norm_stems = {
+        q["question_id"]: _normalize_text(q.get("question_text", ""))
+        for q in canonical_questions
+    }
+    canon_by_qnum = {q["question_number"]: q for q in canonical_questions}
+
+    unmatched_parsed: List[ParsedQuestion] = []
+
+    # Pass 1: Match by question text similarity when question_text is available
+    for pq in parsed.questions:
+        pq_norm = _normalize_text(pq.question_text)
+        if len(pq_norm) < 15:
+            unmatched_parsed.append(pq)
+            continue
+
+        best_qid = None
+        best_score = 0.0
+        best_canon_q = None
+        for cq in canonical_questions:
+            cqid = cq["question_id"]
+            if cqid in used_canonical_qids:
+                continue
+            if cq.get("question_type") != pq.question_type:
+                continue
+            c_norm = canon_norm_stems.get(cqid, "")
+            if not c_norm:
+                continue
+            ratio = SequenceMatcher(None, pq_norm[:220], c_norm[:220]).ratio()
+            if ratio > best_score:
+                best_score = ratio
+                best_qid = cqid
+                best_canon_q = cq
+
+        if best_qid and best_score >= 0.72 and best_canon_q is not None:
+            used_canonical_qids.add(best_qid)
+            marked_opts = pq.chosen_options
+            # De-shuffle options if both parsed option texts & canonical option texts exist
+            if (
+                pq.status == "ATTEMPTED"
+                and pq.chosen_options
+                and pq.option_texts
+                and isinstance(best_canon_q.get("options"), dict)
+                and best_canon_q["options"]
+            ):
+                remapped_opts = []
+                for chosen_letter in pq.chosen_options:
+                    chosen_txt = _normalize_text(pq.option_texts.get(chosen_letter, ""))
+                    if not chosen_txt:
+                        remapped_opts.append(chosen_letter)
+                        continue
+                    best_opt_letter = chosen_letter
+                    best_opt_ratio = 0.0
+                    for c_letter, c_txt in best_canon_q["options"].items():
+                        r = SequenceMatcher(None, chosen_txt, _normalize_text(c_txt)).ratio()
+                        if r > best_opt_ratio:
+                            best_opt_ratio = r
+                            best_opt_letter = c_letter
+                    remapped_opts.append(best_opt_letter if best_opt_ratio >= 0.65 else chosen_letter)
+                marked_opts = sorted(list(set(remapped_opts)))
+
+            mapped[best_qid] = {
+                "status": pq.status,
+                "marked_options": marked_opts,
+                "nat_value": pq.given_answer,
+            }
+        else:
+            unmatched_parsed.append(pq)
+
+    # Pass 2: Section-aware Q.No or sequential index fallback for remaining questions
+    for pq in unmatched_parsed:
+        target_qnum = pq.question_number
+        if pq.question_number_in_section and pq.section_name:
+            sec_l = pq.section_name.lower()
+            if "aptitude" in sec_l and 1 <= pq.question_number_in_section <= 10:
+                target_qnum = pq.question_number_in_section
+            elif "aptitude" not in sec_l and 1 <= pq.question_number_in_section <= 55:
+                target_qnum = 10 + pq.question_number_in_section
+
+        cq = canon_by_qnum.get(target_qnum) or canon_by_qnum.get(pq.question_number)
+        if cq and cq["question_id"] not in used_canonical_qids:
+            cqid = cq["question_id"]
+            used_canonical_qids.add(cqid)
+            mapped[cqid] = {
+                "status": pq.status,
+                "marked_options": pq.chosen_options,
+                "nat_value": pq.given_answer,
+            }
+
+    return mapped
 
 
 async def fetch_and_parse_response_sheet_url(url: str) -> ParsedResponseSheet:
@@ -292,30 +539,40 @@ async def fetch_and_parse_response_sheet_url(url: str) -> ParsedResponseSheet:
     Fetches candidate response sheet from live TCS iON Digialm URL
     and parses into structured records.
 
-    SECURITY: Only allow requests to known TCS iON / Digialm domains (allowlist).
+    SECURITY: Only allow requests to known TCS iON / Digialm / official IIT GATE domains.
     Private IPs, localhost, and cloud metadata endpoints are explicitly blocked.
     """
-    import ipaddress
-    from urllib.parse import urlparse
-
     clean_url = url.strip()
     if not clean_url.startswith(("http://", "https://")):
         raise ValueError("Invalid URL: must begin with http:// or https://")
 
-    parsed = urlparse(clean_url)
-    hostname = parsed.hostname or ""
+    parsed_url = urlparse(clean_url)
+    hostname = (parsed_url.hostname or "").lower()
 
-    # --- SSRF Allowlist: only TCS iON / Digialm domains are trusted ---
+    # --- SSRF Allowlist: only TCS iON / Digialm / Official IIT GATE domains are trusted ---
     _ALLOWED_DOMAINS = {
         "cdn.digialm.com",
+        "cdn3.digialm.com",
+        "cdn4.digialm.com",
         "www.digialm.com",
         "digialm.com",
-        "iitbombay.digialm.com",  # common GATE host
+        "iitbombay.digialm.com",
         "online.tcsion.com",
         "tcs.digialm.com",
     }
-    # Accept any subdomain of these base domains
-    _ALLOWED_SUFFIXES = (".digialm.com", ".tcsion.com", ".tcs.com")
+    _ALLOWED_SUFFIXES = (
+        ".digialm.com",
+        ".tcsion.com",
+        ".tcs.com",
+        ".iitg.ac.in",
+        ".iitr.ac.in",
+        ".iisc.ac.in",
+        ".iitk.ac.in",
+        ".iitb.ac.in",
+        ".iitd.ac.in",
+        ".iitm.ac.in",
+        ".iitkgp.ac.in",
+    )
 
     allowed = hostname in _ALLOWED_DOMAINS or any(
         hostname.endswith(s) for s in _ALLOWED_SUFFIXES
@@ -327,39 +584,67 @@ async def fetch_and_parse_response_sheet_url(url: str) -> ParsedResponseSheet:
             "Only official TCS iON response sheet URLs are accepted."
         )
 
-    # Block private / link-local / loopback addresses even if DNS resolves to them
+    # Block private / link-local / loopback IP literals and resolved DNS IPs
     try:
         addr = ipaddress.ip_address(hostname)
         if addr.is_private or addr.is_loopback or addr.is_link_local or addr.is_reserved:
             raise ValueError("URL resolves to a private/reserved IP address.")
     except ValueError as exc:
-        # ip_address() raises ValueError for domain names (not IP literals) – that's fine
         if "private" in str(exc) or "reserved" in str(exc) or "loopback" in str(exc):
             raise
+
+    try:
+        resolved_infos = socket.getaddrinfo(hostname, None)
+        for info in resolved_infos:
+            ip_str = info[4][0]
+            ip_obj = ipaddress.ip_address(ip_str)
+            if ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_link_local or ip_obj.is_reserved:
+                raise ValueError("URL hostname resolves to a private or internal IP address.")
+    except socket.gaierror:
+        # Let httpx handle DNS failure cleanly if offline/test environment
+        pass
 
     headers = {
         "User-Agent": (
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
             "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/122.0.0.0 Safari/537.36"
+            "Chrome/124.0.0.0 Safari/537.36"
         ),
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Upgrade-Insecure-Requests": "1",
     }
 
     try:
         async with httpx.AsyncClient(
-            timeout=15.0,
+            timeout=20.0,
             follow_redirects=True,
-            max_redirects=3,  # limit redirect chains
+            max_redirects=5,
         ) as client:
             resp = await client.get(clean_url, headers=headers)
             if resp.status_code != 200:
                 raise ValueError(
-                    f"Digialm server returned HTTP status {resp.status_code}. "
-                    "Ensure the response sheet link is publicly accessible."
+                    f"Digialm server returned HTTP {resp.status_code}. "
+                    "If the URL requires login or has expired, open it in your browser, save the page (Ctrl+S / Cmd+S), and upload or paste the HTML below."
                 )
             html_text = resp.text
     except httpx.RequestError as exc:
-        raise ValueError(f"Failed to fetch Digialm response sheet: {str(exc)}")
+        raise ValueError(
+            f"Could not reach Digialm CDN ({str(exc)}). "
+            "Please save the response sheet page in your browser and upload/paste the HTML below."
+        )
 
-    return parse_tcs_response_sheet(html_text)
+    parsed_sheet = parse_tcs_response_sheet(html_text)
+    if not parsed_sheet.questions:
+        lower_html = html_text.lower()
+        if any(tok in lower_html for tok in ("login", "password", "sign in", "session expired", "access denied")):
+            raise ValueError(
+                "Digialm returned a login/session-protected page instead of the response sheet. "
+                "Please open the response sheet in your logged-in browser, press Ctrl+S / Cmd+S to save as HTML, and upload or paste it below."
+            )
+        raise ValueError(
+            "Fetched page did not contain any TCS iON question panels. "
+            "Verify the URL points directly to your response sheet HTML."
+        )
+
+    return parsed_sheet

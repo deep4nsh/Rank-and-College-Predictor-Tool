@@ -94,11 +94,11 @@
         <form id="student-meta-form" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 text-xs">
           <div>
             <label class="block font-semibold text-slate-600 mb-1">Mobile No. *</label>
-            <input type="tel" id="meta-phone" required pattern="[6-9][0-9]{9}" placeholder="9876543210" class="w-full border rounded px-2.5 py-1.5 focus:ring-2 focus:ring-pw-accent outline-none font-mono">
+            <input type="tel" id="meta-phone" oninput="syncCandidateField('phone', this.value)" required pattern="[6-9][0-9]{9}" placeholder="9876543210" class="w-full border rounded px-2.5 py-1.5 focus:ring-2 focus:ring-pw-accent outline-none font-mono">
           </div>
           <div>
             <label class="block font-semibold text-slate-600 mb-1">Student Name *</label>
-            <input type="text" id="meta-name" required placeholder="e.g. Rahul Sharma" class="w-full border rounded px-2.5 py-1.5 focus:ring-2 focus:ring-pw-accent outline-none">
+            <input type="text" id="meta-name" oninput="syncCandidateField('name', this.value)" required placeholder="e.g. Rahul Sharma" class="w-full border rounded px-2.5 py-1.5 focus:ring-2 focus:ring-pw-accent outline-none">
           </div>
           <div>
             <label class="block font-semibold text-slate-600 mb-1">Paper Code *</label>
@@ -115,7 +115,7 @@
           </div>
           <div>
             <label class="block font-semibold text-slate-600 mb-1">Category *</label>
-            <select id="meta-category" class="w-full border rounded px-2.5 py-1.5 focus:ring-2 focus:ring-pw-accent outline-none">
+            <select id="meta-category" onchange="syncCandidateField('category', this.value)" class="w-full border rounded px-2.5 py-1.5 focus:ring-2 focus:ring-pw-accent outline-none">
               <option value="GEN">General (GEN)</option>
               <option value="OBC_NCL">OBC-NCL</option>
               <option value="EWS">GEN-EWS</option>
@@ -385,39 +385,130 @@
 
     <!-- TAB 2: DIGIALM SCRAPER -->
     <section id="digialm-tab" class="hidden">
-      <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-        <div class="text-center mb-6">
+      <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <div class="text-center mb-5">
           <div class="w-12 h-12 bg-blue-50 text-pw-accent rounded-full flex items-center justify-center mx-auto mb-2 text-xl">
             <i class="fa-solid fa-file-code"></i>
           </div>
-          <h2 class="text-lg font-bold text-slate-800">TCS iON Digialm Response Sheet Ingestion</h2>
-          <p class="text-xs text-slate-500 mt-1">Paste your official TCS candidate response sheet URL or raw HTML for automated answer grading.</p>
+          <div class="flex items-center justify-center space-x-2">
+            <h2 class="text-lg font-bold text-slate-800">TCS iON Digialm Response Sheet Ingestion</h2>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>LIVE REAL-TIME</span>
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">Paste your official TCS candidate response sheet URL, upload saved <code class="bg-slate-100 px-1 rounded">.html</code>, or paste HTML source for real-time GATE 2026 grading &amp; counsellor sync.</p>
+        </div>
+
+        <!-- Candidate Details for Digialm Submission (synced with Exam Form) -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5">
+          <div class="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-2.5 flex items-center justify-between">
+            <span><i class="fa-solid fa-user-check text-pw-accent mr-1"></i> Candidate Details</span>
+            <span class="text-[10px] font-normal text-slate-400">Name &amp; Paper auto-detected from response sheet</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Mobile No. *</label>
+              <input type="tel" id="digialm-phone" oninput="syncCandidateField('phone', this.value)" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile" class="w-full bg-white border rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-pw-accent outline-none font-mono">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Candidate Name</label>
+              <input type="text" id="digialm-name" oninput="syncCandidateField('name', this.value)" placeholder="Auto-filled from sheet" class="w-full bg-white border rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-pw-accent outline-none">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Category *</label>
+              <select id="digialm-category" onchange="syncCandidateField('category', this.value)" class="w-full bg-white border rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-pw-accent outline-none">
+                <option value="GEN">General (GEN)</option>
+                <option value="OBC_NCL">OBC-NCL</option>
+                <option value="EWS">GEN-EWS</option>
+                <option value="SC">SC</option>
+                <option value="ST">ST</option>
+                <option value="PWD">PwD (Horizontal)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Shift / Session</label>
+              <select id="digialm-session" class="w-full bg-white border rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-pw-accent outline-none">
+                <option value="auto">Auto-detect from Sheet</option>
+                <option value="1">Session 1 (Forenoon)</option>
+                <option value="2">Session 2 (Afternoon)</option>
+              </select>
+            </div>
+          </div>
         </div>
 
         <div class="space-y-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Digialm Candidate URL</label>
-            <div class="flex space-x-2">
-              <input type="url" id="digialm-url-input" placeholder="https://cdn.digialm.com//per/g01/pub/.../response.html" class="flex-1 border rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-pw-accent outline-none">
-              <button onclick="processDigialmUrl()" class="px-4 py-2 bg-pw-blue hover:bg-blue-900 text-white font-semibold rounded-lg text-xs transition">
-                Fetch & Grade
-              </button>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="url" id="digialm-url-input" placeholder="https://cdn.digialm.com//per/g01/pub/.../response.html" class="flex-1 border rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-pw-accent outline-none font-mono">
+              <div class="flex space-x-2">
+                <button type="button" id="btn-preview-url" onclick="previewDigialmUrl()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-lg text-xs transition border border-slate-300">
+                  Preview
+                </button>
+                <button type="button" id="btn-fetch-url" onclick="processDigialmUrl()" class="px-4 py-2 bg-pw-blue hover:bg-blue-900 text-white font-semibold rounded-lg text-xs transition flex items-center space-x-1.5">
+                  <i class="fa-solid fa-bolt"></i>
+                  <span>Fetch &amp; Grade</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          <div class="relative flex py-2 items-center">
+          <div class="relative flex py-1.5 items-center">
             <div class="flex-grow border-t border-slate-200"></div>
-            <span class="flex-shrink mx-4 text-slate-400 text-xs uppercase">OR Paste HTML File</span>
+            <span class="flex-shrink mx-4 text-slate-400 text-[11px] uppercase font-semibold">OR Upload / Paste Saved HTML</span>
             <div class="flex-grow border-t border-slate-200"></div>
+          </div>
+
+          <!-- Upload .html file -->
+          <div id="digialm-dropzone" class="border-2 border-dashed border-slate-300 hover:border-pw-accent rounded-xl p-3 bg-slate-50/70 text-center transition cursor-pointer" onclick="document.getElementById('digialm-file-input').click()">
+            <input type="file" id="digialm-file-input" accept=".html,.htm,text/html" class="hidden" onchange="handleDigialmFileUpload(event)">
+            <div class="flex items-center justify-center space-x-2 text-xs text-slate-600">
+              <i class="fa-solid fa-cloud-arrow-up text-pw-accent text-sm"></i>
+              <span><strong>Click to upload</strong> saved TCS Digialm <code class="bg-white px-1 rounded border">.html</code> file (Ctrl+S / Cmd+S from browser)</span>
+            </div>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Raw HTML Response Sheet Content</label>
-            <textarea id="digialm-html-input" rows="5" placeholder="If URL is password protected or CDN unreachable, paste page source here..." class="w-full border rounded-lg p-2.5 text-xs font-mono focus:ring-2 focus:ring-pw-accent outline-none"></textarea>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-bold text-slate-700">Raw HTML Response Sheet Content</label>
+              <span id="digialm-html-char-count" class="text-[11px] text-slate-400 font-mono">0 chars</span>
+            </div>
+            <textarea id="digialm-html-input" oninput="scheduleHtmlLivePreview()" rows="5" placeholder="If URL is password protected or CDN unreachable, paste page source (Ctrl+U / Cmd+Opt+U) here..." class="w-full border rounded-lg p-2.5 text-xs font-mono focus:ring-2 focus:ring-pw-accent outline-none"></textarea>
           </div>
 
-          <button onclick="processDigialmHtml()" class="w-full py-2.5 bg-slate-700 hover:bg-slate-800 text-white font-semibold rounded-lg text-xs transition">
-            Parse & Grade Pasted HTML
+          <!-- Real-Time Live Parse Preview Panel -->
+          <div id="digialm-live-preview" class="hidden rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2.5 border-b border-emerald-200/70">
+              <span class="font-bold text-emerald-900 flex items-center space-x-1.5">
+                <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                <span>Live Parsed Response Sheet Preview</span>
+              </span>
+              <span id="preview-paper-badge" class="px-2 py-0.5 rounded bg-pw-blue text-white font-mono text-[11px] font-bold">GATE CS • Shift 1</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div>
+                <span class="text-[10px] text-slate-500 uppercase block">Candidate</span>
+                <span id="preview-name" class="font-bold text-slate-800">--</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-500 uppercase block">Roll / Participant ID</span>
+                <span id="preview-roll" class="font-mono font-bold text-slate-800">--</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-500 uppercase block">Attempted / Total</span>
+                <span id="preview-counts" class="font-bold text-emerald-700">--</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-500 uppercase block">Exam Date &amp; Time</span>
+                <span id="preview-time" class="font-semibold text-slate-700">--</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="btn-parse-html" onclick="processDigialmHtml()" class="w-full py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-semibold rounded-lg text-xs transition flex items-center justify-center space-x-2">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Parse &amp; Grade Pasted HTML</span>
           </button>
         </div>
       </div>
@@ -880,7 +971,7 @@
       const studentName = data.student_name || document.getElementById('meta-name')?.value || 'Student Candidate';
       const paperCode = data.paper_code || document.getElementById('meta-paper')?.value || 'CS';
       const category = data.category || data.student_category || document.getElementById('meta-category')?.value || 'GEN';
-      const session = document.getElementById('meta-session')?.value || '1';
+      const session = data.session_id || data.parsed_meta?.detected_session_id || document.getElementById('meta-session')?.value || '1';
       const phone = data.student_phone || document.getElementById('meta-phone')?.value || '';
 
       const branchName = BRANCH_NAMES[paperCode] || paperCode;
@@ -903,66 +994,233 @@
       card.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
+    // Bidirectional Sync between Exam Form and Digialm Tab candidate fields
+    function syncCandidateField(field, val) {
+      if (field === 'phone') {
+        const m = document.getElementById('meta-phone');
+        const d = document.getElementById('digialm-phone');
+        if (m && m.value !== val) m.value = val;
+        if (d && d.value !== val) d.value = val;
+      } else if (field === 'name') {
+        const m = document.getElementById('meta-name');
+        const d = document.getElementById('digialm-name');
+        if (m && m.value !== val) m.value = val;
+        if (d && d.value !== val) d.value = val;
+      } else if (field === 'category') {
+        const m = document.getElementById('meta-category');
+        const d = document.getElementById('digialm-category');
+        if (m && m.value !== val) m.value = val;
+        if (d && d.value !== val) d.value = val;
+      }
+    }
+
+    function getDigialmCandidatePayload() {
+      const phoneEl = document.getElementById('digialm-phone');
+      const phone = (phoneEl?.value || document.getElementById('meta-phone')?.value || '').trim();
+      if (!/^[6-9]\d{9}$/.test(phone)) {
+        showToast("Please enter a valid 10-digit Indian mobile number before grading.", "red");
+        if (phoneEl) {
+          phoneEl.focus();
+          phoneEl.classList.add('ring-2', 'ring-rose-500');
+          setTimeout(() => phoneEl.classList.remove('ring-2', 'ring-rose-500'), 2000);
+        }
+        return null;
+      }
+      const name = (document.getElementById('digialm-name')?.value || document.getElementById('meta-name')?.value || '').trim();
+      const cat = document.getElementById('digialm-category')?.value || document.getElementById('meta-category')?.value || 'GEN';
+      const sessionSel = document.getElementById('digialm-session')?.value || 'auto';
+      const btech = parseFloat(document.getElementById('meta-btech')?.value || '72.5');
+      const age = parseInt(document.getElementById('meta-age')?.value || '23', 10);
+
+      const payload = {
+        student_phone: phone,
+        student_category: cat,
+        btech_percentage: isNaN(btech) ? 72.5 : btech,
+        candidate_age: isNaN(age) ? 23 : age,
+      };
+      if (name) payload.student_name = name;
+      if (sessionSel !== 'auto') payload.session_id = parseInt(sessionSel, 10);
+      return payload;
+    }
+
+    async function extractApiErrorMessage(resp, fallbackMsg) {
+      const rawText = await resp.text();
+      try {
+        const parsed = JSON.parse(rawText);
+        if (parsed && parsed.detail) {
+          if (Array.isArray(parsed.detail)) {
+            return parsed.detail.map(d => d.msg || JSON.stringify(d)).join(', ');
+          }
+          return String(parsed.detail);
+        }
+      } catch (_) {}
+      return rawText && rawText.length < 300 ? rawText : fallbackMsg;
+    }
+
+    function renderLiveParsePreview(previewData) {
+      const panel = document.getElementById('digialm-live-preview');
+      if (!panel || !previewData) return;
+      panel.classList.remove('hidden');
+
+      const paper = previewData.paper_code || 'CS';
+      const sess = previewData.session_id || 1;
+      document.getElementById('preview-paper-badge').innerText = `GATE ${paper} • Shift ${sess}`;
+      document.getElementById('preview-name').innerText = previewData.candidate_name || 'GATE Candidate';
+      document.getElementById('preview-roll').innerText = previewData.roll_number || '--';
+      document.getElementById('preview-counts').innerText = `${previewData.attempted_count || 0} / ${previewData.total_questions || 0} Attempted`;
+
+      const datePart = previewData.test_date && previewData.test_date !== 'N/A' ? previewData.test_date : '';
+      const timePart = previewData.test_time && previewData.test_time !== 'N/A' ? previewData.test_time : '';
+      document.getElementById('preview-time').innerText = [datePart, timePart].filter(Boolean).join(' • ') || `Shift ${sess}`;
+
+      // Auto-fill candidate name if empty
+      const digNameEl = document.getElementById('digialm-name');
+      if (digNameEl && !digNameEl.value.trim() && previewData.candidate_name && previewData.candidate_name !== 'GATE Candidate') {
+        syncCandidateField('name', previewData.candidate_name);
+      }
+    }
+
+    let htmlPreviewDebounce = null;
+    function scheduleHtmlLivePreview() {
+      const htmlEl = document.getElementById('digialm-html-input');
+      const countEl = document.getElementById('digialm-html-char-count');
+      const html = htmlEl?.value || '';
+      if (countEl) countEl.innerText = `${html.length.toLocaleString()} chars`;
+
+      if (htmlPreviewDebounce) clearTimeout(htmlPreviewDebounce);
+      if (html.trim().length < 120) {
+        document.getElementById('digialm-live-preview')?.classList.add('hidden');
+        return;
+      }
+
+      htmlPreviewDebounce = setTimeout(async () => {
+        try {
+          const resp = await fetch('/api/v1/ingest/response-sheet/parse-html', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ html_content: html })
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            renderLiveParsePreview(data);
+          }
+        } catch (_) {}
+      }, 450);
+    }
+
+    function handleDigialmFileUpload(event) {
+      const file = event.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const content = e.target?.result;
+        if (typeof content === 'string') {
+          const htmlEl = document.getElementById('digialm-html-input');
+          htmlEl.value = content;
+          showToast(`Loaded ${file.name} (${Math.round(content.length / 1024)} KB)`, "green");
+          scheduleHtmlLivePreview();
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function previewDigialmUrl() {
+      const url = document.getElementById('digialm-url-input').value.trim();
+      if (!url) {
+        showToast("Please enter a valid TCS Digialm URL to preview", "red");
+        return;
+      }
+      const btn = document.getElementById('btn-preview-url');
+      btn.disabled = true;
+      btn.innerText = "Fetching...";
+      try {
+        const resp = await fetch('/api/v1/ingest/response-sheet/parse-url', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url })
+        });
+        if (!resp.ok) {
+          throw new Error(await extractApiErrorMessage(resp, "Failed to preview URL"));
+        }
+        const data = await resp.json();
+        renderLiveParsePreview(data);
+        showToast(`Parsed ${data.attempted_count}/${data.total_questions} responses from GATE ${data.paper_code}!`, "green");
+      } catch (err) {
+        showToast("Preview Error: " + err.message, "red");
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Preview";
+      }
+    }
+
     // Digialm Parser Functions
     async function processDigialmUrl() {
       const url = document.getElementById('digialm-url-input').value.trim();
-      const phone = document.getElementById('meta-phone').value.trim() || "9876543210";
-      const name = document.getElementById('meta-name').value.trim() || "Student Candidate";
-      const cat = document.getElementById('meta-category').value;
-
       if (!url) {
         showToast("Please enter a valid TCS Digialm URL", "red");
         return;
       }
+      const basePayload = getDigialmCandidatePayload();
+      if (!basePayload) return;
 
-      showToast("Scraping response sheet HTML from TCS CDN...", "amber");
+      const btn = document.getElementById('btn-fetch-url');
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Fetching &amp; Grading...</span>`;
+      showToast("Scraping live response sheet from TCS CDN & grading...", "amber");
+
       try {
         const resp = await fetch('/api/v1/ingest/response-sheet/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ url: url, student_phone: phone, student_name: name, student_category: cat })
+          body: JSON.stringify({ ...basePayload, url: url })
         });
         if (!resp.ok) {
-          const errData = await resp.json();
-          throw new Error(errData.detail || "Failed to parse URL");
+          throw new Error(await extractApiErrorMessage(resp, "Failed to parse URL"));
         }
         const data = await resp.json();
         renderResultsCard(data);
         switchTab('exam-tab');
-        showToast("Digialm sheet auto-graded successfully!", "green");
+        showToast("Digialm sheet auto-graded & synced in real time!", "green");
       } catch (err) {
         showToast("Digialm Error: " + err.message, "red");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-bolt"></i><span>Fetch &amp; Grade</span>`;
       }
     }
 
     async function processDigialmHtml() {
       const html = document.getElementById('digialm-html-input').value.trim();
-      const phone = document.getElementById('meta-phone').value.trim() || "9876543210";
-      const name = document.getElementById('meta-name').value.trim() || "Student Candidate";
-      const cat = document.getElementById('meta-category').value;
-
-      if (!html || html.length < 100) {
-        showToast("Please paste the full HTML content of the response sheet", "red");
+      if (!html || html.length < 80) {
+        showToast("Please paste the full HTML content or upload the saved .html file", "red");
         return;
       }
+      const basePayload = getDigialmCandidatePayload();
+      if (!basePayload) return;
 
-      showToast("Parsing TCS HTML question tags & grading...", "amber");
+      const btn = document.getElementById('btn-parse-html');
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Parsing &amp; Grading Live...</span>`;
+      showToast("Parsing TCS HTML question tags & grading against GATE 2026 key...", "amber");
+
       try {
         const resp = await fetch('/api/v1/ingest/response-sheet/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ html_content: html, student_phone: phone, student_name: name, student_category: cat })
+          body: JSON.stringify({ ...basePayload, html_content: html })
         });
         if (!resp.ok) {
-          const errData = await resp.json();
-          throw new Error(errData.detail || "Failed to parse HTML");
+          throw new Error(await extractApiErrorMessage(resp, "Failed to parse HTML"));
         }
         const data = await resp.json();
         renderResultsCard(data);
         switchTab('exam-tab');
-        showToast("Digialm HTML auto-graded successfully!", "green");
+        showToast("Digialm HTML auto-graded & synced in real time!", "green");
       } catch (err) {
         showToast("HTML Parse Error: " + err.message, "red");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i><span>Parse &amp; Grade Pasted HTML</span>`;
       }
     }
 

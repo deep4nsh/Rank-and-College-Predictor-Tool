@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from backend.app.api.v1.submissions import submit_student_exam_paper
 from backend.app.core.auth import verify_counsellor_access
-from backend.app.core.sample_questions import sync_sample_paper_to_db
+from backend.app.core.sample_questions import get_sample_paper, sync_sample_paper_to_db
 from backend.app.db.models import AnswerKeyItemModel, AnswerKeyModel, QuestionModel
 from backend.app.db.session import get_db
 from backend.app.schemas.submission import (
@@ -26,10 +26,33 @@ from backend.app.services.bulk_importer import process_bulk_import
 from backend.app.services.response_sheet_parser import (
     ParsedResponseSheet,
     fetch_and_parse_response_sheet_url,
+    match_parsed_questions_to_canonical,
     parse_tcs_response_sheet,
 )
 
 router = APIRouter(prefix="/ingest", tags=["Ingestion & Input Channels"])
+
+
+def _format_parse_preview(parsed: ParsedResponseSheet) -> Dict[str, Any]:
+    type_counts = {"MCQ": 0, "MSQ": 0, "NAT": 0}
+    for q in parsed.questions:
+        if q.question_type in type_counts:
+            type_counts[q.question_type] += 1
+    return {
+        "status": "success",
+        "candidate_name": parsed.candidate_name,
+        "roll_number": parsed.roll_number,
+        "paper_code": parsed.paper_code,
+        "session_id": parsed.session_id,
+        "subject_title": parsed.subject_title,
+        "test_date": parsed.test_date,
+        "test_time": parsed.test_time,
+        "total_questions": parsed.total_questions,
+        "attempted_count": parsed.attempted_count,
+        "skipped_count": parsed.skipped_count,
+        "question_type_counts": type_counts,
+        "questions": [q.__dict__ for q in parsed.questions],
+    }
 
 
 @router.post("/response-sheet/parse-url")
@@ -41,18 +64,7 @@ async def parse_response_sheet_url_endpoint(payload: ResponseSheetParseUrlReques
     """
     try:
         parsed = await fetch_and_parse_response_sheet_url(payload.url)
-        return {
-            "status": "success",
-            "candidate_name": parsed.candidate_name,
-            "roll_number": parsed.roll_number,
-            "paper_code": parsed.paper_code,
-            "test_date": parsed.test_date,
-            "test_time": parsed.test_time,
-            "total_questions": parsed.total_questions,
-            "attempted_count": parsed.attempted_count,
-            "skipped_count": parsed.skipped_count,
-            "questions": [q.__dict__ for q in parsed.questions],
-        }
+        return _format_parse_preview(parsed)
     except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc))
 
@@ -65,18 +77,9 @@ def parse_response_sheet_html_endpoint(payload: ResponseSheetParseHtmlRequest):
     """
     try:
         parsed = parse_tcs_response_sheet(payload.html_content)
-        return {
-            "status": "success",
-            "candidate_name": parsed.candidate_name,
-            "roll_number": parsed.roll_number,
-            "paper_code": parsed.paper_code,
-            "test_date": parsed.test_date,
-            "test_time": parsed.test_time,
-            "total_questions": parsed.total_questions,
-            "attempted_count": parsed.attempted_count,
-            "skipped_count": parsed.skipped_count,
-            "questions": [q.__dict__ for q in parsed.questions],
-        }
+        if not parsed.questions:
+            raise ValueError("No question panels found in the provided HTML.")
+        return _format_parse_preview(parsed)
     except Exception as exc:
         raise HTTPException(status_code=400, detail=f"HTML parsing error: {str(exc)}")
 
@@ -88,15 +91,20 @@ async def submit_response_sheet_endpoint(
 ):
     """
     All-in-One Digialm Ingestion:
-    Parses response sheet from URL or HTML, maps responses to active faculty key,
+    Parses response sheet from URL or HTML, maps responses to active faculty/official key,
     grades, normalizes, predicts rank, matches colleges/PSUs, and saves to database.
     """
-    if payload.url:
-        parsed = await fetch_and_parse_response_sheet_url(payload.url)
-    elif payload.html_content:
-        parsed = parse_tcs_response_sheet(payload.html_content)
-    else:
-        raise HTTPException(status_code=400, detail="Either 'url' or 'html_content' must be provided.")
+    try:
+        if payload.url:
+            parsed = await fetch_and_parse_response_sheet_url(payload.url)
+        elif payload.html_content:
+            parsed = parse_tcs_response_sheet(payload.html_content)
+        else:
+            raise ValueError("Either 'url' or 'html_content' must be provided.")
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Response sheet ingestion error: {str(exc)}")
 
     if not parsed.questions:
         raise HTTPException(
@@ -105,8 +113,9 @@ async def submit_response_sheet_endpoint(
         )
 
     paper_code = parsed.paper_code
+    resolved_session_id = payload.session_id or parsed.session_id or 1
 
-    # Check active answer key for this paper
+    # Check active answer key for this paper; auto-sync official GATE 2026 key if missing
     active_key = (
         db.query(AnswerKeyModel)
         .filter(AnswerKeyModel.paper_code == paper_code, AnswerKeyModel.status == "ACTIVE")
@@ -114,33 +123,70 @@ async def submit_response_sheet_endpoint(
         .first()
     )
 
+    if not active_key or active_key.key_type == "OFFICIAL_IIT":
+        try:
+            sync_sample_paper_to_db(db, paper_code, resolved_session_id)
+            active_key = (
+                db.query(AnswerKeyModel)
+                .filter(AnswerKeyModel.paper_code == paper_code, AnswerKeyModel.status == "ACTIVE")
+                .order_by(AnswerKeyModel.version.desc())
+                .first()
+            )
+        except ValueError:
+            pass
+
     if not active_key:
         raise HTTPException(
             status_code=400,
             detail=f"No active answer key found for paper {paper_code}. Faculty must publish key v1.",
         )
 
-    # Fetch active key questions and question models in batch to map questions accurately
-    key_items = (
+    # Fetch active key questions (scoped to the resolved session if session-prefixed IDs exist)
+    all_key_items = (
         db.query(AnswerKeyItemModel)
         .filter(AnswerKeyItemModel.key_id == active_key.key_id)
         .all()
     )
-    key_qids = {item.question_id: item for item in key_items}
+    session_prefix = f"{paper_code}-S{resolved_session_id}-"
+    session_scoped_items = [it for it in all_key_items if it.question_id.startswith(session_prefix)]
+    key_items = session_scoped_items if session_scoped_items else all_key_items
+
+    key_qids = {item.question_id for item in key_items}
     q_meta_map = {
         q.question_id: q
         for q in db.query(QuestionModel).filter(QuestionModel.paper_code == paper_code).all()
     }
 
+    parsed_by_qid = {q.question_id: q for q in parsed.questions}
+    direct_qid_hits = sum(1 for qid in parsed_by_qid if qid in key_qids)
+
+    # Use canonical question-text & option-deshuffling matcher when grading against OFFICIAL_IIT paper
+    canonical_mapped: Dict[str, Dict[str, Any]] = {}
+    if direct_qid_hits == 0 and session_scoped_items:
+        try:
+            canon_paper = get_sample_paper(paper_code, resolved_session_id)
+            canonical_mapped = match_parsed_questions_to_canonical(parsed, canon_paper["questions"])
+        except Exception:
+            canonical_mapped = {}
+
     # Map parsed responses to question IDs in key
     response_items = []
-    parsed_by_qid = {q.question_id: q for q in parsed.questions}
-
     for item in key_items:
         qid = item.question_id
-        parsed_q = parsed_by_qid.get(qid)
 
-        # If not matched by QID, fallback to matching by sequential index
+        if qid in canonical_mapped:
+            cm = canonical_mapped[qid]
+            response_items.append(
+                ResponseItemSchema(
+                    question_id=qid,
+                    status=cm["status"],
+                    marked_options=cm["marked_options"],
+                    nat_value=cm["nat_value"],
+                )
+            )
+            continue
+
+        parsed_q = parsed_by_qid.get(qid)
         if not parsed_q:
             q_meta = q_meta_map.get(qid)
             if q_meta and 1 <= q_meta.question_number <= len(parsed.questions):
@@ -165,7 +211,11 @@ async def submit_response_sheet_endpoint(
                 )
             )
 
-    candidate_name = payload.student_name or parsed.candidate_name or "GATE Candidate"
+    candidate_name = (
+        payload.student_name
+        if payload.student_name and payload.student_name.strip() and payload.student_name.strip() != "Student Candidate"
+        else parsed.candidate_name
+    ) or "GATE Candidate"
 
     sub_schema = StudentSubmissionCreateSchema(
         student_phone=payload.student_phone,
@@ -175,13 +225,23 @@ async def submit_response_sheet_endpoint(
         btech_percentage=payload.btech_percentage,
         candidate_age=payload.candidate_age,
         has_valid_ncl=payload.has_valid_ncl,
-        pw_batch_id=payload.pw_batch_id or "Digialm_Ingestion",
+        pw_batch_id=payload.pw_batch_id or f"Digialm_{parsed.roll_number}",
         paper_code=paper_code,
-        session_id=payload.session_id,
+        session_id=resolved_session_id,
         responses=response_items,
     )
 
-    return submit_student_exam_paper(sub_schema, db)
+    result = submit_student_exam_paper(sub_schema, db)
+    result["parsed_meta"] = {
+        "roll_number": parsed.roll_number,
+        "test_date": parsed.test_date,
+        "test_time": parsed.test_time,
+        "detected_session_id": resolved_session_id,
+        "total_questions": parsed.total_questions,
+        "attempted_count": parsed.attempted_count,
+        "skipped_count": parsed.skipped_count,
+    }
+    return result
 
 
 @router.post("/bulk-csv", response_model=BulkCsvImportResponse)

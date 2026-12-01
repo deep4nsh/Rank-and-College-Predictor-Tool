@@ -43,7 +43,7 @@ class ResponseSheetSubmitRequest(BaseModel):
     candidate_age: int = Field(22, ge=18, le=45)
     has_valid_ncl: bool = True
     pw_batch_id: Optional[str] = None
-    session_id: int = Field(1, ge=1, le=4)
+    session_id: Optional[int] = Field(None, ge=1, le=4)
 
 
 class BulkCsvImportRequest(BaseModel):

@@ -171,6 +171,7 @@ def submit_student_exam_paper(
             "student_name": payload.student_name,
             "student_phone": payload.student_phone,
             "paper_code": clean_paper,
+            "session_id": payload.session_id,
             "category": payload.student_category,
             "key_version": active_key.version if active_key else 1,
             "key_type": active_key.key_type if active_key else "DIRECT_SCORE",
@@ -246,8 +247,12 @@ def submit_student_exam_paper(
         )
         db.add(r_model)
 
-    # Build question rules from active key
+    # Build question rules from active key (scoped to session if session-prefixed IDs exist)
     key_items = db.query(AnswerKeyItemModel).filter(AnswerKeyItemModel.key_id == active_key.key_id).all()
+    session_prefix = f"{clean_paper}-S{payload.session_id}-"
+    session_key_items = [it for it in key_items if it.question_id.startswith(session_prefix)]
+    if session_key_items:
+        key_items = session_key_items
     q_map = {q.question_id: q for q in db.query(QuestionModel).filter(QuestionModel.paper_code == clean_paper).all()}
 
     rules = []
@@ -418,6 +423,7 @@ def submit_student_exam_paper(
         "student_name": payload.student_name,
         "student_phone": payload.student_phone,
         "paper_code": clean_paper,
+        "session_id": payload.session_id,
         "category": payload.student_category,
         "key_version": active_key.version,
         "key_type": active_key.key_type,
