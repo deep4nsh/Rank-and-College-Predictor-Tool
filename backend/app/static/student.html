@@ -132,12 +132,12 @@
             </select>
           </div>
           <div>
-            <label class="block font-semibold text-slate-600 mb-1">B.Tech %</label>
-            <input type="number" id="meta-btech" step="0.1" value="72.5" min="40" max="100" class="w-full border rounded px-2.5 py-1.5 focus:ring-2 focus:ring-pw-accent outline-none">
+            <label class="block font-semibold text-slate-600 mb-1">B.Tech % *</label>
+            <input type="number" id="meta-btech" oninput="syncCandidateField('btech', this.value)" required step="0.1" value="72.5" min="40" max="100" class="w-full border rounded px-2.5 py-1.5 focus:ring-2 focus:ring-pw-accent outline-none">
           </div>
           <div>
-            <label class="block font-semibold text-slate-600 mb-1">Age</label>
-            <input type="number" id="meta-age" value="23" min="18" max="45" class="w-full border rounded px-2.5 py-1.5 focus:ring-2 focus:ring-pw-accent outline-none">
+            <label class="block font-semibold text-slate-600 mb-1">Age *</label>
+            <input type="number" id="meta-age" oninput="syncCandidateField('age', this.value)" required value="23" min="18" max="45" class="w-full border rounded px-2.5 py-1.5 focus:ring-2 focus:ring-pw-accent outline-none">
           </div>
         </form>
       </div>
@@ -158,6 +158,15 @@
 
       <!-- OPTION 1: Digital OMR Sheet View -->
       <div id="mode-omr-container" class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-6 mb-6">
+        <!-- Student Details Gate Banner -->
+        <div id="omr-details-gate-banner" class="mb-4 px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-xs font-semibold flex items-center justify-between gap-2">
+          <div class="flex items-center space-x-2">
+            <i class="fa-solid fa-lock text-amber-600"></i>
+            <span>Step 1: Fill in your mandatory Student Details (Mobile No. &amp; Student Name) above to unlock the Digital OMR sheet.</span>
+          </div>
+          <button type="button" onclick="requireStudentDetails('exam')" class="px-2.5 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-[11px] font-bold shrink-0 transition">Fill Details</button>
+        </div>
+
         <!-- OMR Sheet Header -->
         <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b mb-6 bg-slate-50 p-4 rounded-xl border border-slate-200/60">
           <div>
@@ -181,6 +190,14 @@
             </button>
           </div>
         </div>
+
+        <div id="omr-gated-area" class="relative">
+          <div id="omr-lock-overlay" onclick="requireStudentDetails('exam')" class="absolute inset-0 z-10 bg-slate-50/45 backdrop-blur-[1px] rounded-xl cursor-not-allowed flex items-start justify-center pt-10">
+            <div class="bg-white border border-amber-300 shadow-lg rounded-xl px-4 py-3 text-xs font-bold text-slate-800 flex items-center space-x-2">
+              <i class="fa-solid fa-user-lock text-amber-600"></i>
+              <span>Complete Mobile No. &amp; Student Name above to start bubbling OMR</span>
+            </div>
+          </div>
 
         <!-- Section 1: General Aptitude (Q1 - Q10) -->
         <div class="mb-6">
@@ -221,10 +238,20 @@
             <span>Submit OMR Responses</span>
           </button>
         </div>
+        </div>
       </div>
 
       <!-- OPTION 2: Direct Score Entry (Bypass OMR) -->
       <div id="mode-direct-container" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 p-6 sm:p-8 mb-6 max-w-2xl mx-auto">
+        <!-- Student Details Gate Banner -->
+        <div id="direct-details-gate-banner" class="mb-5 px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-xs font-semibold flex items-center justify-between gap-2">
+          <div class="flex items-center space-x-2">
+            <i class="fa-solid fa-lock text-amber-600"></i>
+            <span>Step 1: Fill in your mandatory Student Details (Mobile No. &amp; Student Name) above before entering your score.</span>
+          </div>
+          <button type="button" onclick="requireStudentDetails('exam')" class="px-2.5 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-[11px] font-bold shrink-0 transition">Fill Details</button>
+        </div>
+
         <div class="text-center mb-6">
           <div class="w-14 h-14 bg-amber-50 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl shadow-inner border border-amber-200">
             <i class="fa-solid fa-bolt"></i>
@@ -235,7 +262,14 @@
           </p>
         </div>
 
-        <div class="space-y-5">
+        <div id="direct-gated-area" class="relative space-y-5">
+          <div id="direct-lock-overlay" onclick="requireStudentDetails('exam')" class="absolute inset-0 z-10 bg-slate-50/45 backdrop-blur-[1px] rounded-xl cursor-not-allowed flex items-center justify-center">
+            <div class="bg-white border border-amber-300 shadow-lg rounded-xl px-4 py-3 text-xs font-bold text-slate-800 flex items-center space-x-2">
+              <i class="fa-solid fa-user-lock text-amber-600"></i>
+              <span>Complete Mobile No. &amp; Student Name above to enter direct score</span>
+            </div>
+          </div>
+
           <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
             <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-2">
               Calculated GATE Raw Score (out of 100) *
@@ -251,10 +285,10 @@
             <!-- Quick Presets -->
             <div class="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t border-slate-200/80">
               <span class="text-[11px] font-bold text-slate-400">Quick Test Presets:</span>
-              <button type="button" onclick="setDirectScore(35.0)" class="text-xs px-2.5 py-1 rounded bg-white hover:bg-slate-200 border text-slate-700 font-semibold transition">35.0 (Passing)</button>
-              <button type="button" onclick="setDirectScore(52.5)" class="text-xs px-2.5 py-1 rounded bg-white hover:bg-slate-200 border text-slate-700 font-semibold transition">52.5 (NIT Zone)</button>
-              <button type="button" onclick="setDirectScore(68.0)" class="text-xs px-2.5 py-1 rounded bg-white hover:bg-slate-200 border text-slate-700 font-semibold transition">68.0 (Top IITs)</button>
-              <button type="button" onclick="setDirectScore(84.5)" class="text-xs px-2.5 py-1 rounded bg-white hover:bg-slate-200 border text-slate-700 font-semibold transition">84.5 (Top 50 AIR)</button>
+              <button type="button" onclick="setDirectScore(35.0)" class="direct-preset-btn text-xs px-2.5 py-1 rounded bg-white hover:bg-slate-200 border text-slate-700 font-semibold transition">35.0 (Passing)</button>
+              <button type="button" onclick="setDirectScore(52.5)" class="direct-preset-btn text-xs px-2.5 py-1 rounded bg-white hover:bg-slate-200 border text-slate-700 font-semibold transition">52.5 (NIT Zone)</button>
+              <button type="button" onclick="setDirectScore(68.0)" class="direct-preset-btn text-xs px-2.5 py-1 rounded bg-white hover:bg-slate-200 border text-slate-700 font-semibold transition">68.0 (Top IITs)</button>
+              <button type="button" onclick="setDirectScore(84.5)" class="direct-preset-btn text-xs px-2.5 py-1 rounded bg-white hover:bg-slate-200 border text-slate-700 font-semibold transition">84.5 (Top 50 AIR)</button>
             </div>
           </div>
 
@@ -401,19 +435,19 @@
         </div>
 
         <!-- Candidate Details for Digialm Submission (synced with Exam Form) -->
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-4">
           <div class="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-2.5 flex items-center justify-between">
-            <span><i class="fa-solid fa-user-check text-pw-accent mr-1"></i> Candidate Details</span>
-            <span class="text-[10px] font-normal text-slate-400">Name &amp; Paper auto-detected from response sheet</span>
+            <span><i class="fa-solid fa-user-check text-pw-accent mr-1"></i> Step 1: Mandatory Student Details</span>
+            <span class="text-[10px] font-normal text-slate-400">Required before entering response sheet link or HTML</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-6 gap-3 text-xs">
             <div>
               <label class="block font-semibold text-slate-600 mb-1">Mobile No. *</label>
-              <input type="tel" id="digialm-phone" oninput="syncCandidateField('phone', this.value)" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile" class="w-full bg-white border rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-pw-accent outline-none font-mono">
+              <input type="tel" id="digialm-phone" oninput="syncCandidateField('phone', this.value)" required pattern="[6-9][0-9]{9}" placeholder="9876543210" class="w-full bg-white border rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-pw-accent outline-none font-mono">
             </div>
             <div>
-              <label class="block font-semibold text-slate-600 mb-1">Candidate Name</label>
-              <input type="text" id="digialm-name" oninput="syncCandidateField('name', this.value)" placeholder="Auto-filled from sheet" class="w-full bg-white border rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-pw-accent outline-none">
+              <label class="block font-semibold text-slate-600 mb-1">Student Name *</label>
+              <input type="text" id="digialm-name" oninput="syncCandidateField('name', this.value)" required placeholder="e.g. Rahul Sharma" class="w-full bg-white border rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-pw-accent outline-none">
             </div>
             <div>
               <label class="block font-semibold text-slate-600 mb-1">Category *</label>
@@ -429,15 +463,38 @@
             <div>
               <label class="block font-semibold text-slate-600 mb-1">Shift / Session</label>
               <select id="digialm-session" class="w-full bg-white border rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-pw-accent outline-none">
-                <option value="auto">Auto-detect from Sheet</option>
-                <option value="1">Session 1 (Forenoon)</option>
-                <option value="2">Session 2 (Afternoon)</option>
+                <option value="auto">Auto-detect</option>
+                <option value="1">Session 1</option>
+                <option value="2">Session 2</option>
               </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">B.Tech % *</label>
+              <input type="number" id="digialm-btech" oninput="syncCandidateField('btech', this.value)" required step="0.1" value="72.5" min="40" max="100" class="w-full bg-white border rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-pw-accent outline-none">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Age *</label>
+              <input type="number" id="digialm-age" oninput="syncCandidateField('age', this.value)" required value="23" min="18" max="45" class="w-full bg-white border rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-pw-accent outline-none">
             </div>
           </div>
         </div>
 
-        <div class="space-y-4">
+        <!-- Gate Status Banner -->
+        <div id="digialm-details-gate-banner" class="mb-4 px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-xs font-semibold flex items-center justify-between gap-2">
+          <div class="flex items-center space-x-2">
+            <i class="fa-solid fa-lock text-amber-600"></i>
+            <span>Step 1: Fill in your mandatory Student Details (Mobile No. &amp; Student Name) above before entering your response sheet link or HTML.</span>
+          </div>
+          <button type="button" onclick="requireStudentDetails('digialm')" class="px-2.5 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-[11px] font-bold shrink-0 transition">Fill Details</button>
+        </div>
+
+        <div id="digialm-inputs-wrapper" class="relative space-y-4">
+          <div id="digialm-lock-overlay" onclick="requireStudentDetails('digialm')" class="absolute inset-0 z-10 bg-slate-50/50 backdrop-blur-[1px] rounded-xl cursor-not-allowed flex items-center justify-center">
+            <div class="bg-white border border-amber-300 shadow-lg rounded-xl px-4 py-3 text-xs font-bold text-slate-800 flex items-center space-x-2">
+              <i class="fa-solid fa-user-lock text-amber-600"></i>
+              <span>Fill Mobile No. &amp; Student Name above to unlock response sheet submission</span>
+            </div>
+          </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Digialm Candidate URL</label>
             <div class="flex flex-col sm:flex-row gap-2">
@@ -588,7 +645,7 @@
         btnDirect.className = "cursor-pointer py-3 px-4 rounded-lg bg-pw-blue text-white shadow-sm transition flex items-center justify-center space-x-2";
         btnOmr.className = "cursor-pointer py-3 px-4 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center justify-center space-x-2";
         const scoreInp = document.getElementById('direct-score-input');
-        if (scoreInp) {
+        if (scoreInp && getMissingStudentDetailField().valid) {
           setTimeout(() => scoreInp.focus(), 50);
         }
       } else {
@@ -597,9 +654,11 @@
         btnOmr.className = "cursor-pointer py-3 px-4 rounded-lg bg-pw-blue text-white shadow-sm transition flex items-center justify-center space-x-2";
         btnDirect.className = "cursor-pointer py-3 px-4 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center justify-center space-x-2";
       }
+      updateStudentDetailsGate();
     }
 
     function setDirectScore(val) {
+      if (!requireStudentDetails('exam')) return;
       document.getElementById('direct-score-input').value = val;
     }
 
@@ -761,6 +820,7 @@
 
     // Toggle OMR Bubble on Click
     function toggleOmrBubble(qid, opt, isMsq) {
+      if (!requireStudentDetails('exam')) return;
       if (!studentResponses[qid]) {
         studentResponses[qid] = { status: "NOT_ATTEMPTED", marked_options: [], nat_value: null };
       }
@@ -786,6 +846,10 @@
 
     // Update NAT numerical value in OMR state
     function updateOmrNat(qid, val) {
+      if (!requireStudentDetails('exam')) {
+        renderDigitalOmr();
+        return;
+      }
       if (!studentResponses[qid]) {
         studentResponses[qid] = { status: "NOT_ATTEMPTED", marked_options: [], nat_value: null };
       }
@@ -822,24 +886,14 @@
 
     // Submit OMR Exam Paper
     async function submitExamPaper() {
+      if (!requireStudentDetails('exam')) return;
       const phone = document.getElementById('meta-phone').value.trim();
       const name = document.getElementById('meta-name').value.trim();
       const paper = document.getElementById('meta-paper').value;
       const cat = document.getElementById('meta-category').value;
       const session = parseInt(document.getElementById('meta-session').value) || 1;
-      const btech = parseFloat(document.getElementById('meta-btech').value) || 72.5;
-      const age = parseInt(document.getElementById('meta-age').value) || 23;
-
-      if (!phone || !phone.match(/^[6-9]\d{9}$/)) {
-        showToast("Please enter a valid 10-digit Indian Mobile number", "red");
-        document.getElementById('meta-phone').focus();
-        return;
-      }
-      if (!name) {
-        showToast("Please enter the student full name", "red");
-        document.getElementById('meta-name').focus();
-        return;
-      }
+      const btech = parseFloat(document.getElementById('meta-btech').value);
+      const age = parseInt(document.getElementById('meta-age').value, 10);
 
       const answersPayload = [];
       for (let q of questionsList) {
@@ -894,24 +948,14 @@
 
     // Submit Direct Raw Score (Bypass OMR)
     async function submitDirectScore() {
+      if (!requireStudentDetails('exam')) return;
       const phone = document.getElementById('meta-phone').value.trim();
       const name = document.getElementById('meta-name').value.trim();
       const paper = document.getElementById('meta-paper').value;
       const cat = document.getElementById('meta-category').value;
       const session = parseInt(document.getElementById('meta-session').value) || 1;
-      const btech = parseFloat(document.getElementById('meta-btech').value) || 72.5;
-      const age = parseInt(document.getElementById('meta-age').value) || 23;
-
-      if (!phone || !phone.match(/^[6-9]\d{9}$/)) {
-        showToast("Please enter a valid 10-digit Indian Mobile number", "red");
-        document.getElementById('meta-phone').focus();
-        return;
-      }
-      if (!name) {
-        showToast("Please enter the student full name", "red");
-        document.getElementById('meta-name').focus();
-        return;
-      }
+      const btech = parseFloat(document.getElementById('meta-btech').value);
+      const age = parseInt(document.getElementById('meta-age').value, 10);
 
       const scoreInp = document.getElementById('direct-score-input');
       const rawScore = parseFloat(scoreInp.value);
@@ -996,49 +1040,141 @@
 
     // Bidirectional Sync between Exam Form and Digialm Tab candidate fields
     function syncCandidateField(field, val) {
-      if (field === 'phone') {
-        const m = document.getElementById('meta-phone');
-        const d = document.getElementById('digialm-phone');
-        if (m && m.value !== val) m.value = val;
-        if (d && d.value !== val) d.value = val;
-      } else if (field === 'name') {
-        const m = document.getElementById('meta-name');
-        const d = document.getElementById('digialm-name');
-        if (m && m.value !== val) m.value = val;
-        if (d && d.value !== val) d.value = val;
-      } else if (field === 'category') {
-        const m = document.getElementById('meta-category');
-        const d = document.getElementById('digialm-category');
-        if (m && m.value !== val) m.value = val;
-        if (d && d.value !== val) d.value = val;
+      const pairs = {
+        phone: ['meta-phone', 'digialm-phone'],
+        name: ['meta-name', 'digialm-name'],
+        category: ['meta-category', 'digialm-category'],
+        btech: ['meta-btech', 'digialm-btech'],
+        age: ['meta-age', 'digialm-age'],
+      };
+      const ids = pairs[field];
+      if (ids) {
+        ids.forEach(id => {
+          const el = document.getElementById(id);
+          if (el && el.value !== val) el.value = val;
+        });
       }
+      updateStudentDetailsGate();
+    }
+
+    function getMissingStudentDetailField() {
+      const phone = (document.getElementById('meta-phone')?.value || document.getElementById('digialm-phone')?.value || '').trim();
+      const name = (document.getElementById('meta-name')?.value || document.getElementById('digialm-name')?.value || '').trim();
+      const btech = parseFloat(document.getElementById('meta-btech')?.value ?? document.getElementById('digialm-btech')?.value ?? '');
+      const age = parseInt(document.getElementById('meta-age')?.value ?? document.getElementById('digialm-age')?.value ?? '', 10);
+
+      if (!/^[6-9]\d{9}$/.test(phone)) {
+        return { valid: false, field: 'phone', message: 'Please enter a valid 10-digit Indian Mobile number first.' };
+      }
+      if (name.length < 2) {
+        return { valid: false, field: 'name', message: 'Please enter the Student Name (min 2 characters) first.' };
+      }
+      if (isNaN(btech) || btech < 40 || btech > 100) {
+        return { valid: false, field: 'btech', message: 'Please enter a valid B.Tech % (40 to 100) first.' };
+      }
+      if (isNaN(age) || age < 18 || age > 45) {
+        return { valid: false, field: 'age', message: 'Please enter a valid Age (18 to 45) first.' };
+      }
+      return { valid: true };
+    }
+
+    function requireStudentDetails(tabContext = 'exam') {
+      const check = getMissingStudentDetailField();
+      if (check.valid) return true;
+
+      showToast(check.message, "red");
+      const prefix = tabContext === 'digialm' ? 'digialm' : 'meta';
+      const targetEl = document.getElementById(`${prefix}-${check.field}`);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetEl.focus();
+        targetEl.classList.add('ring-2', 'ring-rose-500');
+        setTimeout(() => targetEl.classList.remove('ring-2', 'ring-rose-500'), 2200);
+      }
+      return false;
+    }
+
+    function updateStudentDetailsGate() {
+      const unlocked = getMissingStudentDetailField().valid;
+
+      const gateConfigs = [
+        {
+          overlayId: 'omr-lock-overlay',
+          bannerId: 'omr-details-gate-banner',
+          wrapperId: 'omr-gated-area',
+          unlockedText: 'Student details verified — you may now bubble OMR responses and submit.',
+          lockedHtml: `<div class="flex items-center space-x-2"><i class="fa-solid fa-lock text-amber-600"></i><span>Step 1: Fill in your mandatory Student Details (Mobile No. &amp; Student Name) above to unlock the Digital OMR sheet.</span></div><button type="button" onclick="requireStudentDetails('exam')" class="px-2.5 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-[11px] font-bold shrink-0 transition">Fill Details</button>`
+        },
+        {
+          overlayId: 'direct-lock-overlay',
+          bannerId: 'direct-details-gate-banner',
+          wrapperId: 'direct-gated-area',
+          unlockedText: 'Student details verified — you may now enter your raw GATE score.',
+          lockedHtml: `<div class="flex items-center space-x-2"><i class="fa-solid fa-lock text-amber-600"></i><span>Step 1: Fill in your mandatory Student Details (Mobile No. &amp; Student Name) above before entering your score.</span></div><button type="button" onclick="requireStudentDetails('exam')" class="px-2.5 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-[11px] font-bold shrink-0 transition">Fill Details</button>`
+        },
+        {
+          overlayId: 'digialm-lock-overlay',
+          bannerId: 'digialm-details-gate-banner',
+          wrapperId: 'digialm-inputs-wrapper',
+          unlockedText: 'Student details verified — you may now enter your Digialm URL, upload, or paste HTML.',
+          lockedHtml: `<div class="flex items-center space-x-2"><i class="fa-solid fa-lock text-amber-600"></i><span>Step 1: Fill in your mandatory Student Details (Mobile No. &amp; Student Name) above before entering your response sheet link or HTML.</span></div><button type="button" onclick="requireStudentDetails('digialm')" class="px-2.5 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-[11px] font-bold shrink-0 transition">Fill Details</button>`
+        }
+      ];
+
+      gateConfigs.forEach(cfg => {
+        const overlay = document.getElementById(cfg.overlayId);
+        const banner = document.getElementById(cfg.bannerId);
+        if (overlay) {
+          overlay.classList.toggle('hidden', unlocked);
+        }
+        if (banner) {
+          if (unlocked) {
+            banner.className = "mb-4 px-4 py-2 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs font-semibold flex items-center space-x-2";
+            banner.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i><span>${cfg.unlockedText}</span>`;
+          } else {
+            banner.className = "mb-4 px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-xs font-semibold flex items-center justify-between gap-2";
+            banner.innerHTML = cfg.lockedHtml;
+          }
+        }
+      });
+
+      // Disable/enable interactive controls directly inside Direct Score and Digialm tabs
+      const controlIds = [
+        'direct-score-input',
+        'btn-submit-direct',
+        'btn-submit-paper',
+        'digialm-url-input',
+        'btn-preview-url',
+        'btn-fetch-url',
+        'digialm-file-input',
+        'digialm-html-input',
+        'btn-parse-html',
+      ];
+      controlIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = !unlocked;
+      });
+      document.querySelectorAll('.direct-preset-btn').forEach(btn => {
+        btn.disabled = !unlocked;
+      });
     }
 
     function getDigialmCandidatePayload() {
-      const phoneEl = document.getElementById('digialm-phone');
-      const phone = (phoneEl?.value || document.getElementById('meta-phone')?.value || '').trim();
-      if (!/^[6-9]\d{9}$/.test(phone)) {
-        showToast("Please enter a valid 10-digit Indian mobile number before grading.", "red");
-        if (phoneEl) {
-          phoneEl.focus();
-          phoneEl.classList.add('ring-2', 'ring-rose-500');
-          setTimeout(() => phoneEl.classList.remove('ring-2', 'ring-rose-500'), 2000);
-        }
-        return null;
-      }
+      if (!requireStudentDetails('digialm')) return null;
+      const phone = (document.getElementById('digialm-phone')?.value || document.getElementById('meta-phone')?.value || '').trim();
       const name = (document.getElementById('digialm-name')?.value || document.getElementById('meta-name')?.value || '').trim();
       const cat = document.getElementById('digialm-category')?.value || document.getElementById('meta-category')?.value || 'GEN';
       const sessionSel = document.getElementById('digialm-session')?.value || 'auto';
-      const btech = parseFloat(document.getElementById('meta-btech')?.value || '72.5');
-      const age = parseInt(document.getElementById('meta-age')?.value || '23', 10);
+      const btech = parseFloat(document.getElementById('digialm-btech')?.value || document.getElementById('meta-btech')?.value || '72.5');
+      const age = parseInt(document.getElementById('digialm-age')?.value || document.getElementById('meta-age')?.value || '23', 10);
 
       const payload = {
         student_phone: phone,
+        student_name: name,
         student_category: cat,
         btech_percentage: isNaN(btech) ? 72.5 : btech,
         candidate_age: isNaN(age) ? 23 : age,
       };
-      if (name) payload.student_name = name;
       if (sessionSel !== 'auto') payload.session_id = parseInt(sessionSel, 10);
       return payload;
     }
@@ -1109,6 +1245,10 @@
     }
 
     function handleDigialmFileUpload(event) {
+      if (!requireStudentDetails('digialm')) {
+        if (event.target) event.target.value = '';
+        return;
+      }
       const file = event.target?.files?.[0];
       if (!file) return;
       const reader = new FileReader();
@@ -1125,6 +1265,7 @@
     }
 
     async function previewDigialmUrl() {
+      if (!requireStudentDetails('digialm')) return;
       const url = document.getElementById('digialm-url-input').value.trim();
       if (!url) {
         showToast("Please enter a valid TCS Digialm URL to preview", "red");
@@ -1155,13 +1296,13 @@
 
     // Digialm Parser Functions
     async function processDigialmUrl() {
+      const basePayload = getDigialmCandidatePayload();
+      if (!basePayload) return;
       const url = document.getElementById('digialm-url-input').value.trim();
       if (!url) {
         showToast("Please enter a valid TCS Digialm URL", "red");
         return;
       }
-      const basePayload = getDigialmCandidatePayload();
-      if (!basePayload) return;
 
       const btn = document.getElementById('btn-fetch-url');
       btn.disabled = true;
@@ -1190,13 +1331,13 @@
     }
 
     async function processDigialmHtml() {
+      const basePayload = getDigialmCandidatePayload();
+      if (!basePayload) return;
       const html = document.getElementById('digialm-html-input').value.trim();
       if (!html || html.length < 80) {
         showToast("Please paste the full HTML content or upload the saved .html file", "red");
         return;
       }
-      const basePayload = getDigialmCandidatePayload();
-      if (!basePayload) return;
 
       const btn = document.getElementById('btn-parse-html');
       btn.disabled = true;
@@ -1229,6 +1370,7 @@
       const initialPaper = document.getElementById('meta-paper')?.value || 'CS';
       const initialSession = document.getElementById('meta-session')?.value || '1';
       loadExamPaper(initialPaper, initialSession);
+      updateStudentDetailsGate();
     });
   </script>
 

@@ -15,6 +15,12 @@ def test_serve_index_html():
     assert res.status_code == 200
     assert "Physics Wallah" in res.text
     assert "Question Palette" in res.text
+    # Mandatory student details gates on OMR, Direct Score, and TCS Response Sheet
+    assert "omr-lock-overlay" in res.text
+    assert "direct-lock-overlay" in res.text
+    assert "digialm-lock-overlay" in res.text
+    assert "updateStudentDetailsGate" in res.text
+    assert "requireStudentDetails" in res.text
 
 
 def test_api_health_endpoint():
