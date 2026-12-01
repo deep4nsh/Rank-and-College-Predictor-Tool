@@ -77,6 +77,8 @@ def test_subject_to_paper_code_extraction():
     assert extract_paper_code_from_subject("Civil Engineering") == "CE"
     assert extract_paper_code_from_subject("Electrical Engineering") == "EE"
     assert extract_paper_code_from_subject("Electronics and Communication Engineering") == "EC"
+    assert extract_paper_code_from_subject("Environmental Science and Engineering", "ES26S13046162") == "ES"
+    assert extract_paper_code_from_subject("PI Production and Industrial Engineering") == "PI"
 
 
 def test_tcs_response_sheet_header_parsing():
@@ -223,7 +225,7 @@ def test_orphan_td_chosen_option_and_image_encoded_gate2026_deshuffle():
         </table>
         <table class="menu-tbl">
           <tr><td>Question Type :</td><td>MCQ</td></tr>
-          <tr><td>Question ID :</td><td>22848211144</td></tr>
+          <tr><td>Question ID :</td><td>99848211144</td></tr>
           <tr><td>Status :</td><td>Answered</td></tr>
           <td>Chosen Option :</td><td>A</td>
         </table>
@@ -240,7 +242,7 @@ def test_orphan_td_chosen_option_and_image_encoded_gate2026_deshuffle():
         </table>
         <table class="menu-tbl">
           <tr><td>Question Type :</td><td>MSQ</td></tr>
-          <tr><td>Question ID :</td><td>22848211155</td></tr>
+          <tr><td>Question ID :</td><td>99848211155</td></tr>
           <tr><td>Status :</td><td>Answered</td></tr>
           <td>Chosen Option :</td><td>C,D</td>
         </table>
@@ -253,7 +255,7 @@ def test_orphan_td_chosen_option_and_image_encoded_gate2026_deshuffle():
         </table>
         <table class="menu-tbl">
           <tr><td>Question Type :</td><td>NAT</td></tr>
-          <tr><td>Question ID :</td><td>22848211199</td></tr>
+          <tr><td>Question ID :</td><td>99848211199</td></tr>
           <tr><td>Status :</td><td>Answered</td></tr>
         </table>
       </div>
@@ -277,3 +279,55 @@ def test_orphan_td_chosen_option_and_image_encoded_gate2026_deshuffle():
     assert mapped["CS-S1-Q8"]["marked_options"] == ["B"]
     assert mapped["CS-S1-Q19"]["marked_options"] == ["B", "D"]
     assert mapped["CS-S1-Q62"]["nat_value"] == "7"
+
+
+def test_single_session_afternoon_and_digialm_qid_priority():
+    from backend.app.core.sample_questions import get_sample_paper
+    from backend.app.services.response_sheet_parser import (
+        infer_session_id,
+        match_parsed_questions_to_canonical,
+    )
+
+    # Single-session papers held in the afternoon must remain Session 1
+    assert infer_session_id("2:30 PM - 5:30 PM", paper_code="ME") == 1
+    assert infer_session_id("2:30 PM - 5:30 PM", paper_code="DA") == 1
+    assert infer_session_id("2:30 PM - 5:30 PM", paper_code="CH") == 1
+    # Multi-session papers held in the afternoon map to Session 2
+    assert infer_session_id("2:30 PM - 5:30 PM", paper_code="CS") == 2
+    assert infer_session_id("2:30 PM - 5:30 PM", paper_code="CE") == 2
+
+    # Exact Digialm Question ID (2284828044 -> IN-S1-Q21) must override misleading filename (inq1cq.png)
+    in1 = get_sample_paper("IN", 1)
+    html = """
+    <html><body>
+      <table>
+        <tr><td>Candidate ID</td><td>IN26S61234567</td></tr>
+        <tr><td>Candidate Name</td><td>TEST CANDIDATE</td></tr>
+        <tr><td>Test Time</td><td>2:30 PM - 5:30 PM</td></tr>
+        <tr><td>Subject</td><td>IN Instrumentation Engineering</td></tr>
+      </table>
+      <div class="section-lbl">Section : IN Instrumentation Engineering</div>
+      <div class="question-pnl">
+        <table class="questionRowTbl">
+          <tr><td>Q.11</td><td><img name="585_228482_0_28993009_inq1cq.png" src="/adcimages/inq1cq.png"/></td></tr>
+          <tr><td>Options</td><td>A. <img name="585_228482_0_28993009_inq21d.png" src="/adcimages/inq21d.png"/></td></tr>
+          <tr><td></td><td>B. <img name="585_228482_0_28993009_inq21a.png" src="/adcimages/inq21a.png"/></td></tr>
+          <tr><td></td><td>C. <img name="585_228482_0_28993009_inq21b.png" src="/adcimages/inq21b.png"/></td></tr>
+          <tr><td></td><td>D. <img name="585_228482_0_28993009_inq21c.png" src="/adcimages/inq21c.png"/></td></tr>
+        </table>
+        <table class="menu-tbl">
+          <tr><td>Question Type :</td><td>MCQ</td></tr>
+          <tr><td>Question ID :</td><td>2284828044</td></tr>
+          <tr><td>Status :</td><td>Answered</td></tr>
+          <td>Chosen Option :</td><td>A</td>
+        </table>
+      </div>
+    </body></html>
+    """
+    parsed = parse_tcs_response_sheet(html)
+    assert parsed.paper_code == "IN"
+    assert parsed.session_id == 1
+
+    mapped = match_parsed_questions_to_canonical(parsed, in1["questions"])
+    assert "IN-S1-Q21" in mapped
+    assert mapped["IN-S1-Q21"]["marked_options"] == ["D"]

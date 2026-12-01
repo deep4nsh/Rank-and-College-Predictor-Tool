@@ -10,7 +10,12 @@ from sqlalchemy.orm import Session
 
 from backend.app.api.v1.submissions import submit_student_exam_paper
 from backend.app.core.auth import verify_counsellor_access
-from backend.app.core.sample_questions import get_sample_paper, sync_sample_paper_to_db
+from backend.app.core.sample_questions import (
+    MULTI_SESSION_PAPERS_2026,
+    ensure_official_key_in_db,
+    get_sample_paper,
+    sync_sample_paper_to_db,
+)
 from backend.app.db.models import AnswerKeyItemModel, AnswerKeyModel, QuestionModel
 from backend.app.db.session import get_db
 from backend.app.schemas.submission import (
@@ -113,7 +118,8 @@ async def submit_response_sheet_endpoint(
         )
 
     paper_code = parsed.paper_code
-    resolved_session_id = payload.session_id or parsed.session_id or 1
+    raw_session_id = payload.session_id or parsed.session_id or 1
+    resolved_session_id = raw_session_id if paper_code in MULTI_SESSION_PAPERS_2026 else 1
 
     # Check active answer key for this paper; auto-sync official GATE 2026 key if missing
     active_key = (
@@ -148,33 +154,24 @@ async def submit_response_sheet_endpoint(
         .all()
     )
 
-    # If a full response sheet (>= 30 questions) is submitted while active_key is an incomplete
-    # partial/test key (< 65 items), auto-sync and use the official 65-question GATE 2026 key.
-    if len(parsed.questions) >= 30 and len(all_key_items) < 65 and active_key.key_type != "OFFICIAL_IIT":
+    session_prefix = f"{paper_code}-S{resolved_session_id}-"
+    session_scoped_items = [it for it in all_key_items if it.question_id.startswith(session_prefix)]
+
+    # If a full response sheet (>= 30 questions) is submitted while active_key is missing the
+    # 65-question official key for this session (e.g. partial faculty/test key or missing S2),
+    # ensure the official GATE 2026 key is synced and active for grading.
+    if len(parsed.questions) >= 30 and len(session_scoped_items) < 65:
         try:
-            sync_sample_paper_to_db(db, paper_code, resolved_session_id)
-            official_key = (
-                db.query(AnswerKeyModel)
-                .filter(
-                    AnswerKeyModel.paper_code == paper_code,
-                    AnswerKeyModel.key_type == "OFFICIAL_IIT",
-                    AnswerKeyModel.status == "ACTIVE",
-                )
-                .order_by(AnswerKeyModel.version.desc())
-                .first()
-            )
-            if official_key:
-                active_key = official_key
+            active_key = ensure_official_key_in_db(db, paper_code, resolved_session_id)
             all_key_items = (
                 db.query(AnswerKeyItemModel)
                 .filter(AnswerKeyItemModel.key_id == active_key.key_id)
                 .all()
             )
+            session_scoped_items = [it for it in all_key_items if it.question_id.startswith(session_prefix)]
         except ValueError:
             pass
 
-    session_prefix = f"{paper_code}-S{resolved_session_id}-"
-    session_scoped_items = [it for it in all_key_items if it.question_id.startswith(session_prefix)]
     key_items = session_scoped_items if session_scoped_items else all_key_items
 
     key_qids = {item.question_id for item in key_items}

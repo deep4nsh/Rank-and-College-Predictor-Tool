@@ -190,3 +190,26 @@ def test_full_paper_evaluation():
     assert summary.incorrect_count == 1
     assert summary.unattempted_count == 1
     assert summary.mta_count == 1
+
+
+def test_nat_disjoint_ranges():
+    rule = QuestionRule(
+        question_id="EC-S1-Q64",
+        question_number=64,
+        question_type="NAT",
+        section="CORE",
+        marks_correct=Fraction(2, 1),
+        marks_negative=Fraction(0, 1),
+        nat_min=Decimal("-36.50"),
+        nat_max=Decimal("36.50"),
+        nat_ranges=[
+            (Decimal("-36.50"), Decimal("-34.50")),
+            (Decimal("34.50"), Decimal("36.50")),
+        ],
+    )
+
+    assert grade_question(rule, StudentAnswer("EC-S1-Q64", "ATTEMPTED", nat_value="-35.5")).is_correct is True
+    assert grade_question(rule, StudentAnswer("EC-S1-Q64", "ATTEMPTED", nat_value="35.0")).is_correct is True
+    res_gap = grade_question(rule, StudentAnswer("EC-S1-Q64", "ATTEMPTED", nat_value="0.0"))
+    assert res_gap.is_correct is False
+    assert res_gap.marks_awarded == 0.0

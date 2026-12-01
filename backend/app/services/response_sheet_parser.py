@@ -76,25 +76,42 @@ OPTION_INDEX_TO_LETTER = {
 }
 
 
-def extract_paper_code_from_subject(subject: str) -> str:
+def extract_paper_code_from_subject(subject: str, roll_number: str = "") -> str:
     """
-    Extracts canonical 2-letter GATE paper code from subject description.
+    Extracts canonical 2-letter GATE paper code from subject description or roll number.
     """
-    sub_upper = (subject or "").upper()
+    sub_raw = subject or ""
+    sub_upper = sub_raw.upper()
     for key, code in SUBJECT_TO_PAPER_MAP.items():
         if key in sub_upper:
             return code
-    # Match CS, CS1, CS2, CE1, CE2, DA, ME, etc.
-    match = re.search(r"\b(CS|DA|ME|CE|EE|EC|IN|CH)[12]?\b", sub_upper)
+    # Match explicit uppercase GATE paper code tokens (CS, CS1, DA, ES, XE, PI, AE, MT, etc.)
+    match = re.search(
+        r"\b(CS|DA|ME|CE|EE|EC|IN|CH|ES|XE|PI|AE|MT|AR|BM|BT|CY|EY|GG|MA|NM|PH|ST|XH|XL|GE)[12]?\b",
+        sub_raw,
+    )
     if match:
         return match.group(1)
+    # Fallback to GATE roll number prefix (e.g., ES26S1..., AE26S2...) before defaulting to CS
+    roll_match = re.match(r"^([A-Z]{2})\d{2}S\d+", (roll_number or "").strip().upper())
+    if roll_match:
+        return roll_match.group(1)
     return "CS"
 
 
-def infer_session_id(test_time: str = "", subject_title: str = "", roll_number: str = "") -> int:
+def infer_session_id(
+    test_time: str = "",
+    subject_title: str = "",
+    roll_number: str = "",
+    paper_code: str = "CS",
+) -> int:
     """
-    Infers GATE shift/session (1 = Forenoon, 2 = Afternoon) from test time, subject, or roll number.
+    Infers GATE shift/session (1 = Forenoon, 2 = Afternoon) for multi-session papers (CS, CE).
+    Single-session papers (DA, ME, EE, EC, IN, CH) always return 1 even when held in the afternoon.
     """
+    if paper_code and paper_code.upper().strip() not in {"CS", "CE"}:
+        return 1
+
     time_u = (test_time or "").upper()
     subj_u = (subject_title or "").upper()
     roll_u = (roll_number or "").upper()
@@ -109,12 +126,12 @@ def infer_session_id(test_time: str = "", subject_title: str = "", roll_number: 
     ):
         return 2
 
-    # Check subject tags like CS2 / CE2 / S2
-    if re.search(r"\b(?:CS|CE)2\b", subj_u) or "SESSION 2" in subj_u or "SHIFT 2" in subj_u:
+    # Check subject tags like CS2 / CS 2 / CE2 / CE 2 / S2
+    if re.search(r"\b(?:CS|CE)\s*2\b", subj_u) or "SESSION 2" in subj_u or "SHIFT 2" in subj_u:
         return 2
 
     # Check explicit S2 roll number pattern
-    if re.search(r"(?:CS|CE)\d{2}S2\b", roll_u):
+    if re.search(r"(?:CS|CE)\d{2}S(?:2|4|6)\b", roll_u):
         return 2
 
     return 1
@@ -326,8 +343,8 @@ def parse_tcs_response_sheet(html_content: str) -> ParsedResponseSheet:
         if match:
             subject_title = match.group(1).split("\n")[0].strip()
 
-    paper_code = extract_paper_code_from_subject(subject_title)
-    session_id = infer_session_id(test_time, subject_title, roll_number)
+    paper_code = extract_paper_code_from_subject(subject_title, roll_number)
+    session_id = infer_session_id(test_time, subject_title, roll_number, paper_code)
 
     # 2. Extract Questions
     questions: List[ParsedQuestion] = []
@@ -497,6 +514,37 @@ def parse_tcs_response_sheet(html_content: str) -> ParsedResponseSheet:
     )
 
 
+def _deshuffle_parsed_options(pq: ParsedQuestion, canon_q: Dict[str, Any]) -> Optional[List[str]]:
+    """
+    Maps candidate's displayed option letters (A/B/C/D) back to canonical GATE option letters,
+    first via Digialm option image filenames (e.g. ga3q8b.png -> B), then via option text similarity.
+    """
+    if pq.status != "ATTEMPTED" or not pq.chosen_options:
+        return pq.chosen_options
+
+    if pq.option_canonical_map:
+        return sorted(list({pq.option_canonical_map.get(opt, opt) for opt in pq.chosen_options}))
+
+    if pq.option_texts and isinstance(canon_q.get("options"), dict) and canon_q["options"]:
+        remapped_opts = []
+        for chosen_letter in pq.chosen_options:
+            chosen_txt = _normalize_text(pq.option_texts.get(chosen_letter, ""))
+            if not chosen_txt:
+                remapped_opts.append(chosen_letter)
+                continue
+            best_opt_letter = chosen_letter
+            best_opt_ratio = 0.0
+            for c_letter, c_txt in canon_q["options"].items():
+                r = SequenceMatcher(None, chosen_txt, _normalize_text(c_txt)).ratio()
+                if r > best_opt_ratio:
+                    best_opt_ratio = r
+                    best_opt_letter = c_letter
+            remapped_opts.append(best_opt_letter if best_opt_ratio >= 0.65 else chosen_letter)
+        return sorted(list(set(remapped_opts)))
+
+    return pq.chosen_options
+
+
 def match_parsed_questions_to_canonical(
     parsed: ParsedResponseSheet,
     canonical_questions: List[Dict[str, Any]],
@@ -509,7 +557,12 @@ def match_parsed_questions_to_canonical(
     mapped: Dict[str, Dict[str, Any]] = {}
     used_canonical_qids = set()
 
-    # Precompute normalized canonical stems
+    # Precompute lookups
+    canon_by_digialm_id = {
+        str(q["digialm_question_id"]): q
+        for q in canonical_questions
+        if q.get("digialm_question_id")
+    }
     canon_norm_stems = {
         q["question_id"]: _normalize_text(q.get("question_text", ""))
         for q in canonical_questions
@@ -526,10 +579,26 @@ def match_parsed_questions_to_canonical(
     ]
     core_hints_are_section_relative = bool(core_hints) and min(core_hints) == 1 and max(core_hints) <= 55
 
+    unmatched_after_digialm_id: List[ParsedQuestion] = []
+
+    # Pass -1: Exact 10-digit Digialm Question ID match (immune to image filename typos)
+    for pq in parsed.questions:
+        cq = canon_by_digialm_id.get(str(pq.question_id))
+        if cq and cq["question_id"] not in used_canonical_qids:
+            cqid = cq["question_id"]
+            used_canonical_qids.add(cqid)
+            mapped[cqid] = {
+                "status": pq.status,
+                "marked_options": _deshuffle_parsed_options(pq, cq),
+                "nat_value": pq.given_answer,
+            }
+        else:
+            unmatched_after_digialm_id.append(pq)
+
     unmatched_after_img: List[ParsedQuestion] = []
 
-    # Pass 0: Exact image-encoded canonical question & shuffled option mapping (real GATE Digialm sheets)
-    for pq in parsed.questions:
+    # Pass 0: Exact image-encoded canonical question & shuffled option mapping
+    for pq in unmatched_after_digialm_id:
         if pq.canonical_qnum_hint is None:
             unmatched_after_img.append(pq)
             continue
@@ -549,15 +618,9 @@ def match_parsed_questions_to_canonical(
 
         cqid = cq["question_id"]
         used_canonical_qids.add(cqid)
-        marked_opts = pq.chosen_options
-        if pq.status == "ATTEMPTED" and pq.chosen_options and pq.option_canonical_map:
-            marked_opts = sorted(
-                list({pq.option_canonical_map.get(opt, opt) for opt in pq.chosen_options})
-            )
-
         mapped[cqid] = {
             "status": pq.status,
-            "marked_options": marked_opts,
+            "marked_options": _deshuffle_parsed_options(pq, cq),
             "nat_value": pq.given_answer,
         }
 
@@ -590,34 +653,9 @@ def match_parsed_questions_to_canonical(
 
         if best_qid and best_score >= 0.72 and best_canon_q is not None:
             used_canonical_qids.add(best_qid)
-            marked_opts = pq.chosen_options
-            # De-shuffle options if both parsed option texts & canonical option texts exist
-            if (
-                pq.status == "ATTEMPTED"
-                and pq.chosen_options
-                and pq.option_texts
-                and isinstance(best_canon_q.get("options"), dict)
-                and best_canon_q["options"]
-            ):
-                remapped_opts = []
-                for chosen_letter in pq.chosen_options:
-                    chosen_txt = _normalize_text(pq.option_texts.get(chosen_letter, ""))
-                    if not chosen_txt:
-                        remapped_opts.append(chosen_letter)
-                        continue
-                    best_opt_letter = chosen_letter
-                    best_opt_ratio = 0.0
-                    for c_letter, c_txt in best_canon_q["options"].items():
-                        r = SequenceMatcher(None, chosen_txt, _normalize_text(c_txt)).ratio()
-                        if r > best_opt_ratio:
-                            best_opt_ratio = r
-                            best_opt_letter = c_letter
-                    remapped_opts.append(best_opt_letter if best_opt_ratio >= 0.65 else chosen_letter)
-                marked_opts = sorted(list(set(remapped_opts)))
-
             mapped[best_qid] = {
                 "status": pq.status,
-                "marked_options": marked_opts,
+                "marked_options": _deshuffle_parsed_options(pq, best_canon_q),
                 "nat_value": pq.given_answer,
             }
         else:

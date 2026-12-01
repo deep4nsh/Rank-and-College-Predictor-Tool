@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from fractions import Fraction
 import re
-from typing import Dict, List, Optional, Set, Union
+from typing import Dict, List, Optional, Set, Tuple, Union
 
 
 NAT_REGEX = re.compile(r"^[-+]?(?:\d*\.?\d+|\d+\.?\d*)(?:[eE][-+]?\d+)?$")
@@ -27,6 +27,7 @@ class QuestionRule:
     valid_msq_sets: Optional[List[Set[str]]] = None  # e.g., [{"A", "C"}]
     nat_min: Optional[Decimal] = None
     nat_max: Optional[Decimal] = None
+    nat_ranges: Optional[List[Tuple[Decimal, Decimal]]] = None
 
 
 @dataclass
@@ -244,16 +245,24 @@ def grade_question(rule: QuestionRule, answer: Optional[StudentAnswer]) -> Quest
                 marks_lost=0.0,
             )
 
-        # Range verification: nat_min <= clean_val <= nat_max with small numerical tolerance
+        # Range verification: support single range (nat_min..nat_max) and disjoint OR ranges (nat_ranges)
         # Guards against single-boundary specifications and inverted min/max order
         tolerance = Decimal("0.00001")
         is_in_range = False
-        nat_min = rule.nat_min if rule.nat_min is not None else rule.nat_max
-        nat_max = rule.nat_max if rule.nat_max is not None else rule.nat_min
-        if nat_min is not None and nat_max is not None:
-            lower = min(nat_min, nat_max) - tolerance
-            upper = max(nat_min, nat_max) + tolerance
-            is_in_range = lower <= clean_val <= upper
+        if rule.nat_ranges:
+            for r_min, r_max in rule.nat_ranges:
+                lower = min(r_min, r_max) - tolerance
+                upper = max(r_min, r_max) + tolerance
+                if lower <= clean_val <= upper:
+                    is_in_range = True
+                    break
+        else:
+            nat_min = rule.nat_min if rule.nat_min is not None else rule.nat_max
+            nat_max = rule.nat_max if rule.nat_max is not None else rule.nat_min
+            if nat_min is not None and nat_max is not None:
+                lower = min(nat_min, nat_max) - tolerance
+                upper = max(nat_min, nat_max) + tolerance
+                is_in_range = lower <= clean_val <= upper
 
         if is_in_range:
             return QuestionGradingResult(

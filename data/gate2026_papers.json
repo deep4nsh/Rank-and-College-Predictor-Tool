@@ -27,7 +27,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848211137"
       },
       {
         "question_number": 2,
@@ -48,7 +49,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848211138"
       },
       {
         "question_number": 3,
@@ -71,7 +73,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848211139"
       },
       {
         "question_number": 4,
@@ -94,7 +97,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848211140"
       },
       {
         "question_number": 5,
@@ -117,7 +121,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848211141"
       },
       {
         "question_number": 6,
@@ -140,7 +145,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848211142"
       },
       {
         "question_number": 7,
@@ -163,7 +169,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848211143"
       },
       {
         "question_number": 8,
@@ -186,7 +193,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848211144"
       },
       {
         "question_number": 9,
@@ -209,7 +217,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848211145"
       },
       {
         "question_number": 10,
@@ -232,7 +241,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848211146"
       },
       {
         "question_number": 11,
@@ -255,7 +265,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848211147"
       },
       {
         "question_number": 12,
@@ -278,7 +289,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848211148"
       },
       {
         "question_number": 13,
@@ -301,7 +313,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848211149"
       },
       {
         "question_number": 14,
@@ -324,7 +337,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848211150"
       },
       {
         "question_number": 15,
@@ -347,7 +361,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848211151"
       },
       {
         "question_number": 16,
@@ -370,7 +385,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848211152"
       },
       {
         "question_number": 17,
@@ -393,7 +409,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848211153"
       },
       {
         "question_number": 18,
@@ -416,7 +433,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848211154"
       },
       {
         "question_number": 19,
@@ -441,7 +459,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;C;D"
+        "official_key_raw": "A;C;D",
+        "digialm_question_id": "22848211155"
       },
       {
         "question_number": 20,
@@ -465,7 +484,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B;D"
+        "official_key_raw": "B;D",
+        "digialm_question_id": "22848211156"
       },
       {
         "question_number": 21,
@@ -489,7 +509,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;C"
+        "official_key_raw": "A;C",
+        "digialm_question_id": "22848211157"
       },
       {
         "question_number": 22,
@@ -513,7 +534,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B;C"
+        "official_key_raw": "B;C",
+        "digialm_question_id": "22848211158"
       },
       {
         "question_number": 23,
@@ -537,7 +559,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B;C"
+        "official_key_raw": "B;C",
+        "digialm_question_id": "22848211159"
       },
       {
         "question_number": 24,
@@ -560,7 +583,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848211160"
       },
       {
         "question_number": 25,
@@ -585,7 +609,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B;C"
+        "official_key_raw": "A;B;C",
+        "digialm_question_id": "22848211161"
       },
       {
         "question_number": 26,
@@ -609,7 +634,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B;D"
+        "official_key_raw": "B;D",
+        "digialm_question_id": "22848211162"
       },
       {
         "question_number": 27,
@@ -632,7 +658,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848211163"
       },
       {
         "question_number": 28,
@@ -655,7 +682,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848211164"
       },
       {
         "question_number": 29,
@@ -679,7 +707,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;C"
+        "official_key_raw": "A;C",
+        "digialm_question_id": "22848211165"
       },
       {
         "question_number": 30,
@@ -703,7 +732,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C;D"
+        "official_key_raw": "C;D",
+        "digialm_question_id": "22848211166"
       },
       {
         "question_number": 31,
@@ -728,7 +758,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B;C"
+        "official_key_raw": "A;B;C",
+        "digialm_question_id": "22848211167"
       },
       {
         "question_number": 32,
@@ -749,7 +780,8 @@
             3.0
           ]
         ],
-        "official_key_raw": "3 to 3"
+        "official_key_raw": "3 to 3",
+        "digialm_question_id": "22848211168"
       },
       {
         "question_number": 33,
@@ -770,7 +802,8 @@
             11.0
           ]
         ],
-        "official_key_raw": "11 to 11"
+        "official_key_raw": "11 to 11",
+        "digialm_question_id": "22848211169"
       },
       {
         "question_number": 34,
@@ -791,7 +824,8 @@
             9.0
           ]
         ],
-        "official_key_raw": "9 to 9"
+        "official_key_raw": "9 to 9",
+        "digialm_question_id": "22848211170"
       },
       {
         "question_number": 35,
@@ -812,7 +846,8 @@
             6.0
           ]
         ],
-        "official_key_raw": "6 to 6"
+        "official_key_raw": "6 to 6",
+        "digialm_question_id": "22848211171"
       },
       {
         "question_number": 36,
@@ -835,7 +870,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848211172"
       },
       {
         "question_number": 37,
@@ -858,7 +894,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848211173"
       },
       {
         "question_number": 38,
@@ -881,7 +918,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848211174"
       },
       {
         "question_number": 39,
@@ -904,7 +942,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848211175"
       },
       {
         "question_number": 40,
@@ -927,7 +966,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848211176"
       },
       {
         "question_number": 41,
@@ -950,7 +990,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848211177"
       },
       {
         "question_number": 42,
@@ -973,7 +1014,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848211178"
       },
       {
         "question_number": 43,
@@ -996,7 +1038,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848211179"
       },
       {
         "question_number": 44,
@@ -1019,7 +1062,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848211180"
       },
       {
         "question_number": 45,
@@ -1042,7 +1086,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848211181"
       },
       {
         "question_number": 46,
@@ -1067,7 +1112,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;C;D"
+        "official_key_raw": "A;C;D",
+        "digialm_question_id": "22848211182"
       },
       {
         "question_number": 47,
@@ -1090,7 +1136,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848211183"
       },
       {
         "question_number": 48,
@@ -1114,7 +1161,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B;D"
+        "official_key_raw": "B;D",
+        "digialm_question_id": "22848211184"
       },
       {
         "question_number": 49,
@@ -1138,7 +1186,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;D"
+        "official_key_raw": "A;D",
+        "digialm_question_id": "22848211185"
       },
       {
         "question_number": 50,
@@ -1162,7 +1211,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B;D"
+        "official_key_raw": "B;D",
+        "digialm_question_id": "22848211186"
       },
       {
         "question_number": 51,
@@ -1185,7 +1235,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848211187"
       },
       {
         "question_number": 52,
@@ -1209,7 +1260,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B;D"
+        "official_key_raw": "B;D",
+        "digialm_question_id": "22848211188"
       },
       {
         "question_number": 53,
@@ -1234,7 +1286,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B;D"
+        "official_key_raw": "A;B;D",
+        "digialm_question_id": "22848211189"
       },
       {
         "question_number": 54,
@@ -1258,7 +1311,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B;C"
+        "official_key_raw": "B;C",
+        "digialm_question_id": "22848211190"
       },
       {
         "question_number": 55,
@@ -1282,7 +1336,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B;C"
+        "official_key_raw": "B;C",
+        "digialm_question_id": "22848211191"
       },
       {
         "question_number": 56,
@@ -1307,7 +1362,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B;C"
+        "official_key_raw": "A;B;C",
+        "digialm_question_id": "22848211192"
       },
       {
         "question_number": 57,
@@ -1328,7 +1384,8 @@
             34.0
           ]
         ],
-        "official_key_raw": "34 to 34"
+        "official_key_raw": "34 to 34",
+        "digialm_question_id": "22848211193"
       },
       {
         "question_number": 58,
@@ -1349,7 +1406,8 @@
             4.26
           ]
         ],
-        "official_key_raw": "4.24 to 4.26"
+        "official_key_raw": "4.24 to 4.26",
+        "digialm_question_id": "22848211194"
       },
       {
         "question_number": 59,
@@ -1370,7 +1428,8 @@
             77.3
           ]
         ],
-        "official_key_raw": "77.3 to 77.3"
+        "official_key_raw": "77.3 to 77.3",
+        "digialm_question_id": "22848211195"
       },
       {
         "question_number": 60,
@@ -1391,7 +1450,8 @@
             95.0
           ]
         ],
-        "official_key_raw": "95 to 95"
+        "official_key_raw": "95 to 95",
+        "digialm_question_id": "22848211196"
       },
       {
         "question_number": 61,
@@ -1412,7 +1472,8 @@
             65536.0
           ]
         ],
-        "official_key_raw": "65536 to 65536"
+        "official_key_raw": "65536 to 65536",
+        "digialm_question_id": "22848211197"
       },
       {
         "question_number": 62,
@@ -1433,7 +1494,8 @@
             7.0
           ]
         ],
-        "official_key_raw": "7 to 7"
+        "official_key_raw": "7 to 7",
+        "digialm_question_id": "22848211198"
       },
       {
         "question_number": 63,
@@ -1454,7 +1516,8 @@
             4.0
           ]
         ],
-        "official_key_raw": "4 to 4"
+        "official_key_raw": "4 to 4",
+        "digialm_question_id": "22848211199"
       },
       {
         "question_number": 64,
@@ -1475,7 +1538,8 @@
             9.5
           ]
         ],
-        "official_key_raw": "9.5 to 9.5"
+        "official_key_raw": "9.5 to 9.5",
+        "digialm_question_id": "22848211200"
       },
       {
         "question_number": 65,
@@ -1496,7 +1560,8 @@
             6.0
           ]
         ],
-        "official_key_raw": "6 to 6"
+        "official_key_raw": "6 to 6",
+        "digialm_question_id": "22848211201"
       }
     ]
   },
@@ -1528,7 +1593,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829150"
       },
       {
         "question_number": 2,
@@ -1551,7 +1617,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829151"
       },
       {
         "question_number": 3,
@@ -1574,7 +1641,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829152"
       },
       {
         "question_number": 4,
@@ -1597,7 +1665,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829153"
       },
       {
         "question_number": 5,
@@ -1620,7 +1689,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829154"
       },
       {
         "question_number": 6,
@@ -1643,7 +1713,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829155"
       },
       {
         "question_number": 7,
@@ -1666,7 +1737,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829156"
       },
       {
         "question_number": 8,
@@ -1689,7 +1761,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829157"
       },
       {
         "question_number": 9,
@@ -1712,7 +1785,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829158"
       },
       {
         "question_number": 10,
@@ -1735,7 +1809,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829159"
       },
       {
         "question_number": 11,
@@ -1758,7 +1833,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829160"
       },
       {
         "question_number": 12,
@@ -1781,7 +1857,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829161"
       },
       {
         "question_number": 13,
@@ -1804,7 +1881,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829162"
       },
       {
         "question_number": 14,
@@ -1827,7 +1905,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829163"
       },
       {
         "question_number": 15,
@@ -1850,7 +1929,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829164"
       },
       {
         "question_number": 16,
@@ -1873,7 +1953,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829165"
       },
       {
         "question_number": 17,
@@ -1896,7 +1977,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829166"
       },
       {
         "question_number": 18,
@@ -1919,7 +2001,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829167"
       },
       {
         "question_number": 19,
@@ -1942,7 +2025,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829168"
       },
       {
         "question_number": 20,
@@ -1965,7 +2049,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829169"
       },
       {
         "question_number": 21,
@@ -1988,7 +2073,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829170"
       },
       {
         "question_number": 22,
@@ -2011,7 +2097,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829171"
       },
       {
         "question_number": 23,
@@ -2034,7 +2121,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829172"
       },
       {
         "question_number": 24,
@@ -2057,7 +2145,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829173"
       },
       {
         "question_number": 25,
@@ -2081,7 +2170,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B"
+        "official_key_raw": "A;B",
+        "digialm_question_id": "2284829174"
       },
       {
         "question_number": 26,
@@ -2106,7 +2196,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B;C"
+        "official_key_raw": "A;B;C",
+        "digialm_question_id": "2284829175"
       },
       {
         "question_number": 27,
@@ -2130,7 +2221,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;C"
+        "official_key_raw": "A;C",
+        "digialm_question_id": "2284829176"
       },
       {
         "question_number": 28,
@@ -2154,7 +2246,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B;D"
+        "official_key_raw": "B;D",
+        "digialm_question_id": "2284829177"
       },
       {
         "question_number": 29,
@@ -2178,7 +2271,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B;C"
+        "official_key_raw": "B;C",
+        "digialm_question_id": "2284829178"
       },
       {
         "question_number": 30,
@@ -2199,7 +2293,8 @@
             3.0
           ]
         ],
-        "official_key_raw": "3 to 3"
+        "official_key_raw": "3 to 3",
+        "digialm_question_id": "2284829179"
       },
       {
         "question_number": 31,
@@ -2220,7 +2315,8 @@
             24.0
           ]
         ],
-        "official_key_raw": "24 to 24"
+        "official_key_raw": "24 to 24",
+        "digialm_question_id": "2284829180"
       },
       {
         "question_number": 32,
@@ -2241,7 +2337,8 @@
             3.0
           ]
         ],
-        "official_key_raw": "3 to 3"
+        "official_key_raw": "3 to 3",
+        "digialm_question_id": "2284829181"
       },
       {
         "question_number": 33,
@@ -2262,7 +2359,8 @@
             4094.0
           ]
         ],
-        "official_key_raw": "4094 to 4094"
+        "official_key_raw": "4094 to 4094",
+        "digialm_question_id": "2284829182"
       },
       {
         "question_number": 34,
@@ -2283,7 +2381,8 @@
             -60.25
           ]
         ],
-        "official_key_raw": "-60.25 to -60.25"
+        "official_key_raw": "-60.25 to -60.25",
+        "digialm_question_id": "2284829183"
       },
       {
         "question_number": 35,
@@ -2304,7 +2403,8 @@
             13.0
           ]
         ],
-        "official_key_raw": "13 to 13"
+        "official_key_raw": "13 to 13",
+        "digialm_question_id": "2284829184"
       },
       {
         "question_number": 36,
@@ -2327,7 +2427,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829185"
       },
       {
         "question_number": 37,
@@ -2350,7 +2451,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829186"
       },
       {
         "question_number": 38,
@@ -2373,7 +2475,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829187"
       },
       {
         "question_number": 39,
@@ -2396,7 +2499,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829188"
       },
       {
         "question_number": 40,
@@ -2419,7 +2523,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829189"
       },
       {
         "question_number": 41,
@@ -2442,7 +2547,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829190"
       },
       {
         "question_number": 42,
@@ -2465,7 +2571,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829191"
       },
       {
         "question_number": 43,
@@ -2488,7 +2595,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829192"
       },
       {
         "question_number": 44,
@@ -2511,7 +2619,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829193"
       },
       {
         "question_number": 45,
@@ -2534,7 +2643,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829194"
       },
       {
         "question_number": 46,
@@ -2557,7 +2667,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829195"
       },
       {
         "question_number": 47,
@@ -2581,7 +2692,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C;D"
+        "official_key_raw": "C;D",
+        "digialm_question_id": "2284829196"
       },
       {
         "question_number": 48,
@@ -2606,7 +2718,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;C;D"
+        "official_key_raw": "A;C;D",
+        "digialm_question_id": "2284829197"
       },
       {
         "question_number": 49,
@@ -2630,7 +2743,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;C"
+        "official_key_raw": "A;C",
+        "digialm_question_id": "2284829198"
       },
       {
         "question_number": 50,
@@ -2654,7 +2768,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B"
+        "official_key_raw": "A;B",
+        "digialm_question_id": "2284829199"
       },
       {
         "question_number": 51,
@@ -2679,7 +2794,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B;C"
+        "official_key_raw": "A;B;C",
+        "digialm_question_id": "2284829200"
       },
       {
         "question_number": 52,
@@ -2703,7 +2819,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B"
+        "official_key_raw": "A;B",
+        "digialm_question_id": "2284829201"
       },
       {
         "question_number": 53,
@@ -2724,7 +2841,8 @@
             16417.0
           ]
         ],
-        "official_key_raw": "16417 to 16417"
+        "official_key_raw": "16417 to 16417",
+        "digialm_question_id": "2284829202"
       },
       {
         "question_number": 54,
@@ -2745,7 +2863,8 @@
             1536.0
           ]
         ],
-        "official_key_raw": "1536 to 1536"
+        "official_key_raw": "1536 to 1536",
+        "digialm_question_id": "2284829203"
       },
       {
         "question_number": 55,
@@ -2766,7 +2885,8 @@
             3.0
           ]
         ],
-        "official_key_raw": "3 to 3"
+        "official_key_raw": "3 to 3",
+        "digialm_question_id": "2284829204"
       },
       {
         "question_number": 56,
@@ -2787,7 +2907,8 @@
             128.0
           ]
         ],
-        "official_key_raw": "128 to 128"
+        "official_key_raw": "128 to 128",
+        "digialm_question_id": "2284829205"
       },
       {
         "question_number": 57,
@@ -2808,7 +2929,8 @@
             2.4
           ]
         ],
-        "official_key_raw": "2.30 to 2.40"
+        "official_key_raw": "2.30 to 2.40",
+        "digialm_question_id": "2284829206"
       },
       {
         "question_number": 58,
@@ -2829,7 +2951,8 @@
             4.0
           ]
         ],
-        "official_key_raw": "4 to 4"
+        "official_key_raw": "4 to 4",
+        "digialm_question_id": "2284829207"
       },
       {
         "question_number": 59,
@@ -2850,7 +2973,8 @@
             6.0
           ]
         ],
-        "official_key_raw": "6 to 6"
+        "official_key_raw": "6 to 6",
+        "digialm_question_id": "2284829208"
       },
       {
         "question_number": 60,
@@ -2871,7 +2995,8 @@
             9.0
           ]
         ],
-        "official_key_raw": "9 to 9"
+        "official_key_raw": "9 to 9",
+        "digialm_question_id": "2284829209"
       },
       {
         "question_number": 61,
@@ -2892,7 +3017,8 @@
             1.0
           ]
         ],
-        "official_key_raw": "1 to 1"
+        "official_key_raw": "1 to 1",
+        "digialm_question_id": "2284829210"
       },
       {
         "question_number": 62,
@@ -2913,7 +3039,8 @@
             48.0
           ]
         ],
-        "official_key_raw": "48 to 48"
+        "official_key_raw": "48 to 48",
+        "digialm_question_id": "2284829211"
       },
       {
         "question_number": 63,
@@ -2934,7 +3061,8 @@
             0.5
           ]
         ],
-        "official_key_raw": "0.5 to 0.5"
+        "official_key_raw": "0.5 to 0.5",
+        "digialm_question_id": "2284829212"
       },
       {
         "question_number": 64,
@@ -2955,7 +3083,8 @@
             40.0
           ]
         ],
-        "official_key_raw": "40 to 40"
+        "official_key_raw": "40 to 40",
+        "digialm_question_id": "2284829213"
       },
       {
         "question_number": 65,
@@ -2976,7 +3105,8 @@
             30.0
           ]
         ],
-        "official_key_raw": "30 to 30"
+        "official_key_raw": "30 to 30",
+        "digialm_question_id": "2284829214"
       }
     ]
   },
@@ -3008,7 +3138,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848210011"
       },
       {
         "question_number": 2,
@@ -3031,7 +3162,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848210012"
       },
       {
         "question_number": 3,
@@ -3054,7 +3186,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848210013"
       },
       {
         "question_number": 4,
@@ -3077,7 +3210,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848210014"
       },
       {
         "question_number": 5,
@@ -3100,7 +3234,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848210015"
       },
       {
         "question_number": 6,
@@ -3123,7 +3258,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848210016"
       },
       {
         "question_number": 7,
@@ -3146,7 +3282,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848210017"
       },
       {
         "question_number": 8,
@@ -3169,7 +3306,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848210018"
       },
       {
         "question_number": 9,
@@ -3192,7 +3330,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848210019"
       },
       {
         "question_number": 10,
@@ -3215,7 +3354,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848210020"
       },
       {
         "question_number": 11,
@@ -3238,7 +3378,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848210021"
       },
       {
         "question_number": 12,
@@ -3261,7 +3402,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848210022"
       },
       {
         "question_number": 13,
@@ -3284,7 +3426,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848210023"
       },
       {
         "question_number": 14,
@@ -3307,7 +3450,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848210024"
       },
       {
         "question_number": 15,
@@ -3330,7 +3474,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848210025"
       },
       {
         "question_number": 16,
@@ -3353,7 +3498,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848210026"
       },
       {
         "question_number": 17,
@@ -3376,7 +3522,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848210027"
       },
       {
         "question_number": 18,
@@ -3399,7 +3546,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848210028"
       },
       {
         "question_number": 19,
@@ -3422,7 +3570,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848210029"
       },
       {
         "question_number": 20,
@@ -3445,7 +3594,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848210030"
       },
       {
         "question_number": 21,
@@ -3468,7 +3618,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848210031"
       },
       {
         "question_number": 22,
@@ -3491,7 +3642,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848210032"
       },
       {
         "question_number": 23,
@@ -3514,7 +3666,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848210033"
       },
       {
         "question_number": 24,
@@ -3539,7 +3692,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B;C"
+        "official_key_raw": "A;B;C",
+        "digialm_question_id": "22848210034"
       },
       {
         "question_number": 25,
@@ -3563,7 +3717,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B"
+        "official_key_raw": "A;B",
+        "digialm_question_id": "22848210035"
       },
       {
         "question_number": 26,
@@ -3587,7 +3742,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B"
+        "official_key_raw": "A;B",
+        "digialm_question_id": "22848210036"
       },
       {
         "question_number": 27,
@@ -3611,7 +3767,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B;D"
+        "official_key_raw": "B;D",
+        "digialm_question_id": "22848210037"
       },
       {
         "question_number": 28,
@@ -3635,7 +3792,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;C"
+        "official_key_raw": "A;C",
+        "digialm_question_id": "22848210038"
       },
       {
         "question_number": 29,
@@ -3656,7 +3814,8 @@
             9.1
           ]
         ],
-        "official_key_raw": "8.90 to 9.10"
+        "official_key_raw": "8.90 to 9.10",
+        "digialm_question_id": "22848210039"
       },
       {
         "question_number": 30,
@@ -3677,7 +3836,8 @@
             2.0
           ]
         ],
-        "official_key_raw": "2 to 2"
+        "official_key_raw": "2 to 2",
+        "digialm_question_id": "22848210040"
       },
       {
         "question_number": 31,
@@ -3698,7 +3858,8 @@
             10.0
           ]
         ],
-        "official_key_raw": "10 to 10"
+        "official_key_raw": "10 to 10",
+        "digialm_question_id": "22848210041"
       },
       {
         "question_number": 32,
@@ -3719,7 +3880,8 @@
             195.0
           ]
         ],
-        "official_key_raw": "195 to 195"
+        "official_key_raw": "195 to 195",
+        "digialm_question_id": "22848210042"
       },
       {
         "question_number": 33,
@@ -3740,7 +3902,8 @@
             10.0
           ]
         ],
-        "official_key_raw": "10 to 10"
+        "official_key_raw": "10 to 10",
+        "digialm_question_id": "22848210043"
       },
       {
         "question_number": 34,
@@ -3761,7 +3924,8 @@
             0.36
           ]
         ],
-        "official_key_raw": "0.34 to 0.36"
+        "official_key_raw": "0.34 to 0.36",
+        "digialm_question_id": "22848210044"
       },
       {
         "question_number": 35,
@@ -3782,7 +3946,8 @@
             1.0
           ]
         ],
-        "official_key_raw": "1 to 1"
+        "official_key_raw": "1 to 1",
+        "digialm_question_id": "22848210045"
       },
       {
         "question_number": 36,
@@ -3805,7 +3970,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848210046"
       },
       {
         "question_number": 37,
@@ -3828,7 +3994,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848210047"
       },
       {
         "question_number": 38,
@@ -3851,7 +4018,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848210048"
       },
       {
         "question_number": 39,
@@ -3874,7 +4042,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848210049"
       },
       {
         "question_number": 40,
@@ -3897,7 +4066,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848210050"
       },
       {
         "question_number": 41,
@@ -3920,7 +4090,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848210051"
       },
       {
         "question_number": 42,
@@ -3943,7 +4114,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848210052"
       },
       {
         "question_number": 43,
@@ -3966,7 +4138,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848210053"
       },
       {
         "question_number": 44,
@@ -3989,7 +4162,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848210054"
       },
       {
         "question_number": 45,
@@ -4012,7 +4186,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848210055"
       },
       {
         "question_number": 46,
@@ -4035,7 +4210,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848210056"
       },
       {
         "question_number": 47,
@@ -4059,7 +4235,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B"
+        "official_key_raw": "A;B",
+        "digialm_question_id": "22848210057"
       },
       {
         "question_number": 48,
@@ -4084,7 +4261,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B;C;D"
+        "official_key_raw": "B;C;D",
+        "digialm_question_id": "22848210058"
       },
       {
         "question_number": 49,
@@ -4109,7 +4287,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B;C;D"
+        "official_key_raw": "B;C;D",
+        "digialm_question_id": "22848210059"
       },
       {
         "question_number": 50,
@@ -4133,7 +4312,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B;D"
+        "official_key_raw": "B;D",
+        "digialm_question_id": "22848210060"
       },
       {
         "question_number": 51,
@@ -4156,7 +4336,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848210061"
       },
       {
         "question_number": 52,
@@ -4180,7 +4361,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;D"
+        "official_key_raw": "A;D",
+        "digialm_question_id": "22848210062"
       },
       {
         "question_number": 53,
@@ -4205,7 +4387,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B;C"
+        "official_key_raw": "A;B;C",
+        "digialm_question_id": "22848210063"
       },
       {
         "question_number": 54,
@@ -4229,7 +4412,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B;C"
+        "official_key_raw": "B;C",
+        "digialm_question_id": "22848210064"
       },
       {
         "question_number": 55,
@@ -4250,7 +4434,8 @@
             7.1
           ]
         ],
-        "official_key_raw": "6.90 to 7.10"
+        "official_key_raw": "6.90 to 7.10",
+        "digialm_question_id": "22848210065"
       },
       {
         "question_number": 56,
@@ -4271,7 +4456,8 @@
             135.0
           ]
         ],
-        "official_key_raw": "135 to 135"
+        "official_key_raw": "135 to 135",
+        "digialm_question_id": "22848210066"
       },
       {
         "question_number": 57,
@@ -4292,7 +4478,8 @@
             0.78
           ]
         ],
-        "official_key_raw": "0.76 to 0.78"
+        "official_key_raw": "0.76 to 0.78",
+        "digialm_question_id": "22848210067"
       },
       {
         "question_number": 58,
@@ -4313,7 +4500,8 @@
             8.0
           ]
         ],
-        "official_key_raw": "8 to 8"
+        "official_key_raw": "8 to 8",
+        "digialm_question_id": "22848210068"
       },
       {
         "question_number": 59,
@@ -4334,7 +4522,8 @@
             3.0
           ]
         ],
-        "official_key_raw": "2 to 3"
+        "official_key_raw": "2 to 3",
+        "digialm_question_id": "22848210069"
       },
       {
         "question_number": 60,
@@ -4355,7 +4544,8 @@
             3.0
           ]
         ],
-        "official_key_raw": "3 to 3"
+        "official_key_raw": "3 to 3",
+        "digialm_question_id": "22848210070"
       },
       {
         "question_number": 61,
@@ -4376,7 +4566,8 @@
             4.0
           ]
         ],
-        "official_key_raw": "4 to 4"
+        "official_key_raw": "4 to 4",
+        "digialm_question_id": "22848210071"
       },
       {
         "question_number": 62,
@@ -4397,7 +4588,8 @@
             10.0
           ]
         ],
-        "official_key_raw": "10 to 10"
+        "official_key_raw": "10 to 10",
+        "digialm_question_id": "22848210072"
       },
       {
         "question_number": 63,
@@ -4418,7 +4610,8 @@
             0.0
           ]
         ],
-        "official_key_raw": "0 to 0"
+        "official_key_raw": "0 to 0",
+        "digialm_question_id": "22848210073"
       },
       {
         "question_number": 64,
@@ -4439,7 +4632,8 @@
             0.12
           ]
         ],
-        "official_key_raw": "0.08 to 0.12"
+        "official_key_raw": "0.08 to 0.12",
+        "digialm_question_id": "22848210074"
       },
       {
         "question_number": 65,
@@ -4460,7 +4654,8 @@
             1.0
           ]
         ],
-        "official_key_raw": "1 to 1"
+        "official_key_raw": "1 to 1",
+        "digialm_question_id": "22848210075"
       }
     ]
   },
@@ -4492,7 +4687,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829735"
       },
       {
         "question_number": 2,
@@ -4515,7 +4711,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829736"
       },
       {
         "question_number": 3,
@@ -4536,7 +4733,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829737"
       },
       {
         "question_number": 4,
@@ -4559,7 +4757,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829738"
       },
       {
         "question_number": 5,
@@ -4582,7 +4781,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829739"
       },
       {
         "question_number": 6,
@@ -4605,7 +4805,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829740"
       },
       {
         "question_number": 7,
@@ -4628,7 +4829,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829741"
       },
       {
         "question_number": 8,
@@ -4651,7 +4853,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829742"
       },
       {
         "question_number": 9,
@@ -4674,7 +4877,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829743"
       },
       {
         "question_number": 10,
@@ -4697,7 +4901,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829744"
       },
       {
         "question_number": 11,
@@ -4720,7 +4925,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829745"
       },
       {
         "question_number": 12,
@@ -4743,7 +4949,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829746"
       },
       {
         "question_number": 13,
@@ -4766,7 +4973,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829747"
       },
       {
         "question_number": 14,
@@ -4789,7 +4997,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829748"
       },
       {
         "question_number": 15,
@@ -4812,7 +5021,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829749"
       },
       {
         "question_number": 16,
@@ -4835,7 +5045,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829750"
       },
       {
         "question_number": 17,
@@ -4858,7 +5069,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829751"
       },
       {
         "question_number": 18,
@@ -4881,7 +5093,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829752"
       },
       {
         "question_number": 19,
@@ -4904,7 +5117,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829753"
       },
       {
         "question_number": 20,
@@ -4927,7 +5141,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829754"
       },
       {
         "question_number": 21,
@@ -4950,7 +5165,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829755"
       },
       {
         "question_number": 22,
@@ -4973,7 +5189,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829756"
       },
       {
         "question_number": 23,
@@ -4996,7 +5213,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829757"
       },
       {
         "question_number": 24,
@@ -5019,7 +5237,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829758"
       },
       {
         "question_number": 25,
@@ -5042,7 +5261,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829759"
       },
       {
         "question_number": 26,
@@ -5065,7 +5285,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829760"
       },
       {
         "question_number": 27,
@@ -5088,7 +5309,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829761"
       },
       {
         "question_number": 28,
@@ -5111,7 +5333,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829762"
       },
       {
         "question_number": 29,
@@ -5134,7 +5357,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829763"
       },
       {
         "question_number": 30,
@@ -5157,7 +5381,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829764"
       },
       {
         "question_number": 31,
@@ -5180,7 +5405,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829765"
       },
       {
         "question_number": 32,
@@ -5203,7 +5429,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829766"
       },
       {
         "question_number": 33,
@@ -5226,7 +5453,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829767"
       },
       {
         "question_number": 34,
@@ -5247,7 +5475,8 @@
             105.0
           ]
         ],
-        "official_key_raw": "102.0 to 105.0"
+        "official_key_raw": "102.0 to 105.0",
+        "digialm_question_id": "2284829768"
       },
       {
         "question_number": 35,
@@ -5268,7 +5497,8 @@
             26.0
           ]
         ],
-        "official_key_raw": "24.50 to 26.00"
+        "official_key_raw": "24.50 to 26.00",
+        "digialm_question_id": "2284829769"
       },
       {
         "question_number": 36,
@@ -5291,7 +5521,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829770"
       },
       {
         "question_number": 37,
@@ -5314,7 +5545,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829771"
       },
       {
         "question_number": 38,
@@ -5337,7 +5569,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829772"
       },
       {
         "question_number": 39,
@@ -5360,7 +5593,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829773"
       },
       {
         "question_number": 40,
@@ -5381,7 +5615,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829774"
       },
       {
         "question_number": 41,
@@ -5404,7 +5639,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829775"
       },
       {
         "question_number": 42,
@@ -5427,7 +5663,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829776"
       },
       {
         "question_number": 43,
@@ -5450,7 +5687,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829777"
       },
       {
         "question_number": 44,
@@ -5471,7 +5709,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829778"
       },
       {
         "question_number": 45,
@@ -5494,7 +5733,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829779"
       },
       {
         "question_number": 46,
@@ -5517,7 +5757,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829780"
       },
       {
         "question_number": 47,
@@ -5540,7 +5781,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829781"
       },
       {
         "question_number": 48,
@@ -5561,7 +5803,8 @@
             19.5
           ]
         ],
-        "official_key_raw": "18.5 to 19.5"
+        "official_key_raw": "18.5 to 19.5",
+        "digialm_question_id": "2284829782"
       },
       {
         "question_number": 49,
@@ -5582,7 +5825,8 @@
             3.1
           ]
         ],
-        "official_key_raw": "2.9 to 3.1"
+        "official_key_raw": "2.9 to 3.1",
+        "digialm_question_id": "2284829783"
       },
       {
         "question_number": 50,
@@ -5603,7 +5847,8 @@
             4.29
           ]
         ],
-        "official_key_raw": "4.20 to 4.29"
+        "official_key_raw": "4.20 to 4.29",
+        "digialm_question_id": "2284829784"
       },
       {
         "question_number": 51,
@@ -5624,7 +5869,8 @@
             842.0
           ]
         ],
-        "official_key_raw": "838.0 to 842.0"
+        "official_key_raw": "838.0 to 842.0",
+        "digialm_question_id": "2284829785"
       },
       {
         "question_number": 52,
@@ -5649,7 +5895,8 @@
             0.61
           ]
         ],
-        "official_key_raw": "-0.61 to -0.57 OR 0.57 to 0.61"
+        "official_key_raw": "-0.61 to -0.57 OR 0.57 to 0.61",
+        "digialm_question_id": "2284829786"
       },
       {
         "question_number": 53,
@@ -5670,7 +5917,8 @@
             17.1
           ]
         ],
-        "official_key_raw": "15.50 to 17.10"
+        "official_key_raw": "15.50 to 17.10",
+        "digialm_question_id": "2284829787"
       },
       {
         "question_number": 54,
@@ -5691,7 +5939,8 @@
             2.6
           ]
         ],
-        "official_key_raw": "2.50 to 2.60"
+        "official_key_raw": "2.50 to 2.60",
+        "digialm_question_id": "2284829788"
       },
       {
         "question_number": 55,
@@ -5712,7 +5961,8 @@
             51.5
           ]
         ],
-        "official_key_raw": "49.5 to 51.5"
+        "official_key_raw": "49.5 to 51.5",
+        "digialm_question_id": "2284829789"
       },
       {
         "question_number": 56,
@@ -5733,7 +5983,8 @@
             406.0
           ]
         ],
-        "official_key_raw": "396.00 to 406.00"
+        "official_key_raw": "396.00 to 406.00",
+        "digialm_question_id": "2284829790"
       },
       {
         "question_number": 57,
@@ -5754,7 +6005,8 @@
             11.9
           ]
         ],
-        "official_key_raw": "11.00 to 11.90"
+        "official_key_raw": "11.00 to 11.90",
+        "digialm_question_id": "2284829791"
       },
       {
         "question_number": 58,
@@ -5775,7 +6027,8 @@
             61.5
           ]
         ],
-        "official_key_raw": "57.5 to 61.5"
+        "official_key_raw": "57.5 to 61.5",
+        "digialm_question_id": "2284829792"
       },
       {
         "question_number": 59,
@@ -5796,7 +6049,8 @@
             0.63
           ]
         ],
-        "official_key_raw": "0.59 to 0.63"
+        "official_key_raw": "0.59 to 0.63",
+        "digialm_question_id": "2284829793"
       },
       {
         "question_number": 60,
@@ -5817,7 +6071,8 @@
             572.0
           ]
         ],
-        "official_key_raw": "572 to 572"
+        "official_key_raw": "572 to 572",
+        "digialm_question_id": "2284829794"
       },
       {
         "question_number": 61,
@@ -5838,7 +6093,8 @@
             1355.0
           ]
         ],
-        "official_key_raw": "1353 to 1355"
+        "official_key_raw": "1353 to 1355",
+        "digialm_question_id": "2284829795"
       },
       {
         "question_number": 62,
@@ -5859,7 +6115,8 @@
             0.16
           ]
         ],
-        "official_key_raw": "0.12 to 0.16"
+        "official_key_raw": "0.12 to 0.16",
+        "digialm_question_id": "2284829796"
       },
       {
         "question_number": 63,
@@ -5880,7 +6137,8 @@
             574.0
           ]
         ],
-        "official_key_raw": "571.00 to 574.00"
+        "official_key_raw": "571.00 to 574.00",
+        "digialm_question_id": "2284829797"
       },
       {
         "question_number": 64,
@@ -5901,7 +6159,8 @@
             0.33
           ]
         ],
-        "official_key_raw": "0.29 to 0.33"
+        "official_key_raw": "0.29 to 0.33",
+        "digialm_question_id": "2284829798"
       },
       {
         "question_number": 65,
@@ -5922,7 +6181,8 @@
             22.0
           ]
         ],
-        "official_key_raw": "22 to 22"
+        "official_key_raw": "22 to 22",
+        "digialm_question_id": "2284829799"
       }
     ]
   },
@@ -5954,7 +6214,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829410"
       },
       {
         "question_number": 2,
@@ -5977,7 +6238,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829411"
       },
       {
         "question_number": 3,
@@ -6000,7 +6262,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829412"
       },
       {
         "question_number": 4,
@@ -6023,7 +6286,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829413"
       },
       {
         "question_number": 5,
@@ -6046,7 +6310,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829414"
       },
       {
         "question_number": 6,
@@ -6069,7 +6334,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829415"
       },
       {
         "question_number": 7,
@@ -6092,7 +6358,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829416"
       },
       {
         "question_number": 8,
@@ -6115,7 +6382,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829417"
       },
       {
         "question_number": 9,
@@ -6138,7 +6406,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829418"
       },
       {
         "question_number": 10,
@@ -6161,7 +6430,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829419"
       },
       {
         "question_number": 11,
@@ -6184,7 +6454,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829420"
       },
       {
         "question_number": 12,
@@ -6207,7 +6478,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829421"
       },
       {
         "question_number": 13,
@@ -6230,7 +6502,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829422"
       },
       {
         "question_number": 14,
@@ -6251,7 +6524,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829423"
       },
       {
         "question_number": 15,
@@ -6274,7 +6548,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829424"
       },
       {
         "question_number": 16,
@@ -6297,7 +6572,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829425"
       },
       {
         "question_number": 17,
@@ -6320,7 +6596,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829426"
       },
       {
         "question_number": 18,
@@ -6343,7 +6620,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829427"
       },
       {
         "question_number": 19,
@@ -6364,7 +6642,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "MTA*"
+        "official_key_raw": "MTA*",
+        "digialm_question_id": "2284829428"
       },
       {
         "question_number": 20,
@@ -6387,7 +6666,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829429"
       },
       {
         "question_number": 21,
@@ -6410,7 +6690,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829430"
       },
       {
         "question_number": 22,
@@ -6433,7 +6714,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829431"
       },
       {
         "question_number": 23,
@@ -6458,7 +6740,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B;C;D"
+        "official_key_raw": "B;C;D",
+        "digialm_question_id": "2284829432"
       },
       {
         "question_number": 24,
@@ -6482,7 +6765,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B"
+        "official_key_raw": "A;B",
+        "digialm_question_id": "2284829433"
       },
       {
         "question_number": 25,
@@ -6507,7 +6791,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;C;D"
+        "official_key_raw": "A;C;D",
+        "digialm_question_id": "2284829434"
       },
       {
         "question_number": 26,
@@ -6528,7 +6813,8 @@
             0.66
           ]
         ],
-        "official_key_raw": "0.50 to 0.66"
+        "official_key_raw": "0.50 to 0.66",
+        "digialm_question_id": "2284829435"
       },
       {
         "question_number": 27,
@@ -6549,7 +6835,8 @@
             5.0
           ]
         ],
-        "official_key_raw": "5 to 5"
+        "official_key_raw": "5 to 5",
+        "digialm_question_id": "2284829436"
       },
       {
         "question_number": 28,
@@ -6570,7 +6857,8 @@
             91.0
           ]
         ],
-        "official_key_raw": "91 to 91"
+        "official_key_raw": "91 to 91",
+        "digialm_question_id": "2284829437"
       },
       {
         "question_number": 29,
@@ -6591,7 +6879,8 @@
             218.0
           ]
         ],
-        "official_key_raw": "214 to 218"
+        "official_key_raw": "214 to 218",
+        "digialm_question_id": "2284829438"
       },
       {
         "question_number": 30,
@@ -6612,7 +6901,8 @@
             130.0
           ]
         ],
-        "official_key_raw": "120 to 130"
+        "official_key_raw": "120 to 130",
+        "digialm_question_id": "2284829439"
       },
       {
         "question_number": 31,
@@ -6633,7 +6923,8 @@
             0.32
           ]
         ],
-        "official_key_raw": "0.28 to 0.32"
+        "official_key_raw": "0.28 to 0.32",
+        "digialm_question_id": "2284829440"
       },
       {
         "question_number": 32,
@@ -6654,7 +6945,8 @@
             48.6
           ]
         ],
-        "official_key_raw": "48.2 to 48.6"
+        "official_key_raw": "48.2 to 48.6",
+        "digialm_question_id": "2284829441"
       },
       {
         "question_number": 33,
@@ -6675,7 +6967,8 @@
             21.9
           ]
         ],
-        "official_key_raw": "20.00 to 21.90"
+        "official_key_raw": "20.00 to 21.90",
+        "digialm_question_id": "2284829442"
       },
       {
         "question_number": 34,
@@ -6696,7 +6989,8 @@
             22.0
           ]
         ],
-        "official_key_raw": "22 to 22"
+        "official_key_raw": "22 to 22",
+        "digialm_question_id": "2284829443"
       },
       {
         "question_number": 35,
@@ -6717,7 +7011,8 @@
             98.5
           ]
         ],
-        "official_key_raw": "98.500 to 98.500"
+        "official_key_raw": "98.500 to 98.500",
+        "digialm_question_id": "2284829444"
       },
       {
         "question_number": 36,
@@ -6740,7 +7035,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829445"
       },
       {
         "question_number": 37,
@@ -6763,7 +7059,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829446"
       },
       {
         "question_number": 38,
@@ -6786,7 +7083,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829447"
       },
       {
         "question_number": 39,
@@ -6809,7 +7107,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829448"
       },
       {
         "question_number": 40,
@@ -6832,7 +7131,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829449"
       },
       {
         "question_number": 41,
@@ -6855,7 +7155,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829450"
       },
       {
         "question_number": 42,
@@ -6878,7 +7179,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829451"
       },
       {
         "question_number": 43,
@@ -6901,7 +7203,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829452"
       },
       {
         "question_number": 44,
@@ -6924,7 +7227,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829453"
       },
       {
         "question_number": 45,
@@ -6948,7 +7252,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B"
+        "official_key_raw": "A;B",
+        "digialm_question_id": "2284829454"
       },
       {
         "question_number": 46,
@@ -6972,7 +7277,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B;D"
+        "official_key_raw": "B;D",
+        "digialm_question_id": "2284829455"
       },
       {
         "question_number": 47,
@@ -6995,7 +7301,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829456"
       },
       {
         "question_number": 48,
@@ -7016,7 +7323,8 @@
             0.58
           ]
         ],
-        "official_key_raw": "0.55 to 0.58"
+        "official_key_raw": "0.55 to 0.58",
+        "digialm_question_id": "2284829457"
       },
       {
         "question_number": 49,
@@ -7037,7 +7345,8 @@
             2.0
           ]
         ],
-        "official_key_raw": "2 to 2"
+        "official_key_raw": "2 to 2",
+        "digialm_question_id": "2284829458"
       },
       {
         "question_number": 50,
@@ -7058,7 +7367,8 @@
             0.44
           ]
         ],
-        "official_key_raw": "0.39 to 0.44"
+        "official_key_raw": "0.39 to 0.44",
+        "digialm_question_id": "2284829459"
       },
       {
         "question_number": 51,
@@ -7079,7 +7389,8 @@
             7.4
           ]
         ],
-        "official_key_raw": "7.0 to 7.4"
+        "official_key_raw": "7.0 to 7.4",
+        "digialm_question_id": "2284829460"
       },
       {
         "question_number": 52,
@@ -7100,7 +7411,8 @@
             12.0
           ]
         ],
-        "official_key_raw": "12 to 12"
+        "official_key_raw": "12 to 12",
+        "digialm_question_id": "2284829461"
       },
       {
         "question_number": 53,
@@ -7121,7 +7433,8 @@
             40.0
           ]
         ],
-        "official_key_raw": "35.0 to 40.0"
+        "official_key_raw": "35.0 to 40.0",
+        "digialm_question_id": "2284829462"
       },
       {
         "question_number": 54,
@@ -7142,7 +7455,8 @@
             1000.0
           ]
         ],
-        "official_key_raw": "1000 to 1000"
+        "official_key_raw": "1000 to 1000",
+        "digialm_question_id": "2284829463"
       },
       {
         "question_number": 55,
@@ -7163,7 +7477,8 @@
             0.41
           ]
         ],
-        "official_key_raw": "0.38 to 0.41"
+        "official_key_raw": "0.38 to 0.41",
+        "digialm_question_id": "2284829464"
       },
       {
         "question_number": 56,
@@ -7184,7 +7499,8 @@
             6.8
           ]
         ],
-        "official_key_raw": "6.40 to 6.80"
+        "official_key_raw": "6.40 to 6.80",
+        "digialm_question_id": "2284829465"
       },
       {
         "question_number": 57,
@@ -7205,7 +7521,8 @@
             2.65
           ]
         ],
-        "official_key_raw": "2.50 to 2.65"
+        "official_key_raw": "2.50 to 2.65",
+        "digialm_question_id": "2284829466"
       },
       {
         "question_number": 58,
@@ -7226,7 +7543,8 @@
             3.6
           ]
         ],
-        "official_key_raw": "3.2 to 3.6"
+        "official_key_raw": "3.2 to 3.6",
+        "digialm_question_id": "2284829467"
       },
       {
         "question_number": 59,
@@ -7247,7 +7565,8 @@
             0.0
           ]
         ],
-        "official_key_raw": "0.00 to 0.00"
+        "official_key_raw": "0.00 to 0.00",
+        "digialm_question_id": "2284829468"
       },
       {
         "question_number": 60,
@@ -7268,7 +7587,8 @@
             2200.0
           ]
         ],
-        "official_key_raw": "2200 to 2200"
+        "official_key_raw": "2200 to 2200",
+        "digialm_question_id": "2284829469"
       },
       {
         "question_number": 61,
@@ -7289,7 +7609,8 @@
             52.0
           ]
         ],
-        "official_key_raw": "48 to 52"
+        "official_key_raw": "48 to 52",
+        "digialm_question_id": "2284829470"
       },
       {
         "question_number": 62,
@@ -7314,7 +7635,8 @@
             5.0
           ]
         ],
-        "official_key_raw": "-5 to -5 OR 5 to 5"
+        "official_key_raw": "-5 to -5 OR 5 to 5",
+        "digialm_question_id": "2284829471"
       },
       {
         "question_number": 63,
@@ -7335,7 +7657,8 @@
             250.0
           ]
         ],
-        "official_key_raw": "230 to 250"
+        "official_key_raw": "230 to 250",
+        "digialm_question_id": "2284829472"
       },
       {
         "question_number": 64,
@@ -7356,7 +7679,8 @@
             300.0
           ]
         ],
-        "official_key_raw": "300 to 300"
+        "official_key_raw": "300 to 300",
+        "digialm_question_id": "2284829473"
       },
       {
         "question_number": 65,
@@ -7377,7 +7701,8 @@
             12.0
           ]
         ],
-        "official_key_raw": "11.00 to 12.00"
+        "official_key_raw": "11.00 to 12.00",
+        "digialm_question_id": "2284829474"
       }
     ]
   },
@@ -7409,7 +7734,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829670"
       },
       {
         "question_number": 2,
@@ -7432,7 +7758,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829671"
       },
       {
         "question_number": 3,
@@ -7453,7 +7780,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829672"
       },
       {
         "question_number": 4,
@@ -7476,7 +7804,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829673"
       },
       {
         "question_number": 5,
@@ -7499,7 +7828,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829674"
       },
       {
         "question_number": 6,
@@ -7522,7 +7852,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829675"
       },
       {
         "question_number": 7,
@@ -7545,7 +7876,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829676"
       },
       {
         "question_number": 8,
@@ -7568,7 +7900,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829677"
       },
       {
         "question_number": 9,
@@ -7591,7 +7924,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829678"
       },
       {
         "question_number": 10,
@@ -7614,7 +7948,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829679"
       },
       {
         "question_number": 11,
@@ -7637,7 +7972,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829680"
       },
       {
         "question_number": 12,
@@ -7660,7 +7996,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829681"
       },
       {
         "question_number": 13,
@@ -7683,7 +8020,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829682"
       },
       {
         "question_number": 14,
@@ -7706,7 +8044,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829683"
       },
       {
         "question_number": 15,
@@ -7729,7 +8068,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829684"
       },
       {
         "question_number": 16,
@@ -7752,7 +8092,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829685"
       },
       {
         "question_number": 17,
@@ -7773,7 +8114,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829686"
       },
       {
         "question_number": 18,
@@ -7796,7 +8138,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829687"
       },
       {
         "question_number": 19,
@@ -7819,7 +8162,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829688"
       },
       {
         "question_number": 20,
@@ -7842,7 +8186,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829689"
       },
       {
         "question_number": 21,
@@ -7865,7 +8210,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829690"
       },
       {
         "question_number": 22,
@@ -7888,7 +8234,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829691"
       },
       {
         "question_number": 23,
@@ -7911,7 +8258,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829692"
       },
       {
         "question_number": 24,
@@ -7934,7 +8282,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829693"
       },
       {
         "question_number": 25,
@@ -7957,7 +8306,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829694"
       },
       {
         "question_number": 26,
@@ -7980,7 +8330,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829695"
       },
       {
         "question_number": 27,
@@ -8003,7 +8354,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829696"
       },
       {
         "question_number": 28,
@@ -8026,7 +8378,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829697"
       },
       {
         "question_number": 29,
@@ -8049,7 +8402,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829698"
       },
       {
         "question_number": 30,
@@ -8073,7 +8427,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;C"
+        "official_key_raw": "A;C",
+        "digialm_question_id": "2284829699"
       },
       {
         "question_number": 31,
@@ -8094,7 +8449,8 @@
             91.0
           ]
         ],
-        "official_key_raw": "89.00 to 91.00"
+        "official_key_raw": "89.00 to 91.00",
+        "digialm_question_id": "2284829700"
       },
       {
         "question_number": 32,
@@ -8115,7 +8471,8 @@
             55.0
           ]
         ],
-        "official_key_raw": "45.00 to 55.00"
+        "official_key_raw": "45.00 to 55.00",
+        "digialm_question_id": "2284829701"
       },
       {
         "question_number": 33,
@@ -8136,7 +8493,8 @@
             1.15
           ]
         ],
-        "official_key_raw": "1.00 to 1.15"
+        "official_key_raw": "1.00 to 1.15",
+        "digialm_question_id": "2284829702"
       },
       {
         "question_number": 34,
@@ -8157,7 +8515,8 @@
             540.0
           ]
         ],
-        "official_key_raw": "540 to 540"
+        "official_key_raw": "540 to 540",
+        "digialm_question_id": "2284829703"
       },
       {
         "question_number": 35,
@@ -8178,7 +8537,8 @@
             3.0
           ]
         ],
-        "official_key_raw": "3 to 3"
+        "official_key_raw": "3 to 3",
+        "digialm_question_id": "2284829704"
       },
       {
         "question_number": 36,
@@ -8201,7 +8561,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829705"
       },
       {
         "question_number": 37,
@@ -8224,7 +8585,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829706"
       },
       {
         "question_number": 38,
@@ -8247,7 +8609,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829707"
       },
       {
         "question_number": 39,
@@ -8270,7 +8633,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829708"
       },
       {
         "question_number": 40,
@@ -8293,7 +8657,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829709"
       },
       {
         "question_number": 41,
@@ -8316,7 +8681,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829710"
       },
       {
         "question_number": 42,
@@ -8339,7 +8705,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829711"
       },
       {
         "question_number": 43,
@@ -8364,7 +8731,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;C;D"
+        "official_key_raw": "A;C;D",
+        "digialm_question_id": "2284829712"
       },
       {
         "question_number": 44,
@@ -8388,7 +8756,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;D"
+        "official_key_raw": "A;D",
+        "digialm_question_id": "2284829713"
       },
       {
         "question_number": 45,
@@ -8412,7 +8781,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B"
+        "official_key_raw": "A;B",
+        "digialm_question_id": "2284829714"
       },
       {
         "question_number": 46,
@@ -8433,7 +8803,8 @@
             0.42
           ]
         ],
-        "official_key_raw": "0.37 to 0.42"
+        "official_key_raw": "0.37 to 0.42",
+        "digialm_question_id": "2284829715"
       },
       {
         "question_number": 47,
@@ -8454,7 +8825,8 @@
             173.0
           ]
         ],
-        "official_key_raw": "170.00 to 173.00"
+        "official_key_raw": "170.00 to 173.00",
+        "digialm_question_id": "2284829716"
       },
       {
         "question_number": 48,
@@ -8475,7 +8847,8 @@
             87.6
           ]
         ],
-        "official_key_raw": "85.50 to 87.60"
+        "official_key_raw": "85.50 to 87.60",
+        "digialm_question_id": "2284829717"
       },
       {
         "question_number": 49,
@@ -8496,7 +8869,8 @@
             4.0
           ]
         ],
-        "official_key_raw": "4 to 4"
+        "official_key_raw": "4 to 4",
+        "digialm_question_id": "2284829718"
       },
       {
         "question_number": 50,
@@ -8517,7 +8891,8 @@
             16.0
           ]
         ],
-        "official_key_raw": "16 to 16"
+        "official_key_raw": "16 to 16",
+        "digialm_question_id": "2284829719"
       },
       {
         "question_number": 51,
@@ -8538,7 +8913,8 @@
             102.0
           ]
         ],
-        "official_key_raw": "98.00 to 102.00"
+        "official_key_raw": "98.00 to 102.00",
+        "digialm_question_id": "2284829720"
       },
       {
         "question_number": 52,
@@ -8559,7 +8935,8 @@
             1.1
           ]
         ],
-        "official_key_raw": "0.90 to 1.10"
+        "official_key_raw": "0.90 to 1.10",
+        "digialm_question_id": "2284829721"
       },
       {
         "question_number": 53,
@@ -8580,7 +8957,8 @@
             5.0
           ]
         ],
-        "official_key_raw": "4.75 to 5.00"
+        "official_key_raw": "4.75 to 5.00",
+        "digialm_question_id": "2284829722"
       },
       {
         "question_number": 54,
@@ -8601,7 +8979,8 @@
             82.0
           ]
         ],
-        "official_key_raw": "78 to 82"
+        "official_key_raw": "78 to 82",
+        "digialm_question_id": "2284829723"
       },
       {
         "question_number": 55,
@@ -8622,7 +9001,8 @@
             3.2
           ]
         ],
-        "official_key_raw": "3.00 to 3.20"
+        "official_key_raw": "3.00 to 3.20",
+        "digialm_question_id": "2284829724"
       },
       {
         "question_number": 56,
@@ -8643,7 +9023,8 @@
             174.0
           ]
         ],
-        "official_key_raw": "170 to 174"
+        "official_key_raw": "170 to 174",
+        "digialm_question_id": "2284829725"
       },
       {
         "question_number": 57,
@@ -8664,7 +9045,8 @@
             18.6
           ]
         ],
-        "official_key_raw": "18.2 to 18.6"
+        "official_key_raw": "18.2 to 18.6",
+        "digialm_question_id": "2284829726"
       },
       {
         "question_number": 58,
@@ -8685,7 +9067,8 @@
             11.2
           ]
         ],
-        "official_key_raw": "10.00 to 11.20"
+        "official_key_raw": "10.00 to 11.20",
+        "digialm_question_id": "2284829727"
       },
       {
         "question_number": 59,
@@ -8706,7 +9089,8 @@
             10.0
           ]
         ],
-        "official_key_raw": "10.0 to 10.0"
+        "official_key_raw": "10.0 to 10.0",
+        "digialm_question_id": "2284829728"
       },
       {
         "question_number": 60,
@@ -8727,7 +9111,8 @@
             3350.0
           ]
         ],
-        "official_key_raw": "3300 to 3350"
+        "official_key_raw": "3300 to 3350",
+        "digialm_question_id": "2284829729"
       },
       {
         "question_number": 61,
@@ -8748,7 +9133,8 @@
             67.0
           ]
         ],
-        "official_key_raw": "60 to 67"
+        "official_key_raw": "60 to 67",
+        "digialm_question_id": "2284829730"
       },
       {
         "question_number": 62,
@@ -8769,7 +9155,8 @@
             0.184
           ]
         ],
-        "official_key_raw": "0.180 to 0.184"
+        "official_key_raw": "0.180 to 0.184",
+        "digialm_question_id": "2284829731"
       },
       {
         "question_number": 63,
@@ -8790,7 +9177,8 @@
             15.0
           ]
         ],
-        "official_key_raw": "13 to 15"
+        "official_key_raw": "13 to 15",
+        "digialm_question_id": "2284829732"
       },
       {
         "question_number": 64,
@@ -8811,7 +9199,8 @@
             10.0
           ]
         ],
-        "official_key_raw": "8 to 10"
+        "official_key_raw": "8 to 10",
+        "digialm_question_id": "2284829733"
       },
       {
         "question_number": 65,
@@ -8832,7 +9221,8 @@
             1.1
           ]
         ],
-        "official_key_raw": "0.90 to 1.10"
+        "official_key_raw": "0.90 to 1.10",
+        "digialm_question_id": "2284829734"
       }
     ]
   },
@@ -8864,7 +9254,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829475"
       },
       {
         "question_number": 2,
@@ -8887,7 +9278,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829476"
       },
       {
         "question_number": 3,
@@ -8910,7 +9302,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829477"
       },
       {
         "question_number": 4,
@@ -8933,7 +9326,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829478"
       },
       {
         "question_number": 5,
@@ -8956,7 +9350,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829479"
       },
       {
         "question_number": 6,
@@ -8979,7 +9374,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829480"
       },
       {
         "question_number": 7,
@@ -9002,7 +9398,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829481"
       },
       {
         "question_number": 8,
@@ -9025,7 +9422,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829482"
       },
       {
         "question_number": 9,
@@ -9048,7 +9446,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829483"
       },
       {
         "question_number": 10,
@@ -9071,7 +9470,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829484"
       },
       {
         "question_number": 11,
@@ -9094,7 +9494,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829485"
       },
       {
         "question_number": 12,
@@ -9117,7 +9518,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829486"
       },
       {
         "question_number": 13,
@@ -9140,7 +9542,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829487"
       },
       {
         "question_number": 14,
@@ -9163,7 +9566,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829488"
       },
       {
         "question_number": 15,
@@ -9186,7 +9590,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829489"
       },
       {
         "question_number": 16,
@@ -9209,7 +9614,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829490"
       },
       {
         "question_number": 17,
@@ -9232,7 +9638,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829491"
       },
       {
         "question_number": 18,
@@ -9255,7 +9662,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829492"
       },
       {
         "question_number": 19,
@@ -9278,7 +9686,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829493"
       },
       {
         "question_number": 20,
@@ -9301,7 +9710,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829494"
       },
       {
         "question_number": 21,
@@ -9324,7 +9734,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829495"
       },
       {
         "question_number": 22,
@@ -9347,7 +9758,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829496"
       },
       {
         "question_number": 23,
@@ -9370,7 +9782,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829497"
       },
       {
         "question_number": 24,
@@ -9393,7 +9806,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829498"
       },
       {
         "question_number": 25,
@@ -9416,7 +9830,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829499"
       },
       {
         "question_number": 26,
@@ -9439,7 +9854,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829500"
       },
       {
         "question_number": 27,
@@ -9462,7 +9878,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829501"
       },
       {
         "question_number": 28,
@@ -9485,7 +9902,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829502"
       },
       {
         "question_number": 29,
@@ -9508,7 +9926,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829503"
       },
       {
         "question_number": 30,
@@ -9533,7 +9952,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B;D"
+        "official_key_raw": "A;B;D",
+        "digialm_question_id": "2284829504"
       },
       {
         "question_number": 31,
@@ -9556,7 +9976,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829505"
       },
       {
         "question_number": 32,
@@ -9577,7 +9998,8 @@
             0.0
           ]
         ],
-        "official_key_raw": "0 to 0"
+        "official_key_raw": "0 to 0",
+        "digialm_question_id": "2284829506"
       },
       {
         "question_number": 33,
@@ -9598,7 +10020,8 @@
             48.0
           ]
         ],
-        "official_key_raw": "47.5 to 48.0"
+        "official_key_raw": "47.5 to 48.0",
+        "digialm_question_id": "2284829507"
       },
       {
         "question_number": 34,
@@ -9619,7 +10042,8 @@
             32.5
           ]
         ],
-        "official_key_raw": "32.3 to 32.5"
+        "official_key_raw": "32.3 to 32.5",
+        "digialm_question_id": "2284829508"
       },
       {
         "question_number": 35,
@@ -9640,7 +10064,8 @@
             0.0
           ]
         ],
-        "official_key_raw": "0 to 0"
+        "official_key_raw": "0 to 0",
+        "digialm_question_id": "2284829509"
       },
       {
         "question_number": 36,
@@ -9663,7 +10088,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829510"
       },
       {
         "question_number": 37,
@@ -9686,7 +10112,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829511"
       },
       {
         "question_number": 38,
@@ -9709,7 +10136,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829512"
       },
       {
         "question_number": 39,
@@ -9732,7 +10160,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829513"
       },
       {
         "question_number": 40,
@@ -9755,7 +10184,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829514"
       },
       {
         "question_number": 41,
@@ -9778,7 +10208,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829515"
       },
       {
         "question_number": 42,
@@ -9801,7 +10232,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829516"
       },
       {
         "question_number": 43,
@@ -9824,7 +10256,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829517"
       },
       {
         "question_number": 44,
@@ -9847,7 +10280,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829518"
       },
       {
         "question_number": 45,
@@ -9870,7 +10304,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829519"
       },
       {
         "question_number": 46,
@@ -9893,7 +10328,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829520"
       },
       {
         "question_number": 47,
@@ -9916,7 +10352,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829521"
       },
       {
         "question_number": 48,
@@ -9939,7 +10376,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829522"
       },
       {
         "question_number": 49,
@@ -9962,7 +10400,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829523"
       },
       {
         "question_number": 50,
@@ -9985,7 +10424,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829524"
       },
       {
         "question_number": 51,
@@ -10008,7 +10448,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829525"
       },
       {
         "question_number": 52,
@@ -10031,7 +10472,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829526"
       },
       {
         "question_number": 53,
@@ -10054,7 +10496,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829527"
       },
       {
         "question_number": 54,
@@ -10078,7 +10521,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;D"
+        "official_key_raw": "A;D",
+        "digialm_question_id": "2284829528"
       },
       {
         "question_number": 55,
@@ -10103,7 +10547,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B;D"
+        "official_key_raw": "A;B;D",
+        "digialm_question_id": "2284829529"
       },
       {
         "question_number": 56,
@@ -10128,7 +10573,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B;C"
+        "official_key_raw": "A;B;C",
+        "digialm_question_id": "2284829530"
       },
       {
         "question_number": 57,
@@ -10149,7 +10595,8 @@
             750.0
           ]
         ],
-        "official_key_raw": "750 to 750"
+        "official_key_raw": "750 to 750",
+        "digialm_question_id": "2284829531"
       },
       {
         "question_number": 58,
@@ -10165,7 +10612,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "MTA*"
+        "official_key_raw": "MTA*",
+        "digialm_question_id": "2284829532"
       },
       {
         "question_number": 59,
@@ -10186,7 +10634,8 @@
             0.09
           ]
         ],
-        "official_key_raw": "0.09 to 0.09"
+        "official_key_raw": "0.09 to 0.09",
+        "digialm_question_id": "2284829533"
       },
       {
         "question_number": 60,
@@ -10207,7 +10656,8 @@
             2.91
           ]
         ],
-        "official_key_raw": "2.81 to 2.91"
+        "official_key_raw": "2.81 to 2.91",
+        "digialm_question_id": "2284829534"
       },
       {
         "question_number": 61,
@@ -10228,7 +10678,8 @@
             1.14
           ]
         ],
-        "official_key_raw": "1.04 to 1.14"
+        "official_key_raw": "1.04 to 1.14",
+        "digialm_question_id": "2284829535"
       },
       {
         "question_number": 62,
@@ -10249,7 +10700,8 @@
             25.6
           ]
         ],
-        "official_key_raw": "25.00 to 25.60"
+        "official_key_raw": "25.00 to 25.60",
+        "digialm_question_id": "2284829536"
       },
       {
         "question_number": 63,
@@ -10270,7 +10722,8 @@
             0.42
           ]
         ],
-        "official_key_raw": "0.38 to 0.42"
+        "official_key_raw": "0.38 to 0.42",
+        "digialm_question_id": "2284829537"
       },
       {
         "question_number": 64,
@@ -10291,7 +10744,8 @@
             0.1
           ]
         ],
-        "official_key_raw": "0.1 to 0.1"
+        "official_key_raw": "0.1 to 0.1",
+        "digialm_question_id": "2284829538"
       },
       {
         "question_number": 65,
@@ -10312,7 +10766,8 @@
             0.25
           ]
         ],
-        "official_key_raw": "0.25 to 0.25"
+        "official_key_raw": "0.25 to 0.25",
+        "digialm_question_id": "2284829539"
       }
     ]
   },
@@ -10344,7 +10799,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829865"
       },
       {
         "question_number": 2,
@@ -10367,7 +10823,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829866"
       },
       {
         "question_number": 3,
@@ -10389,7 +10846,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829867"
       },
       {
         "question_number": 4,
@@ -10412,7 +10870,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829868"
       },
       {
         "question_number": 5,
@@ -10435,7 +10894,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829869"
       },
       {
         "question_number": 6,
@@ -10458,7 +10918,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829870"
       },
       {
         "question_number": 7,
@@ -10481,7 +10942,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829871"
       },
       {
         "question_number": 8,
@@ -10504,7 +10966,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829872"
       },
       {
         "question_number": 9,
@@ -10527,7 +10990,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829873"
       },
       {
         "question_number": 10,
@@ -10550,7 +11014,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829874"
       },
       {
         "question_number": 11,
@@ -10573,7 +11038,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829875"
       },
       {
         "question_number": 12,
@@ -10596,7 +11062,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829876"
       },
       {
         "question_number": 13,
@@ -10619,7 +11086,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829877"
       },
       {
         "question_number": 14,
@@ -10642,7 +11110,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829878"
       },
       {
         "question_number": 15,
@@ -10665,7 +11134,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829879"
       },
       {
         "question_number": 16,
@@ -10688,7 +11158,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829880"
       },
       {
         "question_number": 17,
@@ -10711,7 +11182,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829881"
       },
       {
         "question_number": 18,
@@ -10734,7 +11206,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829882"
       },
       {
         "question_number": 19,
@@ -10757,7 +11230,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829883"
       },
       {
         "question_number": 20,
@@ -10780,7 +11254,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829884"
       },
       {
         "question_number": 21,
@@ -10803,7 +11278,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829885"
       },
       {
         "question_number": 22,
@@ -10826,7 +11302,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829886"
       },
       {
         "question_number": 23,
@@ -10849,7 +11326,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829887"
       },
       {
         "question_number": 24,
@@ -10872,7 +11350,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829888"
       },
       {
         "question_number": 25,
@@ -10895,7 +11374,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829889"
       },
       {
         "question_number": 26,
@@ -10919,7 +11399,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B;D"
+        "official_key_raw": "B;D",
+        "digialm_question_id": "2284829890"
       },
       {
         "question_number": 27,
@@ -10942,7 +11423,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829891"
       },
       {
         "question_number": 28,
@@ -10966,7 +11448,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B"
+        "official_key_raw": "A;B",
+        "digialm_question_id": "2284829892"
       },
       {
         "question_number": 29,
@@ -10990,7 +11473,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C;D"
+        "official_key_raw": "C;D",
+        "digialm_question_id": "2284829893"
       },
       {
         "question_number": 30,
@@ -11011,7 +11495,8 @@
             1.05
           ]
         ],
-        "official_key_raw": "0.95 to 1.05"
+        "official_key_raw": "0.95 to 1.05",
+        "digialm_question_id": "2284829894"
       },
       {
         "question_number": 31,
@@ -11032,7 +11517,8 @@
             72.5
           ]
         ],
-        "official_key_raw": "71.50 to 72.50"
+        "official_key_raw": "71.50 to 72.50",
+        "digialm_question_id": "2284829895"
       },
       {
         "question_number": 32,
@@ -11053,7 +11539,8 @@
             1.05
           ]
         ],
-        "official_key_raw": "0.95 to 1.05"
+        "official_key_raw": "0.95 to 1.05",
+        "digialm_question_id": "2284829896"
       },
       {
         "question_number": 33,
@@ -11074,7 +11561,8 @@
             21.5
           ]
         ],
-        "official_key_raw": "20.50 to 21.50"
+        "official_key_raw": "20.50 to 21.50",
+        "digialm_question_id": "2284829897"
       },
       {
         "question_number": 34,
@@ -11095,7 +11583,8 @@
             21.0
           ]
         ],
-        "official_key_raw": "20.00 to 21.00"
+        "official_key_raw": "20.00 to 21.00",
+        "digialm_question_id": "2284829898"
       },
       {
         "question_number": 35,
@@ -11116,7 +11605,8 @@
             5.1
           ]
         ],
-        "official_key_raw": "4.90 to 5.10"
+        "official_key_raw": "4.90 to 5.10",
+        "digialm_question_id": "2284829899"
       },
       {
         "question_number": 36,
@@ -11139,7 +11629,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829900"
       },
       {
         "question_number": 37,
@@ -11162,7 +11653,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829901"
       },
       {
         "question_number": 38,
@@ -11185,7 +11677,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829902"
       },
       {
         "question_number": 39,
@@ -11208,7 +11701,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829903"
       },
       {
         "question_number": 40,
@@ -11231,7 +11725,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829904"
       },
       {
         "question_number": 41,
@@ -11254,7 +11749,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829905"
       },
       {
         "question_number": 42,
@@ -11277,7 +11773,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829906"
       },
       {
         "question_number": 43,
@@ -11300,7 +11797,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829907"
       },
       {
         "question_number": 44,
@@ -11323,7 +11821,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829908"
       },
       {
         "question_number": 45,
@@ -11346,7 +11845,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829909"
       },
       {
         "question_number": 46,
@@ -11369,7 +11869,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829910"
       },
       {
         "question_number": 47,
@@ -11392,7 +11893,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829911"
       },
       {
         "question_number": 48,
@@ -11415,7 +11917,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829912"
       },
       {
         "question_number": 49,
@@ -11438,7 +11941,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829913"
       },
       {
         "question_number": 50,
@@ -11461,7 +11965,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284829914"
       },
       {
         "question_number": 51,
@@ -11484,7 +11989,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284829915"
       },
       {
         "question_number": 52,
@@ -11507,7 +12013,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284829916"
       },
       {
         "question_number": 53,
@@ -11530,7 +12037,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829917"
       },
       {
         "question_number": 54,
@@ -11555,7 +12063,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B;D"
+        "official_key_raw": "A;B;D",
+        "digialm_question_id": "2284829918"
       },
       {
         "question_number": 55,
@@ -11578,7 +12087,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284829919"
       },
       {
         "question_number": 56,
@@ -11602,7 +12112,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;D"
+        "official_key_raw": "A;D",
+        "digialm_question_id": "2284829920"
       },
       {
         "question_number": 57,
@@ -11627,7 +12138,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B;C"
+        "official_key_raw": "A;B;C",
+        "digialm_question_id": "2284829921"
       },
       {
         "question_number": 58,
@@ -11652,7 +12164,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;C;D"
+        "official_key_raw": "A;C;D",
+        "digialm_question_id": "2284829922"
       },
       {
         "question_number": 59,
@@ -11673,7 +12186,8 @@
             1386.0
           ]
         ],
-        "official_key_raw": "1386 to 1386"
+        "official_key_raw": "1386 to 1386",
+        "digialm_question_id": "2284829923"
       },
       {
         "question_number": 60,
@@ -11694,7 +12208,8 @@
             2.6
           ]
         ],
-        "official_key_raw": "2.50 to 2.60"
+        "official_key_raw": "2.50 to 2.60",
+        "digialm_question_id": "2284829924"
       },
       {
         "question_number": 61,
@@ -11715,7 +12230,8 @@
             0.7
           ]
         ],
-        "official_key_raw": "0.60 to 0.70"
+        "official_key_raw": "0.60 to 0.70",
+        "digialm_question_id": "2284829925"
       },
       {
         "question_number": 62,
@@ -11736,7 +12252,8 @@
             3.1
           ]
         ],
-        "official_key_raw": "2.90 to 3.10"
+        "official_key_raw": "2.90 to 3.10",
+        "digialm_question_id": "2284829926"
       },
       {
         "question_number": 63,
@@ -11757,7 +12274,8 @@
             0.2
           ]
         ],
-        "official_key_raw": "0.10 to 0.20"
+        "official_key_raw": "0.10 to 0.20",
+        "digialm_question_id": "2284829927"
       },
       {
         "question_number": 64,
@@ -11782,7 +12300,8 @@
             36.5
           ]
         ],
-        "official_key_raw": "-36.50 to -34.50 OR 34.50 to 36.50"
+        "official_key_raw": "-36.50 to -34.50 OR 34.50 to 36.50",
+        "digialm_question_id": "2284829928"
       },
       {
         "question_number": 65,
@@ -11803,7 +12322,8 @@
             4.3
           ]
         ],
-        "official_key_raw": "3.70 to 4.30"
+        "official_key_raw": "3.70 to 4.30",
+        "digialm_question_id": "2284829929"
       }
     ]
   },
@@ -11835,7 +12355,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284828024"
       },
       {
         "question_number": 2,
@@ -11856,7 +12377,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284828025"
       },
       {
         "question_number": 3,
@@ -11879,7 +12401,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284828026"
       },
       {
         "question_number": 4,
@@ -11902,7 +12425,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284828027"
       },
       {
         "question_number": 5,
@@ -11925,7 +12449,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284828028"
       },
       {
         "question_number": 6,
@@ -11948,7 +12473,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284828029"
       },
       {
         "question_number": 7,
@@ -11971,7 +12497,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284828030"
       },
       {
         "question_number": 8,
@@ -11994,7 +12521,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284828031"
       },
       {
         "question_number": 9,
@@ -12017,7 +12545,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284828032"
       },
       {
         "question_number": 10,
@@ -12040,7 +12569,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284828033"
       },
       {
         "question_number": 11,
@@ -12063,7 +12593,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284828034"
       },
       {
         "question_number": 12,
@@ -12086,7 +12617,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284828035"
       },
       {
         "question_number": 13,
@@ -12109,7 +12641,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284828036"
       },
       {
         "question_number": 14,
@@ -12132,7 +12665,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284828037"
       },
       {
         "question_number": 15,
@@ -12153,7 +12687,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "MTA*"
+        "official_key_raw": "MTA*",
+        "digialm_question_id": "2284828038"
       },
       {
         "question_number": 16,
@@ -12176,7 +12711,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284828039"
       },
       {
         "question_number": 17,
@@ -12199,7 +12735,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284828040"
       },
       {
         "question_number": 18,
@@ -12222,7 +12759,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284828041"
       },
       {
         "question_number": 19,
@@ -12245,7 +12783,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284828042"
       },
       {
         "question_number": 20,
@@ -12268,7 +12807,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284828043"
       },
       {
         "question_number": 21,
@@ -12291,7 +12831,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284828044"
       },
       {
         "question_number": 22,
@@ -12314,7 +12855,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284828045"
       },
       {
         "question_number": 23,
@@ -12337,7 +12879,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284828046"
       },
       {
         "question_number": 24,
@@ -12360,7 +12903,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284828047"
       },
       {
         "question_number": 25,
@@ -12383,7 +12927,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284828048"
       },
       {
         "question_number": 26,
@@ -12406,7 +12951,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284828049"
       },
       {
         "question_number": 27,
@@ -12429,7 +12975,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284828050"
       },
       {
         "question_number": 28,
@@ -12452,7 +12999,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284828051"
       },
       {
         "question_number": 29,
@@ -12476,7 +13024,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;C"
+        "official_key_raw": "A;C",
+        "digialm_question_id": "2284828052"
       },
       {
         "question_number": 30,
@@ -12499,7 +13048,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284828053"
       },
       {
         "question_number": 31,
@@ -12520,7 +13070,8 @@
             1.0
           ]
         ],
-        "official_key_raw": "1 to 1"
+        "official_key_raw": "1 to 1",
+        "digialm_question_id": "2284828054"
       },
       {
         "question_number": 32,
@@ -12541,7 +13092,8 @@
             5.0
           ]
         ],
-        "official_key_raw": "5 to 5"
+        "official_key_raw": "5 to 5",
+        "digialm_question_id": "2284828055"
       },
       {
         "question_number": 33,
@@ -12562,7 +13114,8 @@
             25.0
           ]
         ],
-        "official_key_raw": "25 to 25"
+        "official_key_raw": "25 to 25",
+        "digialm_question_id": "2284828056"
       },
       {
         "question_number": 34,
@@ -12583,7 +13136,8 @@
             11.0
           ]
         ],
-        "official_key_raw": "11 to 11"
+        "official_key_raw": "11 to 11",
+        "digialm_question_id": "2284828057"
       },
       {
         "question_number": 35,
@@ -12604,7 +13158,8 @@
             63.0
           ]
         ],
-        "official_key_raw": "63 to 63"
+        "official_key_raw": "63 to 63",
+        "digialm_question_id": "2284828058"
       },
       {
         "question_number": 36,
@@ -12627,7 +13182,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284828059"
       },
       {
         "question_number": 37,
@@ -12650,7 +13206,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284828060"
       },
       {
         "question_number": 38,
@@ -12673,7 +13230,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284828061"
       },
       {
         "question_number": 39,
@@ -12696,7 +13254,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284828062"
       },
       {
         "question_number": 40,
@@ -12719,7 +13278,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284828063"
       },
       {
         "question_number": 41,
@@ -12740,7 +13300,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284828064"
       },
       {
         "question_number": 42,
@@ -12763,7 +13324,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284828065"
       },
       {
         "question_number": 43,
@@ -12786,7 +13348,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284828066"
       },
       {
         "question_number": 44,
@@ -12809,7 +13372,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284828067"
       },
       {
         "question_number": 45,
@@ -12832,7 +13396,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284828068"
       },
       {
         "question_number": 46,
@@ -12855,7 +13420,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284828069"
       },
       {
         "question_number": 47,
@@ -12878,7 +13444,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284828070"
       },
       {
         "question_number": 48,
@@ -12901,7 +13468,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "2284828071"
       },
       {
         "question_number": 49,
@@ -12924,7 +13492,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284828072"
       },
       {
         "question_number": 50,
@@ -12947,7 +13516,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "2284828073"
       },
       {
         "question_number": 51,
@@ -12970,7 +13540,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284828074"
       },
       {
         "question_number": 52,
@@ -12993,7 +13564,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "2284828075"
       },
       {
         "question_number": 53,
@@ -13017,7 +13589,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;D"
+        "official_key_raw": "A;D",
+        "digialm_question_id": "2284828076"
       },
       {
         "question_number": 54,
@@ -13040,7 +13613,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "2284828077"
       },
       {
         "question_number": 55,
@@ -13061,7 +13635,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "MTA*"
+        "official_key_raw": "MTA*",
+        "digialm_question_id": "2284828078"
       },
       {
         "question_number": 56,
@@ -13085,7 +13660,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B;C"
+        "official_key_raw": "B;C",
+        "digialm_question_id": "2284828079"
       },
       {
         "question_number": 57,
@@ -13106,7 +13682,8 @@
             2.6
           ]
         ],
-        "official_key_raw": "2.4 to 2.6"
+        "official_key_raw": "2.4 to 2.6",
+        "digialm_question_id": "2284828080"
       },
       {
         "question_number": 58,
@@ -13127,7 +13704,8 @@
             2510.0
           ]
         ],
-        "official_key_raw": "2490 to 2510"
+        "official_key_raw": "2490 to 2510",
+        "digialm_question_id": "2284828081"
       },
       {
         "question_number": 59,
@@ -13148,7 +13726,8 @@
             0.51
           ]
         ],
-        "official_key_raw": "0.49 to 0.51"
+        "official_key_raw": "0.49 to 0.51",
+        "digialm_question_id": "2284828082"
       },
       {
         "question_number": 60,
@@ -13169,7 +13748,8 @@
             0.41
           ]
         ],
-        "official_key_raw": "0.39 to 0.41"
+        "official_key_raw": "0.39 to 0.41",
+        "digialm_question_id": "2284828083"
       },
       {
         "question_number": 61,
@@ -13190,7 +13770,8 @@
             512.0
           ]
         ],
-        "official_key_raw": "512 to 512"
+        "official_key_raw": "512 to 512",
+        "digialm_question_id": "2284828084"
       },
       {
         "question_number": 62,
@@ -13211,7 +13792,8 @@
             1.0
           ]
         ],
-        "official_key_raw": "1 to 1"
+        "official_key_raw": "1 to 1",
+        "digialm_question_id": "2284828085"
       },
       {
         "question_number": 63,
@@ -13232,7 +13814,8 @@
             0.27
           ]
         ],
-        "official_key_raw": "0.25 to 0.27"
+        "official_key_raw": "0.25 to 0.27",
+        "digialm_question_id": "2284828086"
       },
       {
         "question_number": 64,
@@ -13253,7 +13836,8 @@
             539.0
           ]
         ],
-        "official_key_raw": "537.00 to 539.00"
+        "official_key_raw": "537.00 to 539.00",
+        "digialm_question_id": "2284828087"
       },
       {
         "question_number": 65,
@@ -13274,7 +13858,8 @@
             128.0
           ]
         ],
-        "official_key_raw": "128 to 128"
+        "official_key_raw": "128 to 128",
+        "digialm_question_id": "2284828088"
       }
     ]
   },
@@ -13306,7 +13891,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848210468"
       },
       {
         "question_number": 2,
@@ -13327,7 +13913,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848210469"
       },
       {
         "question_number": 3,
@@ -13350,7 +13937,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848210470"
       },
       {
         "question_number": 4,
@@ -13373,7 +13961,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848210471"
       },
       {
         "question_number": 5,
@@ -13396,7 +13985,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848210472"
       },
       {
         "question_number": 6,
@@ -13419,7 +14009,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848210473"
       },
       {
         "question_number": 7,
@@ -13442,7 +14033,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848210474"
       },
       {
         "question_number": 8,
@@ -13465,7 +14057,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848210475"
       },
       {
         "question_number": 9,
@@ -13488,7 +14081,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848210476"
       },
       {
         "question_number": 10,
@@ -13511,7 +14105,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848210477"
       },
       {
         "question_number": 11,
@@ -13534,7 +14129,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848210478"
       },
       {
         "question_number": 12,
@@ -13557,7 +14153,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848210479"
       },
       {
         "question_number": 13,
@@ -13580,7 +14177,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848210480"
       },
       {
         "question_number": 14,
@@ -13603,7 +14201,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848210481"
       },
       {
         "question_number": 15,
@@ -13626,7 +14225,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848210482"
       },
       {
         "question_number": 16,
@@ -13649,7 +14249,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848210483"
       },
       {
         "question_number": 17,
@@ -13672,7 +14273,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848210484"
       },
       {
         "question_number": 18,
@@ -13695,7 +14297,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848210485"
       },
       {
         "question_number": 19,
@@ -13718,7 +14321,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848210486"
       },
       {
         "question_number": 20,
@@ -13741,7 +14345,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848210487"
       },
       {
         "question_number": 21,
@@ -13764,7 +14369,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848210488"
       },
       {
         "question_number": 22,
@@ -13787,7 +14393,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A"
+        "official_key_raw": "A",
+        "digialm_question_id": "22848210489"
       },
       {
         "question_number": 23,
@@ -13810,7 +14417,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848210490"
       },
       {
         "question_number": 24,
@@ -13833,7 +14441,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848210491"
       },
       {
         "question_number": 25,
@@ -13857,7 +14466,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;C"
+        "official_key_raw": "A;C",
+        "digialm_question_id": "22848210492"
       },
       {
         "question_number": 26,
@@ -13882,7 +14492,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B;D"
+        "official_key_raw": "A;B;D",
+        "digialm_question_id": "22848210493"
       },
       {
         "question_number": 27,
@@ -13907,7 +14518,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B;D"
+        "official_key_raw": "A;B;D",
+        "digialm_question_id": "22848210494"
       },
       {
         "question_number": 28,
@@ -13932,7 +14544,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;B;D"
+        "official_key_raw": "A;B;D",
+        "digialm_question_id": "22848210495"
       },
       {
         "question_number": 29,
@@ -13956,7 +14569,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "A;C"
+        "official_key_raw": "A;C",
+        "digialm_question_id": "22848210496"
       },
       {
         "question_number": 30,
@@ -13977,7 +14591,8 @@
             4.2
           ]
         ],
-        "official_key_raw": "4.0 to 4.2"
+        "official_key_raw": "4.0 to 4.2",
+        "digialm_question_id": "22848210497"
       },
       {
         "question_number": 31,
@@ -13998,7 +14613,8 @@
             1.6
           ]
         ],
-        "official_key_raw": "1.4 to 1.6"
+        "official_key_raw": "1.4 to 1.6",
+        "digialm_question_id": "22848210498"
       },
       {
         "question_number": 32,
@@ -14019,7 +14635,8 @@
             0.65
           ]
         ],
-        "official_key_raw": "0.63 to 0.65"
+        "official_key_raw": "0.63 to 0.65",
+        "digialm_question_id": "22848210499"
       },
       {
         "question_number": 33,
@@ -14040,7 +14657,8 @@
             0.29
           ]
         ],
-        "official_key_raw": "0.27 to 0.29"
+        "official_key_raw": "0.27 to 0.29",
+        "digialm_question_id": "22848210500"
       },
       {
         "question_number": 34,
@@ -14061,7 +14679,8 @@
             0.5
           ]
         ],
-        "official_key_raw": "0.5 to 0.5"
+        "official_key_raw": "0.5 to 0.5",
+        "digialm_question_id": "22848210501"
       },
       {
         "question_number": 35,
@@ -14082,7 +14701,8 @@
             1.26
           ]
         ],
-        "official_key_raw": "1.24 to 1.26"
+        "official_key_raw": "1.24 to 1.26",
+        "digialm_question_id": "22848210502"
       },
       {
         "question_number": 36,
@@ -14105,7 +14725,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848210503"
       },
       {
         "question_number": 37,
@@ -14128,7 +14749,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848210504"
       },
       {
         "question_number": 38,
@@ -14151,7 +14773,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848210505"
       },
       {
         "question_number": 39,
@@ -14174,7 +14797,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848210506"
       },
       {
         "question_number": 40,
@@ -14197,7 +14821,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848210507"
       },
       {
         "question_number": 41,
@@ -14220,7 +14845,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848210508"
       },
       {
         "question_number": 42,
@@ -14243,7 +14869,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848210509"
       },
       {
         "question_number": 43,
@@ -14266,7 +14893,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848210510"
       },
       {
         "question_number": 44,
@@ -14289,7 +14917,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848210511"
       },
       {
         "question_number": 45,
@@ -14312,7 +14941,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848210512"
       },
       {
         "question_number": 46,
@@ -14335,7 +14965,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848210513"
       },
       {
         "question_number": 47,
@@ -14358,7 +14989,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848210514"
       },
       {
         "question_number": 48,
@@ -14381,7 +15013,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "B"
+        "official_key_raw": "B",
+        "digialm_question_id": "22848210515"
       },
       {
         "question_number": 49,
@@ -14404,7 +15037,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "D"
+        "official_key_raw": "D",
+        "digialm_question_id": "22848210516"
       },
       {
         "question_number": 50,
@@ -14427,7 +15061,8 @@
         "nat_min": null,
         "nat_max": null,
         "nat_ranges": [],
-        "official_key_raw": "C"
+        "official_key_raw": "C",
+        "digialm_question_id": "22848210517"
       },
       {
         "question_number": 51,
@@ -14448,7 +15083,8 @@
             83.0
           ]
         ],
-        "official_key_raw": "81.0 to 83.0"
+        "official_key_raw": "81.0 to 83.0",
+        "digialm_question_id": "22848210518"
       },
       {
         "question_number": 52,
@@ -14469,7 +15105,8 @@
             35.5
           ]
         ],
-        "official_key_raw": "34.5 to 35.5"
+        "official_key_raw": "34.5 to 35.5",
+        "digialm_question_id": "22848210519"
       },
       {
         "question_number": 53,
@@ -14490,7 +15127,8 @@
             16.5
           ]
         ],
-        "official_key_raw": "15.5 to 16.5"
+        "official_key_raw": "15.5 to 16.5",
+        "digialm_question_id": "22848210520"
       },
       {
         "question_number": 54,
@@ -14511,7 +15149,8 @@
             2.5
           ]
         ],
-        "official_key_raw": "2.3 to 2.5"
+        "official_key_raw": "2.3 to 2.5",
+        "digialm_question_id": "22848210521"
       },
       {
         "question_number": 55,
@@ -14532,7 +15171,8 @@
             446.0
           ]
         ],
-        "official_key_raw": "443.0 to 446.0"
+        "official_key_raw": "443.0 to 446.0",
+        "digialm_question_id": "22848210522"
       },
       {
         "question_number": 56,
@@ -14553,7 +15193,8 @@
             82.6
           ]
         ],
-        "official_key_raw": "82.0 to 82.6"
+        "official_key_raw": "82.0 to 82.6",
+        "digialm_question_id": "22848210523"
       },
       {
         "question_number": 57,
@@ -14574,7 +15215,8 @@
             3.0
           ]
         ],
-        "official_key_raw": "2.90 to 3.00"
+        "official_key_raw": "2.90 to 3.00",
+        "digialm_question_id": "22848210524"
       },
       {
         "question_number": 58,
@@ -14595,7 +15237,8 @@
             285.0
           ]
         ],
-        "official_key_raw": "285 to 285"
+        "official_key_raw": "285 to 285",
+        "digialm_question_id": "22848210525"
       },
       {
         "question_number": 59,
@@ -14616,7 +15259,8 @@
             400.0
           ]
         ],
-        "official_key_raw": "400 to 400"
+        "official_key_raw": "400 to 400",
+        "digialm_question_id": "22848210526"
       },
       {
         "question_number": 60,
@@ -14637,7 +15281,8 @@
             2.0
           ]
         ],
-        "official_key_raw": "2 to 2"
+        "official_key_raw": "2 to 2",
+        "digialm_question_id": "22848210527"
       },
       {
         "question_number": 61,
@@ -14658,7 +15303,8 @@
             1.6
           ]
         ],
-        "official_key_raw": "1.4 to 1.6"
+        "official_key_raw": "1.4 to 1.6",
+        "digialm_question_id": "22848210528"
       },
       {
         "question_number": 62,
@@ -14679,7 +15325,8 @@
             2.26
           ]
         ],
-        "official_key_raw": "2.24 to 2.26"
+        "official_key_raw": "2.24 to 2.26",
+        "digialm_question_id": "22848210529"
       },
       {
         "question_number": 63,
@@ -14700,7 +15347,8 @@
             2.51
           ]
         ],
-        "official_key_raw": "2.49 to 2.51"
+        "official_key_raw": "2.49 to 2.51",
+        "digialm_question_id": "22848210530"
       },
       {
         "question_number": 64,
@@ -14721,7 +15369,8 @@
             2.3
           ]
         ],
-        "official_key_raw": "2.1 to 2.3"
+        "official_key_raw": "2.1 to 2.3",
+        "digialm_question_id": "22848210531"
       },
       {
         "question_number": 65,
@@ -14742,7 +15391,8 @@
             5.0
           ]
         ],
-        "official_key_raw": "5 to 5"
+        "official_key_raw": "5 to 5",
+        "digialm_question_id": "22848210532"
       }
     ]
   }

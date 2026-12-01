@@ -12,10 +12,11 @@ data/gate2026_papers.json:
 - CH (Session 1)
 """
 
+from decimal import Decimal
 from functools import lru_cache
 import json
 import os
-from typing import Any, Dict
+from typing import Any, Dict, List, Tuple
 from sqlalchemy.orm import Session
 
 from backend.app.db.models import (
@@ -77,7 +78,27 @@ def get_sample_paper(paper_code: str, session_id: int = 1) -> Dict[str, Any]:
     }
 
 
-def sync_sample_paper_to_db(db: Session, paper_code: str, session_id: int = 1) -> Dict[str, Any]:
+@lru_cache(maxsize=16)
+def get_nat_ranges_map(paper_code: str, session_id: int = 1) -> Dict[str, List[Tuple[Decimal, Decimal]]]:
+    """
+    Returns multi-range NAT intervals (e.g., '-36.5 to -34.5 OR 34.5 to 36.5')
+    keyed by canonical question_id for exact grading.
+    """
+    paper_data = get_sample_paper(paper_code, session_id)
+    res: Dict[str, List[Tuple[Decimal, Decimal]]] = {}
+    for q in paper_data.get("questions", []):
+        ranges = q.get("nat_ranges") or []
+        if len(ranges) > 1:
+            res[q["question_id"]] = [(Decimal(str(r[0])), Decimal(str(r[1]))) for r in ranges if len(r) == 2]
+    return res
+
+
+def sync_sample_paper_to_db(
+    db: Session,
+    paper_code: str,
+    session_id: int = 1,
+    prefer_official: bool = False,
+) -> Dict[str, Any]:
     """
     Ensures that the official GATE 2026 Paper, 65 Questions, and active Official IIT
     Answer Key exist in the database for the given paper_code and session_id.
@@ -125,12 +146,24 @@ def sync_sample_paper_to_db(db: Session, paper_code: str, session_id: int = 1) -
         db.flush()
 
     # 3. Ensure an active AnswerKeyModel exists with items for all questions
-    active_key = (
-        db.query(AnswerKeyModel)
-        .filter(AnswerKeyModel.paper_code == clean_paper, AnswerKeyModel.status == "ACTIVE")
-        .order_by(AnswerKeyModel.version.desc())
-        .first()
-    )
+    if prefer_official:
+        active_key = (
+            db.query(AnswerKeyModel)
+            .filter(
+                AnswerKeyModel.paper_code == clean_paper,
+                AnswerKeyModel.key_type == "OFFICIAL_IIT",
+                AnswerKeyModel.status == "ACTIVE",
+            )
+            .order_by(AnswerKeyModel.version.desc())
+            .first()
+        )
+    else:
+        active_key = (
+            db.query(AnswerKeyModel)
+            .filter(AnswerKeyModel.paper_code == clean_paper, AnswerKeyModel.status == "ACTIVE")
+            .order_by(AnswerKeyModel.version.desc())
+            .first()
+        )
 
     if not active_key:
         active_key = AnswerKeyModel(
@@ -176,3 +209,22 @@ def sync_sample_paper_to_db(db: Session, paper_code: str, session_id: int = 1) -
         db.commit()
 
     return paper_data
+
+
+def ensure_official_key_in_db(db: Session, paper_code: str, session_id: int = 1) -> AnswerKeyModel:
+    """
+    Ensures the official 65-question IIT Guwahati GATE 2026 AnswerKeyModel for (paper_code, session_id)
+    is populated and returns it.
+    """
+    clean_paper = paper_code.upper().strip()
+    sync_sample_paper_to_db(db, clean_paper, session_id, prefer_official=True)
+    return (
+        db.query(AnswerKeyModel)
+        .filter(
+            AnswerKeyModel.paper_code == clean_paper,
+            AnswerKeyModel.key_type == "OFFICIAL_IIT",
+            AnswerKeyModel.status == "ACTIVE",
+        )
+        .order_by(AnswerKeyModel.version.desc())
+        .first()
+    )

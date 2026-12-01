@@ -10,6 +10,7 @@ from backend.app.core.matcher import match_options_for_student
 from backend.app.core.normalizer import normalize_gate_score
 from backend.app.core.rank_spline import MonotonicRankEngine
 from backend.app.core.realtime import notify_analytics_update
+from backend.app.core.sample_questions import ensure_official_key_in_db, get_nat_ranges_map
 from backend.app.core.knowledge_base import (
     get_branch_matrix,
     get_ccmt_cutoffs,
@@ -264,25 +265,20 @@ def submit_student_exam_paper(
 
     # Build question rules from active key (scoped to session if session-prefixed IDs exist)
     key_items = db.query(AnswerKeyItemModel).filter(AnswerKeyItemModel.key_id == active_key.key_id).all()
-    if len(deduped_responses) >= 30 and len(key_items) < 65 and active_key.key_type != "OFFICIAL_IIT":
-        official_key = (
-            db.query(AnswerKeyModel)
-            .filter(
-                AnswerKeyModel.paper_code == clean_paper,
-                AnswerKeyModel.key_type == "OFFICIAL_IIT",
-                AnswerKeyModel.status == "ACTIVE",
-            )
-            .order_by(AnswerKeyModel.version.desc())
-            .first()
-        )
-        if official_key:
-            active_key = official_key
-            key_items = db.query(AnswerKeyItemModel).filter(AnswerKeyItemModel.key_id == active_key.key_id).all()
     session_prefix = f"{clean_paper}-S{payload.session_id}-"
     session_key_items = [it for it in key_items if it.question_id.startswith(session_prefix)]
+    uses_official_qids = any(qid.startswith(session_prefix) for qid in deduped_responses)
+    if len(deduped_responses) >= 30 and len(session_key_items) < 65 and uses_official_qids:
+        try:
+            active_key = ensure_official_key_in_db(db, clean_paper, payload.session_id)
+            key_items = db.query(AnswerKeyItemModel).filter(AnswerKeyItemModel.key_id == active_key.key_id).all()
+            session_key_items = [it for it in key_items if it.question_id.startswith(session_prefix)]
+        except ValueError:
+            pass
     if session_key_items:
         key_items = session_key_items
     q_map = {q.question_id: q for q in db.query(QuestionModel).filter(QuestionModel.paper_code == clean_paper).all()}
+    nat_ranges_map = get_nat_ranges_map(clean_paper, payload.session_id) if active_key.key_type == "OFFICIAL_IIT" else {}
 
     rules = []
     for item in key_items:
@@ -319,6 +315,7 @@ def submit_student_exam_paper(
                 valid_msq_sets=valid_msq,
                 nat_min=Decimal(str(item.nat_min)) if item.nat_min is not None else None,
                 nat_max=Decimal(str(item.nat_max)) if item.nat_max is not None else None,
+                nat_ranges=nat_ranges_map.get(item.question_id),
             )
         )
 
@@ -351,6 +348,10 @@ def submit_student_exam_paper(
                         key_display_map[item.question_id] = ", ".join(parsed)
             except Exception:
                 key_display_map[item.question_id] = str(item.valid_options_json)
+        elif nat_ranges_map.get(item.question_id):
+            key_display_map[item.question_id] = " OR ".join(
+                f"{lo}" if lo == hi else f"{lo} to {hi}" for lo, hi in nat_ranges_map[item.question_id]
+            )
         elif item.nat_min is not None and item.nat_max is not None:
             if item.nat_min == item.nat_max:
                 key_display_map[item.question_id] = f"{item.nat_min}"
