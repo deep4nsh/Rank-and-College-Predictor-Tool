@@ -189,3 +189,91 @@ def test_real_question_row_tbl_nat_and_session2_and_deshuffle():
     assert mapped[q1_real["question_id"]]["marked_options"] == q1_real["correct_options"]
     assert nat_real["question_id"] in mapped
     assert mapped[nat_real["question_id"]]["nat_value"] == nat_val
+
+
+def test_orphan_td_chosen_option_and_image_encoded_gate2026_deshuffle():
+    """
+    Verifies real GATE 2026 TCS iON HTML quirks:
+    - Missing <tr> wrappers around <td>Chosen Option :</td><td>A</td> and <td>Given Answer :</td><td>6</td>
+    - Image-encoded canonical question IDs (ga3q8q.png, cs1q19q.png, cs1q62qv1.png)
+    - Image-encoded shuffled options (A -> ga3q8b.png, MSQ C,D -> cs1q19b.png, cs1q19d.png)
+    """
+    from backend.app.core.sample_questions import get_sample_paper
+    from backend.app.services.response_sheet_parser import match_parsed_questions_to_canonical
+
+    cs1 = get_sample_paper("CS", 1)
+    html = """
+    <html><body>
+      <table>
+        <tr><td>Candidate ID</td><td>CS26S31521031</td></tr>
+        <tr><td>Candidate Name</td><td>PANKAJ KUMAR KUSHWHA</td></tr>
+        <tr><td>Test Date</td><td>08/02/2026</td></tr>
+        <tr><td>Test Time</td><td>9:30 AM - 12:30 PM</td></tr>
+        <tr><td>Subject</td><td>CS 1 Computer Science and Information Technology</td></tr>
+      </table>
+
+      <div class="section-lbl">Section : General Aptitude</div>
+      <div class="question-pnl">
+        <table class="questionRowTbl">
+          <tr><td>Q.1</td><td><img name="585_228482_0_28993009_ga3q8q.png" src="/adcimages/ga3q8q.png"/></td></tr>
+          <tr><td>Options</td><td>A. <img name="585_228482_0_28993009_ga3q8b.png" src="/adcimages/ga3q8b.png"/></td></tr>
+          <tr><td></td><td>B. <img name="585_228482_0_28993009_ga3q8a.png" src="/adcimages/ga3q8a.png"/></td></tr>
+          <tr><td></td><td>C. <img name="585_228482_0_28993009_ga3q8c.png" src="/adcimages/ga3q8c.png"/></td></tr>
+          <tr><td></td><td>D. <img name="585_228482_0_28993009_ga3q8d.png" src="/adcimages/ga3q8d.png"/></td></tr>
+        </table>
+        <table class="menu-tbl">
+          <tr><td>Question Type :</td><td>MCQ</td></tr>
+          <tr><td>Question ID :</td><td>22848211144</td></tr>
+          <tr><td>Status :</td><td>Answered</td></tr>
+          <td>Chosen Option :</td><td>A</td>
+        </table>
+      </div>
+
+      <div class="section-lbl">Section : CS 1 Computer Science and Information Technology</div>
+      <div class="question-pnl">
+        <table class="questionRowTbl">
+          <tr><td>Q.1</td><td><img name="585_228482_0_28993009_cs1q19q.png" src="/adcimages/cs1q19q.png"/></td></tr>
+          <tr><td>Options</td><td>A. <img name="585_228482_0_28993009_cs1q19c.png" src="/adcimages/cs1q19c.png"/></td></tr>
+          <tr><td></td><td>B. <img name="585_228482_0_28993009_cs1q19a.png" src="/adcimages/cs1q19a.png"/></td></tr>
+          <tr><td></td><td>C. <img name="585_228482_0_28993009_cs1q19b.png" src="/adcimages/cs1q19b.png"/></td></tr>
+          <tr><td></td><td>D. <img name="585_228482_0_28993009_cs1q19d.png" src="/adcimages/cs1q19d.png"/></td></tr>
+        </table>
+        <table class="menu-tbl">
+          <tr><td>Question Type :</td><td>MSQ</td></tr>
+          <tr><td>Question ID :</td><td>22848211155</td></tr>
+          <tr><td>Status :</td><td>Answered</td></tr>
+          <td>Chosen Option :</td><td>C,D</td>
+        </table>
+      </div>
+
+      <div class="question-pnl">
+        <table class="questionRowTbl">
+          <tr><td>Q.59</td><td><img name="585_228482_0_28993009_cs1q62qv1.png" src="/adcimages/cs1q62qv1.png"/></td></tr>
+          <td>Given Answer :</td><td>7</td>
+        </table>
+        <table class="menu-tbl">
+          <tr><td>Question Type :</td><td>NAT</td></tr>
+          <tr><td>Question ID :</td><td>22848211199</td></tr>
+          <tr><td>Status :</td><td>Answered</td></tr>
+        </table>
+      </div>
+    </body></html>
+    """
+
+    parsed = parse_tcs_response_sheet(html)
+    assert parsed.candidate_name == "PANKAJ KUMAR KUSHWHA"
+    assert parsed.paper_code == "CS"
+    assert parsed.session_id == 1
+    assert parsed.attempted_count == 3
+    assert parsed.questions[0].chosen_options == ["A"]
+    assert parsed.questions[0].canonical_qnum_hint == 8
+    assert parsed.questions[0].option_canonical_map == {"A": "B", "B": "A", "C": "C", "D": "D"}
+    assert parsed.questions[1].chosen_options == ["C", "D"]
+    assert parsed.questions[1].canonical_qnum_hint == 19
+    assert parsed.questions[2].given_answer == "7"
+    assert parsed.questions[2].canonical_qnum_hint == 62
+
+    mapped = match_parsed_questions_to_canonical(parsed, cs1["questions"])
+    assert mapped["CS-S1-Q8"]["marked_options"] == ["B"]
+    assert mapped["CS-S1-Q19"]["marked_options"] == ["B", "D"]
+    assert mapped["CS-S1-Q62"]["nat_value"] == "7"

@@ -1203,7 +1203,9 @@
       document.getElementById('preview-paper-badge').innerText = `GATE ${paper} • Shift ${sess}`;
       document.getElementById('preview-name').innerText = previewData.candidate_name || 'GATE Candidate';
       document.getElementById('preview-roll').innerText = previewData.roll_number || '--';
-      document.getElementById('preview-counts').innerText = `${previewData.attempted_count || 0} / ${previewData.total_questions || 0} Attempted`;
+      const qtc = previewData.question_type_counts;
+      const typeSummary = qtc ? ` (${qtc.MCQ || 0} MCQ, ${qtc.MSQ || 0} MSQ, ${qtc.NAT || 0} NAT)` : '';
+      document.getElementById('preview-counts').innerText = `${previewData.attempted_count || 0} / ${previewData.total_questions || 0} Attempted${typeSummary}`;
 
       const datePart = previewData.test_date && previewData.test_date !== 'N/A' ? previewData.test_date : '';
       const timePart = previewData.test_time && previewData.test_time !== 'N/A' ? previewData.test_time : '';

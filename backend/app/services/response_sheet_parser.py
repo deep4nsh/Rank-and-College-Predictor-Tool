@@ -30,6 +30,8 @@ class ParsedQuestion:
     question_number_in_section: Optional[int] = None
     question_text: str = ""
     option_texts: Dict[str, str] = field(default_factory=dict)
+    canonical_qnum_hint: Optional[int] = None
+    option_canonical_map: Dict[str, str] = field(default_factory=dict)
 
 
 @dataclass
@@ -122,16 +124,64 @@ def _normalize_text(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
 
 
+def _extract_table_kv_pairs(tbl) -> Dict[str, str]:
+    """
+    Extracts key-value pairs from a TCS iON table, handling both standard <tr><td>k</td><td>v</td></tr>
+    rows AND malformed TCS Digialm tables where <td>Chosen Option :</td><td>A</td> lack a <tr> wrapper.
+    """
+    props: Dict[str, str] = {}
+    if tbl is None:
+        return props
+
+    for row in tbl.find_all("tr"):
+        cells = [c.get_text(" ", strip=True) for c in row.find_all(["td", "th"], recursive=False)]
+        if not cells:
+            cells = [c.get_text(" ", strip=True) for c in row.find_all(["td", "th"])]
+        if len(cells) >= 2:
+            key = cells[0].rstrip(":").strip()
+            val = cells[1].strip()
+            if key:
+                props[key] = val
+
+    # Also scan flat sequential cells inside the table to catch orphan <td> pairs missing <tr>
+    all_cells = [c.get_text(" ", strip=True) for c in tbl.find_all(["td", "th"])]
+    i = 0
+    while i < len(all_cells) - 1:
+        raw_k = all_cells[i].strip()
+        if raw_k.endswith(":") or raw_k.lower().rstrip(":").strip() in {
+            "question type",
+            "question id",
+            "status",
+            "chosen option",
+            "given answer",
+            "option 1 id",
+            "option 2 id",
+            "option 3 id",
+            "option 4 id",
+        }:
+            k_clean = raw_k.rstrip(":").strip()
+            v_clean = all_cells[i + 1].strip()
+            if k_clean and k_clean not in props:
+                props[k_clean] = v_clean
+            i += 2
+        else:
+            i += 1
+    return props
+
+
 def _extract_panel_details(panel) -> Dict[str, Any]:
     """
-    Extracts Given Answer (for NAT when placed in questionRowTbl), question number,
-    question text, and option texts (A/B/C/D) from an enclosing .question-pnl block.
+    Extracts Given Answer (for NAT when placed in questionRowTbl, even without <tr>),
+    question number, question text, option texts (A/B/C/D), and GATE image-encoded
+    canonical question/option mappings (e.g. ga3q8q.png, cs1q19c.png) from .question-pnl.
     """
     info: Dict[str, Any] = {
         "given_answer_fallback": None,
         "question_number_in_section": None,
         "question_text": "",
         "option_texts": {},
+        "canonical_qnum_hint": None,
+        "option_canonical_map": {},
     }
     if panel is None:
         return info
@@ -139,33 +189,54 @@ def _extract_panel_details(panel) -> Dict[str, Any]:
     q_tbl = panel.find("table", class_=lambda c: c and "questionRowTbl" in c)
     search_root = q_tbl if q_tbl else panel
 
-    # Extract Given Answer from questionRowTbl if present
-    for row in search_root.find_all("tr"):
-        row_text = row.get_text(" ", strip=True)
-        m_ans = re.search(r"Given\s*Answer\s*[:\-]\s*([^\s].*)$", row_text, re.IGNORECASE)
-        if m_ans:
-            val = m_ans.group(1).strip()
-            if val and val not in ["--", "None", "null"]:
-                info["given_answer_fallback"] = val
+    # Extract Given Answer from questionRowTbl (including orphan <td> without <tr>)
+    kv = _extract_table_kv_pairs(search_root)
+    if "Given Answer" in kv and kv["Given Answer"] not in ("--", "", "None", "null"):
+        info["given_answer_fallback"] = kv["Given Answer"]
 
-        # Extract option texts e.g. "1. option text", "A. option text", or td.rightAns / td.wrngAns
-        cells = row.find_all(["td", "th"])
-        for cell in cells:
-            cell_cls = " ".join(cell.get("class") or [])
-            txt = cell.get_text(" ", strip=True)
-            m_opt = re.match(r"^(?:Option\s*)?([1-4A-D])[\.\)\:]\s*(.+)$", txt, re.IGNORECASE)
-            if m_opt:
-                raw_lbl = m_opt.group(1).upper()
-                letter = OPTION_INDEX_TO_LETTER.get(raw_lbl, raw_lbl)
-                opt_val = m_opt.group(2).strip()
-                if letter in ("A", "B", "C", "D") and opt_val:
-                    info["option_texts"][letter] = opt_val
-            elif ("rightAns" in cell_cls or "wrngAns" in cell_cls) and txt:
-                m_opt2 = re.match(r"^([1-4A-D])\s*[\.\)]\s*(.+)$", txt)
-                if m_opt2:
-                    letter = OPTION_INDEX_TO_LETTER.get(m_opt2.group(1).upper(), m_opt2.group(1).upper())
-                    if letter in ("A", "B", "C", "D"):
-                        info["option_texts"][letter] = m_opt2.group(2).strip()
+    # Extract canonical question number hint from first question image filename (e.g. ga3q8q.png, cs1q62qv1.png)
+    for img in search_root.find_all("img"):
+        src_name = (img.get("name") or img.get("src") or "").split("/")[-1]
+        # Skip option images if inside an option cell
+        parent_td = img.find_parent(["td", "th"])
+        if parent_td and re.match(r"^[A-D1-4]\s*[\.\)]", parent_td.get_text(" ", strip=True)):
+            continue
+        qm = re.search(r"q(\d+)q(?:v\d+)?\.png", src_name, re.IGNORECASE)
+        if qm:
+            info["canonical_qnum_hint"] = int(qm.group(1))
+            break
+
+    # Extract option texts and image-encoded canonical option letters (e.g. "A. <img ...ga3q8b.png>")
+    for cell in search_root.find_all(["td", "th"]):
+        cell_cls = " ".join(cell.get("class") or [])
+        txt = cell.get_text(" ", strip=True)
+
+        # Check option image mapping
+        m_lbl = re.match(r"^(?:Option\s*)?([1-4A-D])\s*[\.\)\:]", txt, re.IGNORECASE)
+        if m_lbl:
+            disp_letter = OPTION_INDEX_TO_LETTER.get(m_lbl.group(1).upper(), m_lbl.group(1).upper())
+            if disp_letter in ("A", "B", "C", "D"):
+                opt_img = cell.find("img")
+                if opt_img:
+                    opt_src = (opt_img.get("name") or opt_img.get("src") or "").split("/")[-1]
+                    om = re.search(r"q\d+([a-d])(?:v\d+)?\.png", opt_src, re.IGNORECASE)
+                    if om:
+                        info["option_canonical_map"][disp_letter] = om.group(1).upper()
+
+        # Check option text
+        m_opt = re.match(r"^(?:Option\s*)?([1-4A-D])[\.\)\:]\s*(.+)$", txt, re.IGNORECASE)
+        if m_opt:
+            raw_lbl = m_opt.group(1).upper()
+            letter = OPTION_INDEX_TO_LETTER.get(raw_lbl, raw_lbl)
+            opt_val = m_opt.group(2).strip()
+            if letter in ("A", "B", "C", "D") and opt_val:
+                info["option_texts"][letter] = opt_val
+        elif ("rightAns" in cell_cls or "wrngAns" in cell_cls) and txt:
+            m_opt2 = re.match(r"^([1-4A-D])\s*[\.\)]\s*(.+)$", txt)
+            if m_opt2:
+                letter = OPTION_INDEX_TO_LETTER.get(m_opt2.group(1).upper(), m_opt2.group(1).upper())
+                if letter in ("A", "B", "C", "D"):
+                    info["option_texts"][letter] = m_opt2.group(2).strip()
 
     # Extract question number & question stem text
     full_q_text = search_root.get_text(" ", strip=True)
@@ -184,7 +255,7 @@ def _extract_panel_details(panel) -> Dict[str, Any]:
         t = row.get_text(" ", strip=True)
         if not t:
             continue
-        if re.match(r"^(?:Question\s*Type|Question\s*ID|Option\s*\d\s*ID|Status|Chosen\s*Option|Given\s*Answer)\b", t, re.I):
+        if re.match(r"^(?:Question\s*Type|Question\s*ID|Option\s*\d\s*ID|Status|Chosen\s*Option|Given\s*Answer|Options)\b", t, re.I):
             continue
         if re.match(r"^(?:Option\s*)?[1-4A-D][\.\)\:]\s*", t, re.I):
             continue
@@ -269,13 +340,7 @@ def parse_tcs_response_sheet(html_content: str) -> ParsedResponseSheet:
 
     q_idx = 1
     for tbl in menu_tables:
-        props: Dict[str, str] = {}
-        for row in tbl.find_all("tr"):
-            cells = [c.get_text(strip=True) for c in row.find_all(["td", "th"])]
-            if len(cells) >= 2:
-                key = cells[0].rstrip(":").strip()
-                val = cells[1].strip()
-                props[key] = val
+        props = _extract_table_kv_pairs(tbl)
 
         # Inspect parent .question-pnl if available (contains question text, option texts & NAT Given Answer)
         panel = tbl.find_parent(class_=lambda c: c and "question-pnl" in c)
@@ -361,6 +426,8 @@ def parse_tcs_response_sheet(html_content: str) -> ParsedResponseSheet:
                 question_number_in_section=panel_info["question_number_in_section"],
                 question_text=panel_info["question_text"],
                 option_texts=panel_info["option_texts"],
+                canonical_qnum_hint=panel_info["canonical_qnum_hint"],
+                option_canonical_map=panel_info["option_canonical_map"],
             )
         )
         q_idx += 1
@@ -449,10 +516,55 @@ def match_parsed_questions_to_canonical(
     }
     canon_by_qnum = {q["question_number"]: q for q in canonical_questions}
 
+    # Check if core-section image hints are section-relative (1..55) or paper-global (11..65)
+    core_hints = [
+        pq.canonical_qnum_hint
+        for pq in parsed.questions
+        if pq.canonical_qnum_hint is not None
+        and pq.section_name
+        and "aptitude" not in pq.section_name.lower()
+    ]
+    core_hints_are_section_relative = bool(core_hints) and min(core_hints) == 1 and max(core_hints) <= 55
+
+    unmatched_after_img: List[ParsedQuestion] = []
+
+    # Pass 0: Exact image-encoded canonical question & shuffled option mapping (real GATE Digialm sheets)
+    for pq in parsed.questions:
+        if pq.canonical_qnum_hint is None:
+            unmatched_after_img.append(pq)
+            continue
+
+        target_qnum = pq.canonical_qnum_hint
+        if (
+            core_hints_are_section_relative
+            and pq.section_name
+            and "aptitude" not in pq.section_name.lower()
+        ):
+            target_qnum = 10 + pq.canonical_qnum_hint
+
+        cq = canon_by_qnum.get(target_qnum)
+        if not cq or cq["question_id"] in used_canonical_qids:
+            unmatched_after_img.append(pq)
+            continue
+
+        cqid = cq["question_id"]
+        used_canonical_qids.add(cqid)
+        marked_opts = pq.chosen_options
+        if pq.status == "ATTEMPTED" and pq.chosen_options and pq.option_canonical_map:
+            marked_opts = sorted(
+                list({pq.option_canonical_map.get(opt, opt) for opt in pq.chosen_options})
+            )
+
+        mapped[cqid] = {
+            "status": pq.status,
+            "marked_options": marked_opts,
+            "nat_value": pq.given_answer,
+        }
+
     unmatched_parsed: List[ParsedQuestion] = []
 
     # Pass 1: Match by question text similarity when question_text is available
-    for pq in parsed.questions:
+    for pq in unmatched_after_img:
         pq_norm = _normalize_text(pq.question_text)
         if len(pq_norm) < 15:
             unmatched_parsed.append(pq)
@@ -542,7 +654,7 @@ async def fetch_and_parse_response_sheet_url(url: str) -> ParsedResponseSheet:
     SECURITY: Only allow requests to known TCS iON / Digialm / official IIT GATE domains.
     Private IPs, localhost, and cloud metadata endpoints are explicitly blocked.
     """
-    clean_url = url.strip()
+    clean_url = url.strip().split("#", 1)[0]
     if not clean_url.startswith(("http://", "https://")):
         raise ValueError("Invalid URL: must begin with http:// or https://")
 

@@ -249,6 +249,20 @@ def submit_student_exam_paper(
 
     # Build question rules from active key (scoped to session if session-prefixed IDs exist)
     key_items = db.query(AnswerKeyItemModel).filter(AnswerKeyItemModel.key_id == active_key.key_id).all()
+    if len(deduped_responses) >= 30 and len(key_items) < 65 and active_key.key_type != "OFFICIAL_IIT":
+        official_key = (
+            db.query(AnswerKeyModel)
+            .filter(
+                AnswerKeyModel.paper_code == clean_paper,
+                AnswerKeyModel.key_type == "OFFICIAL_IIT",
+                AnswerKeyModel.status == "ACTIVE",
+            )
+            .order_by(AnswerKeyModel.version.desc())
+            .first()
+        )
+        if official_key:
+            active_key = official_key
+            key_items = db.query(AnswerKeyItemModel).filter(AnswerKeyItemModel.key_id == active_key.key_id).all()
     session_prefix = f"{clean_paper}-S{payload.session_id}-"
     session_key_items = [it for it in key_items if it.question_id.startswith(session_prefix)]
     if session_key_items:

@@ -147,6 +147,32 @@ async def submit_response_sheet_endpoint(
         .filter(AnswerKeyItemModel.key_id == active_key.key_id)
         .all()
     )
+
+    # If a full response sheet (>= 30 questions) is submitted while active_key is an incomplete
+    # partial/test key (< 65 items), auto-sync and use the official 65-question GATE 2026 key.
+    if len(parsed.questions) >= 30 and len(all_key_items) < 65 and active_key.key_type != "OFFICIAL_IIT":
+        try:
+            sync_sample_paper_to_db(db, paper_code, resolved_session_id)
+            official_key = (
+                db.query(AnswerKeyModel)
+                .filter(
+                    AnswerKeyModel.paper_code == paper_code,
+                    AnswerKeyModel.key_type == "OFFICIAL_IIT",
+                    AnswerKeyModel.status == "ACTIVE",
+                )
+                .order_by(AnswerKeyModel.version.desc())
+                .first()
+            )
+            if official_key:
+                active_key = official_key
+            all_key_items = (
+                db.query(AnswerKeyItemModel)
+                .filter(AnswerKeyItemModel.key_id == active_key.key_id)
+                .all()
+            )
+        except ValueError:
+            pass
+
     session_prefix = f"{paper_code}-S{resolved_session_id}-"
     session_scoped_items = [it for it in all_key_items if it.question_id.startswith(session_prefix)]
     key_items = session_scoped_items if session_scoped_items else all_key_items
