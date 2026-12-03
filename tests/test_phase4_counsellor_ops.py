@@ -188,6 +188,15 @@ def test_counsellor_contact_card_popup_replaces_tel_dialing():
     assert "meta-phone" in student_html
     assert "counsellor-table-body" not in student_html
     assert "analytics-kpi-bar" not in student_html
+    # Student portal shows only rank predictions + Knowledge Gate-style matrix (no college/PSU tables)
+    assert "pred-pane-coap" not in student_html
+    assert "pred-pane-ccmt" not in student_html
+    assert "pred-pane-psu" not in student_html
+    assert "matrix-tab-btn-question-wise" in student_html
+    assert "matrix-tab-btn-attempt" in student_html
+    assert "matrix-tab-btn-marks" in student_html
+    assert "Overall Attempt Distribution" in student_html
+    assert "Overall Marks Distribution" in student_html
 
     res_student2 = client.get("/student")
     assert res_student2.status_code == 200

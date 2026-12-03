@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Physics Wallah | GATE Score & College Predictor</title>
+  <title>Physics Wallah | GATE Score &amp; Rank Predictor</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome Icons -->
@@ -34,6 +34,16 @@
     .custom-scrollbar::-webkit-scrollbar-thumb {
       background: #cbd5e1;
       border-radius: 3px;
+    }
+    .neg-hatch {
+      background-color: #ef4444;
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.22),
+        rgba(255, 255, 255, 0.22) 4px,
+        transparent 4px,
+        transparent 8px
+      );
     }
   </style>
 </head>
@@ -258,7 +268,7 @@
           </div>
           <h2 class="text-xl font-black text-slate-800">Bypass OMR & Enter Score Directly</h2>
           <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
-            Already computed your total raw marks using the exam answer key? Skip the 65-question bubble sheet and type your score directly below for instant rank and college predictions.
+            Already computed your total raw marks using the exam answer key? Skip the 65-question bubble sheet and type your score directly below for instant rank predictions.
           </p>
         </div>
 
@@ -566,54 +576,64 @@
               <span id="trans-rank-details" class="font-semibold text-slate-700 mt-0.5 block">--</span>
             </div>
             <div class="bg-white rounded-lg p-3 border border-slate-200/80">
-              <span class="text-[10px] text-slate-400 uppercase font-bold block">Cutoff Weighting &amp; Profile</span>
+              <span class="text-[10px] text-slate-400 uppercase font-bold block">Candidate Evaluation Profile</span>
               <span id="trans-cutoff-details" class="font-semibold text-slate-700 mt-0.5 block">--</span>
             </div>
           </div>
         </div>
 
-        <!-- Detailed College, PSU & Audit Predictions Tabs -->
-        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+        <!-- Knowledge Gate-style Performance & Question Analysis Matrix -->
+        <div id="analysis-matrix-card" class="border border-slate-200 rounded-2xl overflow-hidden bg-white">
           <div class="bg-slate-100/80 border-b border-slate-200 p-2.5 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap gap-1.5 text-xs font-bold">
-              <button type="button" onclick="switchPredictionTab('coap')" id="pred-tab-btn-coap" class="px-3 py-1.5 rounded-lg bg-pw-blue text-white transition">
-                IITs &amp; IISc (COAP) <span id="cnt-coap" class="ml-1 px-1.5 py-0.2 rounded bg-white/20 text-[10px]">0</span>
+              <button type="button" onclick="switchMatrixTab('question-wise')" id="matrix-tab-btn-question-wise" class="px-3.5 py-2 rounded-lg bg-pw-blue text-white transition flex items-center space-x-1.5">
+                <i class="fa-solid fa-table-list"></i>
+                <span>Question wise Analysis</span>
+                <span id="cnt-matrix-questions" class="ml-1 px-1.5 py-0.5 rounded bg-white/20 text-[10px]">0</span>
               </button>
-              <button type="button" onclick="switchPredictionTab('ccmt')" id="pred-tab-btn-ccmt" class="px-3 py-1.5 rounded-lg bg-white text-slate-700 hover:bg-slate-200 transition border border-slate-200">
-                NITs &amp; IIITs (CCMT) <span id="cnt-ccmt" class="ml-1 px-1.5 py-0.2 rounded bg-slate-100 text-[10px]">0</span>
+              <button type="button" onclick="switchMatrixTab('attempt')" id="matrix-tab-btn-attempt" class="px-3.5 py-2 rounded-lg bg-white text-slate-700 hover:bg-slate-200 transition border border-slate-200 flex items-center space-x-1.5">
+                <i class="fa-solid fa-chart-bar"></i>
+                <span>Attempt Analysis</span>
               </button>
-              <button type="button" onclick="switchPredictionTab('psu')" id="pred-tab-btn-psu" class="px-3 py-1.5 rounded-lg bg-white text-slate-700 hover:bg-slate-200 transition border border-slate-200">
-                PSU Eligibility <span id="cnt-psu" class="ml-1 px-1.5 py-0.2 rounded bg-slate-100 text-[10px]">0</span>
-              </button>
-              <button type="button" onclick="switchPredictionTab('inter')" id="pred-tab-btn-inter" class="px-3 py-1.5 rounded-lg bg-white text-slate-700 hover:bg-slate-200 transition border border-slate-200">
-                Interdisciplinary <span id="cnt-inter" class="ml-1 px-1.5 py-0.2 rounded bg-slate-100 text-[10px]">0</span>
-              </button>
-              <button type="button" onclick="switchPredictionTab('audit')" id="pred-tab-btn-audit" class="hidden px-3 py-1.5 rounded-lg bg-white text-slate-700 hover:bg-slate-200 transition border border-slate-200">
-                Question Audit <span id="cnt-audit" class="ml-1 px-1.5 py-0.2 rounded bg-slate-100 text-[10px]">0</span>
+              <button type="button" onclick="switchMatrixTab('marks')" id="matrix-tab-btn-marks" class="px-3.5 py-2 rounded-lg bg-white text-slate-700 hover:bg-slate-200 transition border border-slate-200 flex items-center space-x-1.5">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Marks Analysis</span>
               </button>
             </div>
-            <div class="flex items-center space-x-2 text-[11px] font-bold">
-              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Safe: <span id="tier-cnt-safe">0</span></span>
-              <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800">Target: <span id="tier-cnt-target">0</span></span>
-              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800">Ambitious: <span id="tier-cnt-ambitious">0</span></span>
-            </div>
+            <span id="matrix-summary-badge" class="text-[11px] font-bold text-slate-600 px-2.5 py-1 rounded-lg bg-white border border-slate-200">
+              65 Questions • 100 Marks
+            </span>
           </div>
 
-          <div class="p-4 bg-white">
-            <div id="pred-pane-coap" class="overflow-x-auto max-h-[420px] custom-scrollbar"></div>
-            <div id="pred-pane-ccmt" class="hidden overflow-x-auto max-h-[420px] custom-scrollbar"></div>
-            <div id="pred-pane-psu" class="hidden overflow-x-auto max-h-[420px] custom-scrollbar"></div>
-            <div id="pred-pane-inter" class="hidden overflow-x-auto max-h-[420px] custom-scrollbar"></div>
-            <div id="pred-pane-audit" class="hidden space-y-3">
-              <div class="flex flex-wrap items-center gap-2 text-xs">
-                <span class="font-bold text-slate-600">Filter Questions:</span>
-                <button type="button" onclick="filterAuditRows('ALL')" class="audit-filter-btn px-2.5 py-1 rounded-lg bg-pw-blue text-white font-semibold" data-filter="ALL">All</button>
-                <button type="button" onclick="filterAuditRows('CORRECT')" class="audit-filter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold" data-filter="CORRECT">Correct</button>
-                <button type="button" onclick="filterAuditRows('INCORRECT')" class="audit-filter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold" data-filter="INCORRECT">Incorrect / Negative</button>
-                <button type="button" onclick="filterAuditRows('SKIPPED')" class="audit-filter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold" data-filter="SKIPPED">Unattempted</button>
+          <div id="matrix-empty-notice" class="hidden p-8 text-center text-xs text-slate-500 bg-slate-50">
+            <i class="fa-solid fa-circle-info text-pw-accent text-lg mb-2 block"></i>
+            Detailed Question-wise, Attempt &amp; Marks Analysis is available when you submit via the Interactive Exam OMR Form or Digialm Response Sheet.
+          </div>
+
+          <div id="matrix-panes-wrap" class="p-4 sm:p-5 bg-white">
+            <!-- Tab 1: Question-wise Analysis -->
+            <div id="matrix-pane-question-wise" class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-sm font-extrabold text-slate-800">Question-wise analysis</h3>
+                  <p id="matrix-qw-subtitle" class="text-[11px] text-slate-500">Showing all 65 questions</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span class="font-bold text-slate-500 mr-1">Filter:</span>
+                  <button type="button" onclick="filterAuditRows('ALL')" class="audit-filter-btn px-2.5 py-1 rounded-lg bg-pw-blue text-white font-semibold" data-filter="ALL">All</button>
+                  <button type="button" onclick="filterAuditRows('CORRECT')" class="audit-filter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold" data-filter="CORRECT">Correct</button>
+                  <button type="button" onclick="filterAuditRows('INCORRECT')" class="audit-filter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold" data-filter="INCORRECT">Incorrect</button>
+                  <button type="button" onclick="filterAuditRows('SKIPPED')" class="audit-filter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold" data-filter="SKIPPED">Unattempted</button>
+                </div>
               </div>
-              <div id="pred-audit-table" class="overflow-x-auto max-h-[380px] custom-scrollbar"></div>
+              <div id="pred-audit-table" class="overflow-x-auto max-h-[460px] custom-scrollbar rounded-xl border border-slate-200"></div>
             </div>
+
+            <!-- Tab 2: Attempt Analysis -->
+            <div id="matrix-pane-attempt" class="hidden space-y-6"></div>
+
+            <!-- Tab 3: Marks Analysis -->
+            <div id="matrix-pane-marks" class="hidden space-y-6"></div>
           </div>
         </div>
 
@@ -641,7 +661,7 @@
           <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
             <div class="flex items-center space-x-2">
               <i class="fa-solid fa-headset text-pw-blue"></i>
-              <span>Recorded in PW Admissions Desk — a senior mentor will connect shortly for 1-on-1 COAP / CCMT / PSU counselling.</span>
+              <span>Recorded in PW Admissions Desk — a senior mentor will connect shortly for 1-on-1 GATE rank &amp; career guidance.</span>
             </div>
             <span class="text-slate-500">Queries: <strong class="text-slate-700">gate.admissions@pw.live</strong></span>
           </div>
@@ -1095,120 +1115,247 @@
     }
 
     let lastAuditRows = [];
-    let currentPredTab = 'coap';
+    let currentMatrixTab = 'question-wise';
 
-    function switchPredictionTab(tabKey) {
-      currentPredTab = tabKey;
-      const keys = ['coap', 'ccmt', 'psu', 'inter', 'audit'];
+    function switchMatrixTab(tabKey) {
+      currentMatrixTab = tabKey;
+      const keys = ['question-wise', 'attempt', 'marks'];
       keys.forEach(k => {
-        const pane = document.getElementById(`pred-pane-${k}`);
-        const btn = document.getElementById(`pred-tab-btn-${k}`);
+        const pane = document.getElementById(`matrix-pane-${k}`);
+        const btn = document.getElementById(`matrix-tab-btn-${k}`);
         if (pane) pane.classList.toggle('hidden', k !== tabKey);
         if (btn) {
           if (k === tabKey) {
-            btn.className = "px-3 py-1.5 rounded-lg bg-pw-blue text-white transition";
+            btn.className = "px-3.5 py-2 rounded-lg bg-pw-blue text-white transition flex items-center space-x-1.5";
           } else {
-            const wasHidden = btn.classList.contains('hidden') ? 'hidden ' : '';
-            btn.className = `${wasHidden}px-3 py-1.5 rounded-lg bg-white text-slate-700 hover:bg-slate-200 transition border border-slate-200`;
+            btn.className = "px-3.5 py-2 rounded-lg bg-white text-slate-700 hover:bg-slate-200 transition border border-slate-200 flex items-center space-x-1.5";
           }
         }
       });
     }
 
-    function renderTierBadge(tier) {
-      const t = (tier || 'AMBITIOUS').toUpperCase();
-      if (t === 'SAFE') return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">SAFE</span>`;
-      if (t === 'TARGET') return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">TARGET</span>`;
-      return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">AMBITIOUS</span>`;
+    function buildAxisTicks(maxVal, count = 5) {
+      const safeMax = Math.max(1, maxVal);
+      const ticks = [];
+      for (let i = 0; i <= count; i++) {
+        const val = (safeMax * i) / count;
+        ticks.push(Number.isInteger(safeMax) ? Math.round(val) : Number(val.toFixed(0)));
+      }
+      return ticks;
     }
 
-    function renderCollegeTable(items, emptyMessage) {
-      if (!items || items.length === 0) {
-        return `<div class="text-center py-8 text-xs text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-300">${escHtml(emptyMessage)}</div>`;
+    function renderGridLines(tickCount) {
+      const cols = Math.max(1, tickCount - 1);
+      let lines = '';
+      for (let i = 1; i < cols; i++) {
+        const leftPct = ((i / cols) * 100).toFixed(2);
+        lines += `<div class="absolute top-0 bottom-0 border-l border-dashed border-slate-300/80 pointer-events-none" style="left: ${leftPct}%"></div>`;
       }
-      return `
-        <table class="w-full text-left text-xs border-collapse">
-          <thead class="bg-slate-50 text-[10px] uppercase text-slate-500 font-bold border-b border-slate-200 sticky top-0">
-            <tr>
-              <th class="py-2.5 px-3">Institute</th>
-              <th class="py-2.5 px-3">Program / Branch</th>
-              <th class="py-2.5 px-2.5 text-center">Offer Mode</th>
-              <th class="py-2.5 px-2.5 text-center">Match Tier</th>
-              <th class="py-2.5 px-2.5 text-center">Chance</th>
-              <th class="py-2.5 px-3 text-center">Cutoffs (26 / 25 / 24)</th>
-              <th class="py-2.5 px-3">Counsellor / Cutoff Insight</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            ${items.map(o => {
-              const offerBadge = o.offer_type === 'DIRECT_OFFER'
-                ? `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Direct Offer</span>`
-                : `<span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold">Interview / Test</span>`;
-              const c26 = o.closing_2026 ?? '--';
-              const c25 = o.closing_2025 ?? '--';
-              const c24 = o.closing_2024 ?? '--';
-              return `
-                <tr class="hover:bg-slate-50/70">
-                  <td class="py-2.5 px-3 font-bold text-slate-800">${escHtml(o.institution_name)}</td>
-                  <td class="py-2.5 px-3 text-slate-700 font-medium">${escHtml(o.program_name)}</td>
-                  <td class="py-2.5 px-2.5 text-center">${offerBadge}</td>
-                  <td class="py-2.5 px-2.5 text-center">${renderTierBadge(o.match_tier)}</td>
-                  <td class="py-2.5 px-2.5 text-center font-mono font-bold text-pw-blue">${escHtml(o.probability_pct)}%</td>
-                  <td class="py-2.5 px-3 text-center font-mono text-[11px] text-slate-600">
-                    <span class="font-bold text-slate-900">${escHtml(o.historical_closing_score)}</span>
-                    <span class="text-slate-400 block text-[10px]">${escHtml(c26)} / ${escHtml(c25)} / ${escHtml(c24)}</span>
-                  </td>
-                  <td class="py-2.5 px-3 text-[11px] text-slate-600 max-w-xs">${escHtml(o.counsellor_note || '--')}</td>
-                </tr>
-              `;
-            }).join('')}
-          </tbody>
-        </table>
+      return lines;
+    }
+
+    function renderAttemptAnalysis(breakdown) {
+      const container = document.getElementById('matrix-pane-attempt');
+      if (!container) return;
+
+      const totalQ = breakdown.length;
+      const attemptedQ = breakdown.filter(r => r.is_attempted).length;
+      const overallPct = totalQ > 0 ? ((attemptedQ / totalQ) * 100).toFixed(1) : '0.0';
+      const overallTicks = buildAxisTicks(totalQ, 6);
+
+      const types = ['MCQ', 'MSQ', 'NAT'];
+      const typeCards = types.map(t => {
+        const subset = breakdown.filter(r => (r.question_type || '').toUpperCase() === t);
+        const tot = subset.length;
+        const att = subset.filter(r => r.is_attempted).length;
+        const corr = subset.filter(r => r.is_correct).length;
+        const incorr = subset.filter(r => r.is_attempted && !r.is_correct).length;
+        const pct = tot > 0 ? ((att / tot) * 100).toFixed(1) : '0.0';
+        const wPct = tot > 0 ? Math.min(100, (att / tot) * 100) : 0;
+        const ticks = buildAxisTicks(tot || 10, 4);
+
+        return `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-sm font-extrabold text-slate-800">${t} Questions</h4>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">${pct}%</span>
+            </div>
+            <div class="relative space-y-2.5">
+              ${renderGridLines(ticks.length)}
+              <div class="relative z-10 w-full h-8 bg-slate-200/60 rounded-md overflow-hidden flex items-center">
+                <div class="h-full bg-emerald-500 rounded-md flex items-center justify-end pr-2 transition-all duration-500" style="width: ${wPct.toFixed(1)}%">
+                  ${wPct >= 24 ? `<span class="text-[11px] font-black text-white">${pct}%</span>` : ''}
+                </div>
+                ${wPct < 24 ? `<span class="ml-2 text-[11px] font-bold text-emerald-700">${pct}%</span>` : ''}
+              </div>
+              <div class="relative z-10 w-full h-8 bg-blue-500 rounded-md flex items-center justify-between px-2.5 text-[11px] font-bold text-white">
+                <span>Total</span>
+                <span>${tot}</span>
+              </div>
+              <div class="flex justify-between text-[10px] font-mono text-slate-400 pt-1 border-t border-slate-200">
+                ${ticks.map(tk => `<span>${tk}</span>`).join('')}
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-600 font-semibold">
+              <span>Attempted: <strong class="text-slate-800">${att}/${tot}</strong></span>
+              <span><span class="text-emerald-700">${corr}✓</span> · <span class="text-rose-600">${incorr}✗</span></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const overallWidth = totalQ > 0 ? Math.min(100, (attemptedQ / totalQ) * 100) : 0;
+
+      container.innerHTML = `
+        <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-sm font-extrabold text-slate-800">Overall Attempt Distribution</h3>
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+              ${attemptedQ} of ${totalQ} Attempted (${overallPct}%)
+            </span>
+          </div>
+          <div class="relative space-y-3">
+            ${renderGridLines(overallTicks.length)}
+            <div class="relative z-10 w-full h-10 bg-slate-200/60 rounded-lg overflow-hidden flex items-center">
+              <div class="h-full bg-emerald-500 rounded-lg flex items-center justify-end pr-3 transition-all duration-500" style="width: ${overallWidth.toFixed(1)}%">
+                ${overallWidth >= 14 ? `<span class="text-xs font-black text-white">${overallPct}%</span>` : ''}
+              </div>
+              ${overallWidth < 14 ? `<span class="ml-2.5 text-xs font-bold text-emerald-700">${overallPct}%</span>` : ''}
+            </div>
+            <div class="relative z-10 w-full h-10 bg-blue-500 rounded-lg flex items-center justify-between px-3 text-xs font-bold text-white">
+              <span>Total Questions</span>
+              <span>${totalQ}</span>
+            </div>
+            <div class="flex justify-between text-[11px] font-mono text-slate-400 pt-1 border-t border-slate-200">
+              ${overallTicks.map(tk => `<span>${tk}</span>`).join('')}
+            </div>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center justify-center gap-6 text-xs font-bold text-slate-700">
+            <span class="flex items-center space-x-2"><span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span><span>Attempted (${attemptedQ})</span></span>
+            <span class="flex items-center space-x-2"><span class="w-3 h-3 rounded-sm bg-blue-500 inline-block"></span><span>Total Questions (${totalQ})</span></span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 mb-3 text-center">Question Type Analysis</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${typeCards}
+          </div>
+        </div>
       `;
     }
 
-    function renderPsuTable(items) {
-      if (!items || items.length === 0) {
-        return `<div class="text-center py-8 text-xs text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-300">No PSU recruitment records matched for this discipline.</div>`;
-      }
-      return `
-        <table class="w-full text-left text-xs border-collapse">
-          <thead class="bg-slate-50 text-[10px] uppercase text-slate-500 font-bold border-b border-slate-200 sticky top-0">
-            <tr>
-              <th class="py-2.5 px-3">PSU Organization</th>
-              <th class="py-2.5 px-3">Post</th>
-              <th class="py-2.5 px-2.5 text-center">Min GATE Score</th>
-              <th class="py-2.5 px-2.5 text-center">Min B.Tech / Age</th>
-              <th class="py-2.5 px-2.5 text-center">Eligibility</th>
-              <th class="py-2.5 px-2.5 text-center">Tier &amp; Chance</th>
-              <th class="py-2.5 px-3">Eligibility Note</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            ${items.map(p => {
-              const eligBadge = p.is_eligible
-                ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] font-bold">ELIGIBLE</span>`
-                : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200 text-[10px] font-bold">NOT ELIGIBLE</span>`;
-              return `
-                <tr class="hover:bg-slate-50/70">
-                  <td class="py-2.5 px-3 font-bold text-slate-800">${escHtml(p.psu_name)}</td>
-                  <td class="py-2.5 px-3 text-slate-700">${escHtml(p.post_name)}</td>
-                  <td class="py-2.5 px-2.5 text-center font-mono font-bold text-slate-800">${escHtml(p.min_gate_score)}</td>
-                  <td class="py-2.5 px-2.5 text-center font-mono text-[11px] text-slate-600">${escHtml(p.min_btech_percentage)}% / ${escHtml(p.max_age_general)}y</td>
-                  <td class="py-2.5 px-2.5 text-center">${eligBadge}</td>
-                  <td class="py-2.5 px-2.5 text-center">${p.is_eligible ? `${renderTierBadge(p.match_tier)} <span class="ml-1 font-mono font-bold text-pw-blue">${escHtml(p.probability_pct)}%</span>` : '<span class="text-slate-400">--</span>'}</td>
-                  <td class="py-2.5 px-3 text-[11px] text-slate-600 max-w-xs">${escHtml(p.eligibility_note)}</td>
-                </tr>
-              `;
-            }).join('')}
-          </tbody>
-        </table>
+    function renderMarksAnalysis(breakdown) {
+      const container = document.getElementById('matrix-pane-marks');
+      if (!container) return;
+
+      const totalMaxMarks = breakdown.reduce((acc, r) => acc + Number(r.max_marks || 1), 0) || 100;
+      const posMarks = breakdown.reduce((acc, r) => acc + (Number(r.marks_awarded) > 0 ? Number(r.marks_awarded) : 0), 0);
+      const negMarks = breakdown.reduce((acc, r) => acc + (Number(r.marks_awarded) < 0 ? Math.abs(Number(r.marks_awarded)) : Number(r.marks_lost || 0)), 0);
+      const netMarks = posMarks - negMarks;
+      const overallPosW = Math.min(100, (posMarks / totalMaxMarks) * 100);
+      const overallNegW = Math.min(100 - overallPosW, (negMarks / totalMaxMarks) * 100);
+      const overallTicks = buildAxisTicks(totalMaxMarks, 5);
+
+      const types = ['MCQ', 'MSQ', 'NAT'];
+      const typeCards = types.map(t => {
+        const subset = breakdown.filter(r => (r.question_type || '').toUpperCase() === t);
+        const typeMax = subset.reduce((acc, r) => acc + Number(r.max_marks || 1), 0);
+        const tPos = subset.reduce((acc, r) => acc + (Number(r.marks_awarded) > 0 ? Number(r.marks_awarded) : 0), 0);
+        const tNeg = subset.reduce((acc, r) => acc + (Number(r.marks_awarded) < 0 ? Math.abs(Number(r.marks_awarded)) : Number(r.marks_lost || 0)), 0);
+        const tNet = tPos - tNeg;
+        const netPct = typeMax > 0 ? ((tNet / typeMax) * 100).toFixed(1) : '0.0';
+        const posW = typeMax > 0 ? Math.min(100, (tPos / typeMax) * 100) : 0;
+        const negW = typeMax > 0 ? Math.min(100 - posW, (tNeg / typeMax) * 100) : 0;
+        const combinedW = posW + negW;
+        const ticks = buildAxisTicks(typeMax || 10, 4);
+
+        return `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-sm font-extrabold text-slate-800">${t} Questions</h4>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${tNet >= 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${netPct}%</span>
+            </div>
+            <div class="relative space-y-2.5">
+              ${renderGridLines(ticks.length)}
+              <div class="relative z-10 w-full h-8 bg-slate-200/60 rounded-md overflow-hidden flex items-center">
+                ${posW > 0 ? `<div class="h-full bg-emerald-500 flex items-center justify-end pr-1.5 transition-all duration-500" style="width: ${posW.toFixed(1)}%"></div>` : ''}
+                ${negW > 0 ? `<div class="h-full neg-hatch transition-all duration-500" style="width: ${negW.toFixed(1)}%"></div>` : ''}
+                <span class="ml-2 text-[11px] font-bold ${tNet >= 0 ? 'text-emerald-700' : 'text-rose-700'} ${combinedW > 78 ? 'hidden' : ''}">${netPct}%</span>
+              </div>
+              <div class="relative z-10 w-full h-8 bg-blue-500 rounded-md flex items-center justify-between px-2.5 text-[11px] font-bold text-white">
+                <span>Total Marks</span>
+                <span>${typeMax.toFixed(0)}</span>
+              </div>
+              <div class="flex justify-between text-[10px] font-mono text-slate-400 pt-1 border-t border-slate-200">
+                ${ticks.map(tk => `<span>${tk}</span>`).join('')}
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-200 flex items-center justify-between text-[11px] font-semibold text-slate-600">
+              <span><span class="text-emerald-700">+${tPos.toFixed(2)}</span> / <span class="text-rose-600">-${tNeg.toFixed(2)}</span></span>
+              <span>Net: <strong class="text-slate-800">${tNet.toFixed(2)}</strong> / ${typeMax.toFixed(0)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-sm font-extrabold text-slate-800">Overall Marks Distribution</h3>
+            <span class="text-xs font-bold text-pw-blue bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+              Net Score: ${netMarks.toFixed(2)} / ${totalMaxMarks.toFixed(2)}
+            </span>
+          </div>
+          <div class="relative space-y-3">
+            ${renderGridLines(overallTicks.length)}
+            <div class="relative z-10 w-full h-10 bg-slate-200/60 rounded-lg overflow-hidden flex items-center">
+              ${overallPosW > 0 ? `<div class="h-full bg-emerald-500 flex items-center justify-end pr-2 transition-all duration-500" style="width: ${overallPosW.toFixed(1)}%">${overallPosW >= 12 ? `<span class="text-[11px] font-black text-white">+${posMarks.toFixed(2)}</span>` : ''}</div>` : ''}
+              ${overallNegW > 0 ? `<div class="h-full neg-hatch flex items-center justify-end pr-2 transition-all duration-500" style="width: ${overallNegW.toFixed(1)}%">${overallNegW >= 10 ? `<span class="text-[11px] font-black text-white">-${negMarks.toFixed(2)}</span>` : ''}</div>` : ''}
+              ${(overallPosW + overallNegW) < 82 ? `<span class="ml-2.5 text-xs font-bold text-slate-700">Net: ${netMarks.toFixed(2)}</span>` : ''}
+            </div>
+            <div class="relative z-10 w-full h-10 bg-blue-500 rounded-lg flex items-center justify-between px-3 text-xs font-bold text-white">
+              <span>Total Marks</span>
+              <span>${totalMaxMarks.toFixed(2)}</span>
+            </div>
+            <div class="flex justify-between text-[11px] font-mono text-slate-400 pt-1 border-t border-slate-200">
+              ${overallTicks.map(tk => `<span>${tk}</span>`).join('')}
+            </div>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center justify-center gap-6 text-xs font-bold text-slate-700">
+            <span class="flex items-center space-x-2"><span class="w-3 h-3 rounded-sm neg-hatch inline-block"></span><span>Negative Marks (${negMarks.toFixed(2)})</span></span>
+            <span class="flex items-center space-x-2"><span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span><span>Positive Marks (${posMarks.toFixed(2)})</span></span>
+            <span class="flex items-center space-x-2"><span class="w-3 h-3 rounded-sm bg-blue-500 inline-block"></span><span>Total Marks (${totalMaxMarks.toFixed(2)})</span></span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 mb-3 text-center">Question Type Analysis</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${typeCards}
+          </div>
+        </div>
       `;
     }
 
     function filterAuditRows(mode = 'ALL') {
+      const allRows = lastAuditRows || [];
+      const counts = {
+        ALL: allRows.length,
+        CORRECT: allRows.filter(r => r.is_correct).length,
+        INCORRECT: allRows.filter(r => r.is_attempted && !r.is_correct).length,
+        SKIPPED: allRows.filter(r => !r.is_attempted).length,
+      };
+      const labels = {
+        ALL: `All (${counts.ALL})`,
+        CORRECT: `Correct (${counts.CORRECT})`,
+        INCORRECT: `Incorrect (${counts.INCORRECT})`,
+        SKIPPED: `Unattempted (${counts.SKIPPED})`,
+      };
       document.querySelectorAll('.audit-filter-btn').forEach(btn => {
-        const active = btn.dataset.filter === mode;
+        const key = btn.dataset.filter;
+        const active = key === mode;
+        if (labels[key]) btn.innerText = labels[key];
         btn.className = active
           ? "audit-filter-btn px-2.5 py-1 rounded-lg bg-pw-blue text-white font-semibold"
           : "audit-filter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200";
@@ -1217,7 +1364,7 @@
       const container = document.getElementById('pred-audit-table');
       if (!container) return;
 
-      let rows = lastAuditRows || [];
+      let rows = allRows;
       if (mode === 'CORRECT') rows = rows.filter(r => r.is_correct);
       else if (mode === 'INCORRECT') rows = rows.filter(r => r.is_attempted && !r.is_correct);
       else if (mode === 'SKIPPED') rows = rows.filter(r => !r.is_attempted);
@@ -1231,12 +1378,14 @@
         <table class="w-full text-left text-xs border-collapse">
           <thead class="bg-slate-50 text-[10px] uppercase text-slate-500 font-bold border-b border-slate-200 sticky top-0">
             <tr>
-              <th class="py-2 px-3">Q.No</th>
-              <th class="py-2 px-3">Section / Topic</th>
-              <th class="py-2 px-2.5 text-center">Type</th>
-              <th class="py-2 px-3 text-center">Your Answer</th>
-              <th class="py-2 px-3 text-center">Official Key</th>
-              <th class="py-2 px-3 text-right">Marks</th>
+              <th class="py-2.5 px-3">Q.No</th>
+              <th class="py-2.5 px-3">Q.ID</th>
+              <th class="py-2.5 px-3">Section / Topic</th>
+              <th class="py-2.5 px-2.5 text-center">Type</th>
+              <th class="py-2.5 px-2.5 text-center">Status</th>
+              <th class="py-2.5 px-3 text-center">Your Answer</th>
+              <th class="py-2.5 px-3 text-center">Correct Answer</th>
+              <th class="py-2.5 px-3 text-right">Marks</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100">
@@ -1244,15 +1393,25 @@
               const marks = Number(r.marks_awarded || 0);
               const marksCls = marks > 0 ? 'text-emerald-700 font-bold' : (marks < 0 ? 'text-rose-700 font-bold' : 'text-slate-400');
               const marksStr = marks > 0 ? `+${marks.toFixed(2)}` : marks.toFixed(2);
-              const rowBg = r.is_correct ? 'bg-emerald-50/20' : (r.is_negative ? 'bg-rose-50/25' : '');
+              const rowBg = r.is_correct ? 'bg-emerald-50/40' : (r.is_attempted && !r.is_correct ? 'bg-rose-50/40' : 'bg-white');
+              const statusBadge = r.is_mta
+                ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">MTA (+Marks)</span>`
+                : (r.is_correct
+                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Correct</span>`
+                    : (r.is_attempted
+                        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">Incorrect</span>`
+                        : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200">Unattempted</span>`));
+              const ansCls = r.is_correct ? 'text-emerald-700 font-bold' : (r.is_attempted ? 'text-rose-600 font-bold' : 'text-slate-400');
               return `
-                <tr class="${rowBg} hover:bg-slate-50">
-                  <td class="py-2 px-3 font-mono font-bold text-slate-800">Q.${escHtml(r.question_number)}</td>
-                  <td class="py-2 px-3 text-slate-600">${escHtml(r.section)} • ${escHtml(r.subject_tag || '')}</td>
-                  <td class="py-2 px-2.5 text-center font-mono text-[11px] font-bold">${escHtml(r.question_type)}</td>
-                  <td class="py-2 px-3 text-center font-mono font-semibold text-slate-800">${escHtml(r.student_answer || '--')}</td>
-                  <td class="py-2 px-3 text-center font-mono font-bold text-pw-blue">${escHtml(r.official_key || '--')}</td>
-                  <td class="py-2 px-3 text-right font-mono ${marksCls}">${marksStr}</td>
+                <tr class="${rowBg} hover:bg-slate-50/80">
+                  <td class="py-2.5 px-3 font-mono font-bold text-slate-800">Q${escHtml(r.question_number)}</td>
+                  <td class="py-2.5 px-3 font-mono text-[11px] text-slate-500">${escHtml(r.question_id)}</td>
+                  <td class="py-2.5 px-3 text-slate-600">${escHtml(r.section)} • ${escHtml(r.subject_tag || '')}</td>
+                  <td class="py-2.5 px-2.5 text-center"><span class="px-2 py-0.5 rounded bg-blue-50 text-pw-blue border border-blue-200 font-mono text-[10px] font-bold">${escHtml(r.question_type)}</span></td>
+                  <td class="py-2.5 px-2.5 text-center">${statusBadge}</td>
+                  <td class="py-2.5 px-3 text-center font-mono ${ansCls}">${escHtml(r.student_answer || '--')}</td>
+                  <td class="py-2.5 px-3 text-center font-mono font-bold text-emerald-700">${escHtml(r.official_key || '--')}</td>
+                  <td class="py-2.5 px-3 text-right font-mono ${marksCls}">${marksStr}</td>
                 </tr>
               `;
             }).join('')}
@@ -1284,8 +1443,8 @@
 
       const leadMap = {
         'SUPER_TOPPER': 'Top 100 Contender',
-        'PSU_AND_TOP_IIT': 'PSU & Top IIT Band',
-        'NIT_PROSPECT': 'NIT / New IIT Band',
+        'PSU_AND_TOP_IIT': 'Top Rank Band',
+        'NIT_PROSPECT': 'Qualifying Rank Band',
         'NURTURE_REPEATER': 'Foundation / Next Attempt Guidance'
       };
       document.getElementById('pred-priority-pill').innerText = leadMap[data.lead_classification] || (data.lead_classification || 'Evaluated');
@@ -1340,47 +1499,32 @@
         ? `IIT Multi-Session Formula • ${sampleSz} shift records (μ=${trans.session_mean ?? '--'}, σ=${trans.session_std ?? '--'})`
         : `Single Session (${paperCode}) • Direct Raw Marks (${sampleSz} live records)`;
       document.getElementById('trans-rank-details').innerText = `Monotonic PCHIP Log-AIR Spline (${trans.target_year || 2026}) • Drift: ${trans.drift_factor ?? 1.0}`;
-      document.getElementById('trans-cutoff-details').innerText = `${trans.cutoff_methodology || '50% 2026 + 30% 2025 + 20% 2024'} • Cat: ${category}`;
+      document.getElementById('trans-cutoff-details').innerText = `Category: ${category} • Session ${session} • Rank-Only View`;
+      document.getElementById('pred-tier-summary').innerText = `Confidence: ${trans.confidence_level || 'ESTIMATED'} • 1000-pt Scale`;
 
-      // Tier summary counts
-      const coap = data.coap_options || [];
-      const ccmt = data.ccmt_options || [];
-      const psu = data.psu_options || [];
-      const inter = data.interdisciplinary_options || [];
-
-      const safeCnt = (data.safe || []).length;
-      const targetCnt = (data.target || []).length;
-      const ambCnt = (data.ambitious || []).length;
-      const eligiblePsuCnt = psu.filter(p => p.is_eligible).length;
-
-      document.getElementById('pred-tier-summary').innerText = `${safeCnt} Safe • ${targetCnt} Target • ${eligiblePsuCnt} Eligible PSUs`;
-      document.getElementById('cnt-coap').innerText = coap.length;
-      document.getElementById('cnt-ccmt').innerText = ccmt.length;
-      document.getElementById('cnt-psu').innerText = `${eligiblePsuCnt}/${psu.length}`;
-      document.getElementById('cnt-inter').innerText = inter.length;
-      document.getElementById('tier-cnt-safe').innerText = safeCnt;
-      document.getElementById('tier-cnt-target').innerText = targetCnt;
-      document.getElementById('tier-cnt-ambitious').innerText = ambCnt;
-
-      // Render Prediction Tables
-      document.getElementById('pred-pane-coap').innerHTML = renderCollegeTable(coap, 'No IIT / IISc (COAP) matches found in this score range.');
-      document.getElementById('pred-pane-ccmt').innerHTML = renderCollegeTable(ccmt, 'No NIT / IIIT (CCMT) matches found in this score range.');
-      document.getElementById('pred-pane-psu').innerHTML = renderPsuTable(psu);
-      document.getElementById('pred-pane-inter').innerHTML = renderCollegeTable(inter, 'No interdisciplinary cross-branch options matched.');
-
-      // Question-by-Question Audit Tab (OMR & Digialm)
-      const auditBtn = document.getElementById('pred-tab-btn-audit');
+      // Knowledge Gate-style Performance Matrix (Question-wise, Attempt & Marks Analysis)
+      const emptyNotice = document.getElementById('matrix-empty-notice');
+      const panesWrap = document.getElementById('matrix-panes-wrap');
       if (breakdown.length > 0) {
         lastAuditRows = breakdown;
-        document.getElementById('cnt-audit').innerText = breakdown.length;
-        if (auditBtn) auditBtn.classList.remove('hidden');
+        const totalMarks = breakdown.reduce((acc, r) => acc + Number(r.max_marks || 1), 0);
+        document.getElementById('cnt-matrix-questions').innerText = breakdown.length;
+        document.getElementById('matrix-summary-badge').innerText = `${breakdown.length} Questions • ${totalMarks.toFixed(0)} Marks`;
+        document.getElementById('matrix-qw-subtitle').innerText = `Showing all ${breakdown.length} questions`;
+        if (emptyNotice) emptyNotice.classList.add('hidden');
+        if (panesWrap) panesWrap.classList.remove('hidden');
         filterAuditRows('ALL');
+        renderAttemptAnalysis(breakdown);
+        renderMarksAnalysis(breakdown);
+        switchMatrixTab('question-wise');
       } else {
         lastAuditRows = [];
-        if (auditBtn) auditBtn.classList.add('hidden');
+        document.getElementById('cnt-matrix-questions').innerText = '0';
+        document.getElementById('matrix-summary-badge').innerText = 'Direct Score Mode';
+        if (emptyNotice) emptyNotice.classList.remove('hidden');
+        if (panesWrap) panesWrap.classList.add('hidden');
       }
 
-      switchPredictionTab('coap');
       card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 

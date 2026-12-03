@@ -26,8 +26,12 @@ def test_serve_index_html():
     assert "pred-gate-score" in res.text
     assert "pred-air-main" in res.text
     assert "trans-norm-details" in res.text
-    assert "pred-pane-coap" in res.text
-    assert "pred-pane-psu" in res.text
+    assert "pred-pane-coap" not in res.text
+    assert "pred-pane-psu" not in res.text
+    assert "analysis-matrix-card" in res.text
+    assert "matrix-pane-question-wise" in res.text
+    assert "matrix-pane-attempt" in res.text
+    assert "matrix-pane-marks" in res.text
     assert "pred-audit-table" in res.text
     # Ensure Digialm submission does NOT redirect away to exam-tab
     digialm_js = res.text.split("async function processDigialmUrl()")[1]

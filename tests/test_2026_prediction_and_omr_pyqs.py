@@ -134,6 +134,9 @@ def test_omr_submission_with_authentic_key_breakdown():
     assert res_q1["marks_awarded"] > 0
     assert res_q1["subject_tag"] != ""
     assert res_q1["official_key"] != "--"
+    assert res_q1["max_marks"] in (1.0, 2.0)
+    q_nums = [item["question_number"] for item in data["question_breakdown"]]
+    assert q_nums == sorted(q_nums)
 
     assert q2["question_id"] in breakdown_map
     res_q2 = breakdown_map[q2["question_id"]]

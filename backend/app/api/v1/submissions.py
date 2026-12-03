@@ -384,9 +384,11 @@ def submit_student_exam_paper(
             "is_mta": qr.is_mta,
             "marks_awarded": float(qr.marks_awarded),
             "marks_lost": float(qr.marks_lost),
+            "max_marks": float(q_meta.marks_correct) if q_meta else (2.0 if (qr.marks_awarded > 1.0 or qr.marks_lost > 0.5) else 1.0),
             "student_answer": student_ans,
             "official_key": key_display_map.get(qr.question_id, "--"),
         })
+    question_breakdown.sort(key=lambda item: item["question_number"])
 
     # Fetch live session scores from DB to dynamically calculate shift stats
     live_scores = get_live_sessions_scores(clean_paper, db)
