@@ -145,9 +145,11 @@ def clear_mock_data(
 def list_students(
     search: Optional[str] = Query(None, description="Search by phone, name, or email"),
     lead_classification: Optional[str] = Query(None, description="SUPER_TOPPER, PSU_AND_TOP_IIT, NIT_PROSPECT, NURTURE_REPEATER"),
+    lead_priority: Optional[str] = Query(None, description="Alias for lead_classification"),
     call_disposition: Optional[str] = Query(None, description="PENDING, INTERESTED_IN_BATCH, COAP_COUNSELLING_BOOKED, etc."),
     paper_code: Optional[str] = Query(None),
     min_negative_lost: Optional[float] = Query(None, description="Filter candidates who lost >= X marks to negatives"),
+    high_negatives_only: Optional[bool] = Query(None, description="If true, filter candidates losing >= 8 marks to negatives"),
     max_air: Optional[int] = Query(None, description="Filter candidates with predicted AIR <= max_air"),
     limit: int = Query(50, ge=1, le=500),
     db: Session = Depends(get_db),
@@ -171,8 +173,9 @@ def list_students(
             | (StudentSubmissionModel.student_email.ilike(search_pattern))
         )
 
-    if lead_classification:
-        query = query.filter(EvaluationResultModel.lead_classification == lead_classification.upper().strip())
+    effective_lead = lead_classification or lead_priority
+    if effective_lead:
+        query = query.filter(EvaluationResultModel.lead_classification == effective_lead.upper().strip())
 
     if call_disposition:
         query = query.filter(StudentSubmissionModel.call_disposition == call_disposition.upper().strip())
@@ -180,8 +183,9 @@ def list_students(
     if paper_code:
         query = query.filter(StudentSubmissionModel.paper_code == paper_code.upper().strip())
 
-    if min_negative_lost is not None:
-        query = query.filter(EvaluationResultModel.marks_lost_to_negatives >= min_negative_lost)
+    effective_min_neg = min_negative_lost if min_negative_lost is not None else (8.0 if high_negatives_only else None)
+    if effective_min_neg is not None:
+        query = query.filter(EvaluationResultModel.marks_lost_to_negatives >= effective_min_neg)
 
     if max_air is not None:
         query = query.filter(EvaluationResultModel.predicted_air <= max_air)
@@ -220,9 +224,34 @@ def list_students(
     return {"total": len(results), "students": results}
 
 
+def _fetch_active_student_submission(
+    db: Session,
+    phone: str,
+    submission_id: Optional[str] = None,
+):
+    """
+    Fetches the exact submission requested by submission_id, or falls back to the
+    highest-scoring / latest active submission for the given phone number.
+    """
+    query = (
+        db.query(StudentSubmissionModel, EvaluationResultModel)
+        .join(EvaluationResultModel, StudentSubmissionModel.submission_id == EvaluationResultModel.submission_id)
+        .filter(StudentSubmissionModel.student_phone == phone.strip(), StudentSubmissionModel.is_active == True)
+    )
+    if submission_id:
+        exact = query.filter(StudentSubmissionModel.submission_id == submission_id.strip()).first()
+        if exact:
+            return exact
+    return query.order_by(
+        EvaluationResultModel.gate_score.desc(),
+        StudentSubmissionModel.submitted_at.desc(),
+    ).first()
+
+
 @router.get("/students/{phone}")
 def get_student_counselling_profile(
     phone: str,
+    submission_id: Optional[str] = Query(None, description="Specific submission ID when candidate has multiple papers"),
     db: Session = Depends(get_db),
     _auth: str = Depends(verify_counsellor_access),
 ):
@@ -231,12 +260,7 @@ def get_student_counselling_profile(
     Returns student details, marks breakdown, complete choice lists
     (COAP, CCMT, PSUs, and Cross-Discipline options), and past call history.
     """
-    row = (
-        db.query(StudentSubmissionModel, EvaluationResultModel)
-        .join(EvaluationResultModel, StudentSubmissionModel.submission_id == EvaluationResultModel.submission_id)
-        .filter(StudentSubmissionModel.student_phone == phone.strip(), StudentSubmissionModel.is_active == True)
-        .first()
-    )
+    row = _fetch_active_student_submission(db, phone, submission_id)
 
     if not row:
         raise HTTPException(status_code=404, detail=f"No active submission found for phone {phone}")
@@ -248,7 +272,7 @@ def get_student_counselling_profile(
         gate_score=ev.gate_score,
         predicted_air=ev.predicted_air,
         paper_code=sub.paper_code,
-        category=sub.student_category,
+        category=sub.student_category or "GEN",
         btech_percentage=sub.btech_percentage or 70.0,
         candidate_age=sub.candidate_age or 23,
         has_valid_ncl=sub.has_valid_ncl if sub.has_valid_ncl is not None else True,
@@ -267,12 +291,18 @@ def get_student_counselling_profile(
         .all()
     )
 
+    coap_dicts = [o.__dict__ for o in summary.coap_options]
+    ccmt_dicts = [o.__dict__ for o in summary.ccmt_options]
+    psu_dicts = [o.__dict__ for o in summary.psu_options]
+    inter_dicts = [o.__dict__ for o in summary.interdisciplinary_options]
+
     is_direct = (ev.correct_count == 0 and ev.incorrect_count == 0 and ev.unattempted_count == 0)
     return {
+        "submission_id": sub.submission_id,
         "student_phone": sub.student_phone,
         "student_name": sub.student_name,
         "student_email": sub.student_email,
-        "category": sub.student_category,
+        "category": sub.student_category or "GEN",
         "btech_percentage": sub.btech_percentage,
         "candidate_age": sub.candidate_age,
         "has_valid_ncl": sub.has_valid_ncl,
@@ -293,10 +323,14 @@ def get_student_counselling_profile(
         "predicted_air": ev.predicted_air,
         "air_range": f"{ev.air_range_min} - {ev.air_range_max}",
         "lead_classification": ev.lead_classification,
-        "coap_options": [o.__dict__ for o in summary.coap_options],
-        "ccmt_options": [o.__dict__ for o in summary.ccmt_options],
-        "psu_options": [o.__dict__ for o in summary.psu_options],
-        "interdisciplinary_options": [o.__dict__ for o in summary.interdisciplinary_options],
+        "coap_options": coap_dicts,
+        "ccmt_options": ccmt_dicts,
+        "psu_options": psu_dicts,
+        "interdisciplinary_options": inter_dicts,
+        "coap_matches": coap_dicts,
+        "ccmt_matches": ccmt_dicts,
+        "psu_matches": psu_dicts,
+        "interdisciplinary_matches": inter_dicts,
         "call_history": [
             {
                 "log_id": log.log_id,
@@ -576,8 +610,10 @@ async def stream_lead_summary_analytics(
 def export_students_csv(
     paper_code: Optional[str] = Query(None),
     lead_classification: Optional[str] = Query(None),
+    lead_priority: Optional[str] = Query(None),
     call_disposition: Optional[str] = Query(None),
     min_negative_lost: Optional[float] = Query(None),
+    high_negatives_only: Optional[bool] = Query(None),
     max_air: Optional[int] = Query(None),
     db: Session = Depends(get_db),
     _auth: str = Depends(verify_counsellor_access),
@@ -593,12 +629,14 @@ def export_students_csv(
 
     if paper_code:
         query = query.filter(StudentSubmissionModel.paper_code == paper_code.upper().strip())
-    if lead_classification:
-        query = query.filter(EvaluationResultModel.lead_classification == lead_classification.upper().strip())
+    effective_lead = lead_classification or lead_priority
+    if effective_lead:
+        query = query.filter(EvaluationResultModel.lead_classification == effective_lead.upper().strip())
     if call_disposition:
         query = query.filter(StudentSubmissionModel.call_disposition == call_disposition.upper().strip())
-    if min_negative_lost is not None:
-        query = query.filter(EvaluationResultModel.marks_lost_to_negatives >= min_negative_lost)
+    effective_min_neg = min_negative_lost if min_negative_lost is not None else (8.0 if high_negatives_only else None)
+    if effective_min_neg is not None:
+        query = query.filter(EvaluationResultModel.marks_lost_to_negatives >= effective_min_neg)
     if max_air is not None:
         query = query.filter(EvaluationResultModel.predicted_air <= max_air)
 
@@ -661,6 +699,7 @@ def export_students_csv(
 @router.get("/students/{phone}/whatsapp-summary")
 def generate_whatsapp_summary(
     phone: str,
+    submission_id: Optional[str] = Query(None),
     db: Session = Depends(get_db),
     _auth: str = Depends(verify_counsellor_access),
 ):
@@ -668,12 +707,7 @@ def generate_whatsapp_summary(
     Generates a 1-click dynamic summary for counsellors to share via WhatsApp,
     featuring candidate diagnostic metrics and their specific Safe/Target colleges.
     """
-    row = (
-        db.query(StudentSubmissionModel, EvaluationResultModel)
-        .join(EvaluationResultModel, StudentSubmissionModel.submission_id == EvaluationResultModel.submission_id)
-        .filter(StudentSubmissionModel.student_phone == phone.strip(), StudentSubmissionModel.is_active == True)
-        .first()
-    )
+    row = _fetch_active_student_submission(db, phone, submission_id)
 
     if not row:
         raise HTTPException(status_code=404, detail="Student submission not found")
@@ -685,7 +719,7 @@ def generate_whatsapp_summary(
         gate_score=ev.gate_score,
         predicted_air=ev.predicted_air,
         paper_code=sub.paper_code,
-        category=sub.student_category,
+        category=sub.student_category or "GEN",
         btech_percentage=sub.btech_percentage or 70.0,
         candidate_age=sub.candidate_age or 23,
         has_valid_ncl=sub.has_valid_ncl if sub.has_valid_ncl is not None else True,
@@ -739,6 +773,7 @@ def generate_whatsapp_summary(
 @router.get("/students/{phone}/pdf")
 def download_student_diagnostic_pdf(
     phone: str,
+    submission_id: Optional[str] = Query(None),
     db: Session = Depends(get_db),
     _auth: str = Depends(verify_counsellor_access),
 ):
@@ -746,12 +781,7 @@ def download_student_diagnostic_pdf(
     Generates and streams a 1-page PW-branded Student Diagnostic PDF scorecard
     for counselling sessions and direct candidate delivery.
     """
-    row = (
-        db.query(StudentSubmissionModel, EvaluationResultModel)
-        .join(EvaluationResultModel, StudentSubmissionModel.submission_id == EvaluationResultModel.submission_id)
-        .filter(StudentSubmissionModel.student_phone == phone.strip(), StudentSubmissionModel.is_active == True)
-        .first()
-    )
+    row = _fetch_active_student_submission(db, phone, submission_id)
 
     if not row:
         raise HTTPException(status_code=404, detail="Student submission not found")
@@ -762,7 +792,7 @@ def download_student_diagnostic_pdf(
         gate_score=ev.gate_score,
         predicted_air=ev.predicted_air,
         paper_code=sub.paper_code,
-        category=sub.student_category,
+        category=sub.student_category or "GEN",
         btech_percentage=sub.btech_percentage or 70.0,
         candidate_age=sub.candidate_age or 23,
         has_valid_ncl=sub.has_valid_ncl if sub.has_valid_ncl is not None else True,

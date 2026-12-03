@@ -143,6 +143,30 @@ def compute_weighted_cutoff(item: Dict, category: str) -> int:
     return int(val if val is not None else 650)
 
 
+_PAPER_CODE_ALIASES: Dict[str, str] = {
+    "CSE": "CS",
+    "ECE": "EC",
+    "EEE": "EE",
+    "MECH": "ME",
+    "CIVIL": "CE",
+    "DSAI": "DA",
+    "CHEM": "CH",
+    "INST": "IN",
+}
+
+
+def _normalize_paper_code(paper_code: str) -> str:
+    """Normalizes branch variants like CS1, CS_S1, or CSE to canonical 2-letter GATE codes."""
+    raw = (paper_code or "CS").upper().strip()
+    if raw in _PAPER_CODE_ALIASES:
+        return _PAPER_CODE_ALIASES[raw]
+    if "_" in raw:
+        raw = raw.split("_", 1)[0]
+    if len(raw) == 3 and raw[:2].isalpha() and raw[2] in {"1", "2"}:
+        raw = raw[:2]
+    return _PAPER_CODE_ALIASES.get(raw, raw)
+
+
 def match_options_for_student(
     gate_score: int,
     predicted_air: int,
@@ -161,10 +185,10 @@ def match_options_for_student(
     Evaluates candidate GATE Score & Category against multi-year COAP, CCMT, and PSU databases.
     Categorizes into Safe, Target, and Ambitious tiers with weighted moving average cutoffs.
     """
-    clean_paper = paper_code.upper().strip()
+    clean_paper = _normalize_paper_code(paper_code)
 
     # Normalize category: If OBC without valid NCL certificate, treat as GEN
-    effective_cat = category.upper().strip()
+    effective_cat = (category or "GEN").upper().strip()
     if effective_cat in ["OBC", "OBC_NCL"] and not has_valid_ncl:
         effective_cat = "GEN"
 

@@ -15,34 +15,49 @@ router = APIRouter(prefix="/predictor", tags=["Predictor"])
 
 @router.get("/quick-estimate")
 def quick_estimate(
-    score: float = Query(..., ge=0.0, le=100.0, description="Raw or normalized score"),
+    score: float = Query(..., ge=0.0, le=1000.0, description="Raw marks (0-100) or GATE score (100-1000)"),
+    score_mode: str = Query("RAW", description="RAW for marks out of 100, or GATE for score out of 1000"),
     paper_code: str = Query("CS", description="GATE paper code e.g. CS, ME, CE, EE"),
-    category: str = Query("GEN", description="GEN, OBC_NCL, EWS, SC, ST"),
+    category: str = Query("GEN", description="GEN, OBC_NCL, EWS, SC, ST, PWD"),
     btech_pct: float = Query(70.0, ge=40.0, le=100.0),
     age: int = Query(23, ge=18, le=45),
     has_ncl: bool = Query(True),
     include_interdisciplinary: bool = Query(True),
 ):
     """
-    Provides instant rank, college (COAP/CCMT), and PSU predictions from a score
-    with multi-year weighted moving average cutoffs.
+    Provides instant rank, college (COAP/CCMT), and PSU predictions from raw marks (0-100)
+    or direct GATE score (100-1000) with multi-year weighted moving average cutoffs.
     """
+    mode = (score_mode or "RAW").upper().strip()
+    mq = 28.5
+    mt = 85.0
+    if mode == "GATE":
+        if score < 100.0 or score > 1000.0:
+            raise HTTPException(status_code=422, detail="GATE score must be between 100 and 1000.")
+        approx_gate_score = int(round(score))
+        if approx_gate_score >= 350:
+            est_raw_score = max(0.0, min(100.0, mq + ((approx_gate_score - 350.0) / 550.0) * (mt - mq)))
+        else:
+            est_raw_score = max(0.0, min(100.0, mq * ((approx_gate_score - 100.0) / 250.0)))
+    else:
+        if score < 0.0 or score > 100.0:
+            raise HTTPException(status_code=422, detail="Raw marks must be between 0 and 100.")
+        est_raw_score = float(score)
+        approx_gate_score = calculate_gate_score(
+            normalized_marks=est_raw_score,
+            qualifying_marks=mq,
+            top_01_marks=mt,
+            sq=350,
+            st=900,
+        )
+
     spline = MonotonicRankEngine(paper_code)
-    rank_pred = spline.predict_rank(score)
+    rank_pred = spline.predict_rank(est_raw_score)
 
     coap_data = get_coap_cutoffs()
     ccmt_data = get_ccmt_cutoffs()
     psu_data = get_psu_cutoffs()
     branch_matrix = get_branch_matrix()
-
-    # Official GATE score calculation using standardized parametric thresholds
-    approx_gate_score = calculate_gate_score(
-        normalized_marks=score,
-        qualifying_marks=28.5,
-        top_01_marks=85.0,
-        sq=350,
-        st=900,
-    )
 
     summary = match_options_for_student(
         gate_score=approx_gate_score,
@@ -59,22 +74,33 @@ def quick_estimate(
         branch_matrix_data=branch_matrix,
     )
 
+    coap_dicts = [o.__dict__ for o in summary.coap_options]
+    ccmt_dicts = [o.__dict__ for o in summary.ccmt_options]
+    psu_dicts = [o.__dict__ for o in summary.psu_options]
+    inter_dicts = [o.__dict__ for o in summary.interdisciplinary_options]
+
     return {
-        "paper_code": paper_code.upper(),
+        "paper_code": summary.target_paper,
         "input_score": score,
+        "score_mode": mode,
         "approx_gate_score": approx_gate_score,
+        "gate_score": approx_gate_score,
         "predicted_air": rank_pred.predicted_air,
         "air_range": f"{rank_pred.air_range_min} - {rank_pred.air_range_max}",
         "confidence": rank_pred.confidence_level,
         "lead_classification": summary.lead_classification,
-        "coap_matches_count": len(summary.coap_options),
-        "ccmt_matches_count": len(summary.ccmt_options),
-        "psu_matches_count": len(summary.psu_options),
-        "interdisciplinary_matches_count": len(summary.interdisciplinary_options),
-        "coap_options": [o.__dict__ for o in summary.coap_options],
-        "ccmt_options": [o.__dict__ for o in summary.ccmt_options],
-        "psu_options": [o.__dict__ for o in summary.psu_options],
-        "interdisciplinary_options": [o.__dict__ for o in summary.interdisciplinary_options],
+        "coap_matches_count": len(coap_dicts),
+        "ccmt_matches_count": len(ccmt_dicts),
+        "psu_matches_count": len(psu_dicts),
+        "interdisciplinary_matches_count": len(inter_dicts),
+        "coap_options": coap_dicts,
+        "ccmt_options": ccmt_dicts,
+        "psu_options": psu_dicts,
+        "interdisciplinary_options": inter_dicts,
+        "coap_matches": coap_dicts,
+        "ccmt_matches": ccmt_dicts,
+        "psu_matches": psu_dicts,
+        "interdisciplinary_matches": inter_dicts,
     }
 
 

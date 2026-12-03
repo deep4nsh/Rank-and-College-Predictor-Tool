@@ -269,3 +269,98 @@ def test_portal_mode_routing_separation():
     finally:
         main.PORTAL_MODE = orig_mode
 
+
+def test_counsellor_predictor_topper_matches_and_multi_paper_submission_id():
+    """
+    Verifies that:
+    1. If a student phone has an earlier low-score submission on one paper and a later topper
+       submission on another paper, /counsellor/students/{phone} resolves to the topper by
+       default AND supports explicit ?submission_id=... selection (never returning 0 predictions).
+    2. /api/v1/predictor/quick-estimate supports both RAW (0-100) and GATE (100-1000) modes,
+       returning non-zero COAP, CCMT, PSU, and cross-discipline predictions for toppers.
+    3. /counsellor UI includes CH/IN branch options, GATE score mode toggle, and submission_id propagation.
+    """
+    res_login = client.post(
+        "/api/v1/counsellor/auth/login",
+        json={"passcode": "Councellor@123", "counsellor_name": "Test Counsellor"},
+    )
+    assert res_login.status_code == 200
+    headers = {"Authorization": f"Bearer {res_login.json()['access_token']}"}
+
+    phone = "9876599991"
+    # Earlier low score on ME
+    low_sub = client.post(
+        "/api/v1/submissions",
+        json={
+            "student_phone": phone,
+            "student_name": "Topper Multi Paper",
+            "student_category": "GEN",
+            "btech_percentage": 85.0,
+            "candidate_age": 22,
+            "has_valid_ncl": True,
+            "paper_code": "ME",
+            "session_id": 1,
+            "direct_raw_score": 5.0,
+            "responses": [],
+        },
+    )
+    assert low_sub.status_code == 200
+    low_sub_id = low_sub.json()["submission_id"]
+
+    # Topper score on CS
+    top_sub = client.post(
+        "/api/v1/submissions",
+        json={
+            "student_phone": phone,
+            "student_name": "Topper Multi Paper",
+            "student_category": "GEN",
+            "btech_percentage": 85.0,
+            "candidate_age": 22,
+            "has_valid_ncl": True,
+            "paper_code": "CS",
+            "session_id": 1,
+            "direct_raw_score": 90.0,
+            "responses": [],
+        },
+    )
+    assert top_sub.status_code == 200
+    top_sub_id = top_sub.json()["submission_id"]
+    assert top_sub.json()["gate_score"] >= 820
+
+    # Without submission_id -> prioritizes topper CS submission (never 0 matches from old ME row)
+    prof_top = client.get(f"/api/v1/counsellor/students/{phone}", headers=headers)
+    assert prof_top.status_code == 200
+    d_top = prof_top.json()
+    assert d_top["submission_id"] == top_sub_id
+    assert d_top["paper_code"] == "CS"
+    assert d_top["gate_score"] >= 820
+    assert len(d_top["coap_options"]) > 0
+    assert len(d_top["ccmt_options"]) > 0
+    assert len(d_top["psu_options"]) > 0
+    assert len(d_top["interdisciplinary_options"]) > 0
+
+    # With explicit submission_id for low ME row -> fetches exact row
+    prof_low = client.get(f"/api/v1/counsellor/students/{phone}?submission_id={low_sub_id}", headers=headers)
+    assert prof_low.status_code == 200
+    assert prof_low.json()["submission_id"] == low_sub_id
+    assert prof_low.json()["paper_code"] == "ME"
+
+    # Quick-estimate GATE score mode for simulator
+    sim_res = client.get("/api/v1/predictor/quick-estimate?score=920&score_mode=GATE&paper_code=CS&category=GEN")
+    assert sim_res.status_code == 200
+    sim_data = sim_res.json()
+    assert sim_data["approx_gate_score"] == 920
+    assert sim_data["coap_matches_count"] > 0
+    assert sim_data["ccmt_matches_count"] > 0
+    assert sim_data["psu_matches_count"] > 0
+    assert sim_data["interdisciplinary_matches_count"] > 0
+
+    # Verify /counsellor HTML wiring
+    html = client.get("/counsellor").text
+    assert "sim-score-mode" in html
+    assert "handleSimScoreModeChange" in html
+    assert "Interdisciplinary & Cross-Branch Options" in html
+    assert "s.submission_id" in html
+    assert '<option value="CH">' in html
+    assert '<option value="IN">' in html
+
